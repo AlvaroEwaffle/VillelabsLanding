@@ -39,7 +39,8 @@ interface BlogPostPageProps {
 
 export default function BlogPostPage({ post }: BlogPostPageProps) {
   const { t, language } = useTranslation();
-  const relatedPosts = blogPosts.filter((p) => p.slug !== post.slug);
+  // 20-nov-2026 (revisor): las notas de la marca (con `cta`) solo enlazan a otras notas de la marca, sin otros llamados.
+  const relatedPosts = blogPosts.filter((p) => p.slug !== post.slug && (!post.cta || Boolean(p.cta)));
 
   // Split content roughly in half for mid-article CTA
   const contentParts = splitContentAtMidpoint(post.content);
@@ -138,6 +139,9 @@ export default function BlogPostPage({ post }: BlogPostPageProps) {
               <Calendar className="w-3 h-3" />
               {post.date}
             </span>
+            {post.cta ? (
+              <span className="inline-flex items-center gap-1.5 text-white/30 text-xs font-light">Por Álvaro Villena</span>
+            ) : null}
           </motion.div>
 
           {/* Title */}
@@ -227,6 +231,25 @@ export default function BlogPostPage({ post }: BlogPostPageProps) {
           </motion.div>
         )}
 
+        {/* Llamado propio de la nota */}
+        {cta ? (
+          <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 mt-12">
+            <div className="rounded-2xl border border-rosa/30 bg-rosa/[0.06] p-6 md:p-8">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#5fb2dd]">{cta.kicker}</p>
+              <p className="mt-3 font-serif text-2xl leading-snug text-white">{cta.titulo}</p>
+              <p className="mt-3 text-white/70 font-light leading-relaxed">{cta.texto}</p>
+              {cta.detalle ? <p className="mt-3 text-sm text-white/60 leading-relaxed">{cta.detalle}</p> : null}
+              <Link
+                href={cta.href}
+                className="mt-6 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-rosa px-6 text-sm font-semibold text-white transition-colors hover:bg-[#ff5c9f] sm:w-auto"
+              >
+                {cta.boton}
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </section>
+        ) : null}
+
         {/* Preguntas frecuentes (solo notas con `faq`) */}
         {post.faq?.length ? (
           <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 mt-12" aria-labelledby="faq-nota">
@@ -243,25 +266,6 @@ export default function BlogPostPage({ post }: BlogPostPageProps) {
                   <p className="pb-4 text-white/55 font-light leading-relaxed">{f.a}</p>
                 </details>
               ))}
-            </div>
-          </section>
-        ) : null}
-
-        {/* Llamado propio de la nota */}
-        {cta ? (
-          <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 mt-12">
-            <div className="rounded-2xl border border-rosa/30 bg-rosa/[0.06] p-6 md:p-8">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#5fb2dd]">{cta.kicker}</p>
-              <p className="mt-3 font-serif text-2xl leading-snug text-white">{cta.titulo}</p>
-              <p className="mt-3 text-white/70 font-light leading-relaxed">{cta.texto}</p>
-              {cta.detalle ? <p className="mt-3 text-sm text-white/60 leading-relaxed">{cta.detalle}</p> : null}
-              <Link
-                href={cta.href}
-                className="mt-6 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-rosa px-6 text-sm font-semibold text-white transition-colors hover:bg-[#ff5c9f] sm:w-auto"
-              >
-                {cta.boton}
-                <ArrowRight className="h-4 w-4" />
-              </Link>
             </div>
           </section>
         ) : null}
