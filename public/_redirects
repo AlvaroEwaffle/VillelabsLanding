@@ -17,3 +17,32 @@
 # 18-nov-2026 temporal: la página vieja «Workshop gratis por YouTube» queda en el código (app/(main)/workshop); para volver, borrar estas 2 líneas.
 /workshop    /lista?src=workshop-viejo  302
 /workshop/   /lista?src=workshop-viejo  302
+# 20-nov-2026: notas viejas del blog despublicadas (Álvaro). El texto sigue en lib/blog-posts.ts (NOTAS_DESPUBLICADAS).
+/blog/landing-page-cost-chile-2026    /blog  301
+/blog/landing-page-cost-chile-2026/   /blog  301
+/blog/website-conversion-mistakes     /blog  301
+/blog/website-conversion-mistakes/    /blog  301
+/blog/shape-up-methodology-agency     /blog  301
+/blog/shape-up-methodology-agency/    /blog  301
+/blog/ai-chatbot-cost-chile-2026      /blog  301
+/blog/ai-chatbot-cost-chile-2026/     /blog  301
+/blog/puchacay-case-doubled-sales     /blog  301
+/blog/puchacay-case-doubled-sales/    /blog  301
+/blog/mvp-startup-cost-chile          /blog  301
+/blog/mvp-startup-cost-chile/         /blog  301
+/blog/ai-automation-2026              /blog  301
+/blog/ai-automation-2026/             /blog  301
+/blog/designing-platforms-shape-up    /blog  301
+/blog/designing-platforms-shape-up/   /blog  301
+/blog/shape-up-metodologia-agencia    /blog  301
+/blog/shape-up-metodologia-agencia/   /blog  301
+/blog/chatbot-ia-chile-costo-2026     /blog  301
+/blog/chatbot-ia-chile-costo-2026/    /blog  301
+/blog/caso-puchacay-duplicar-ventas   /blog  301
+/blog/caso-puchacay-duplicar-ventas/  /blog  301
+/blog/mvp-startup-chile-costo         /blog  301
+/blog/mvp-startup-chile-costo/        /blog  301
+/blog/automatizacion-ia-2026          /blog  301
+/blog/automatizacion-ia-2026/         /blog  301
+/blog/disenar-plataformas-shape-up    /blog  301
+/blog/disenar-plataformas-shape-up/   /blog  301

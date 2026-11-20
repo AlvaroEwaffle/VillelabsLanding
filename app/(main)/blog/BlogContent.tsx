@@ -114,7 +114,9 @@ export default function BlogContent() {
   const { language } = useTranslation();
   const c = COPY[language === 'en' ? 'en' : 'es'];
 
-  const posts = blogPosts.filter((p) => p.language === language);
+  // 20-nov-2026: ya no quedan notas en inglés publicadas; con ?lang=en el índice muestra las de español en vez de quedar vacío.
+  const enIdioma = blogPosts.filter((p) => p.language === language);
+  const posts = enIdioma.length ? enIdioma : blogPosts;
   const [primero, ...resto] = posts;
 
   return (

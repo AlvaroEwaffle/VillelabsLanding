@@ -39,8 +39,8 @@ interface BlogPostPageProps {
 
 export default function BlogPostPage({ post }: BlogPostPageProps) {
   const { t, language } = useTranslation();
-  // 20-nov-2026 (revisor): las notas de la marca (con `cta`) solo enlazan a otras notas de la marca, sin otros llamados.
-  const relatedPosts = blogPosts.filter((p) => p.slug !== post.slug && (!post.cta || Boolean(p.cta)));
+  // 20-nov-2026: tras despublicar las 14 notas viejas, bajo cualquier nota salen las otras notas publicadas (hoy 5, todas de la marca).
+  const relatedPosts = blogPosts.filter((p) => p.slug !== post.slug);
 
   // Split content roughly in half for mid-article CTA
   const contentParts = splitContentAtMidpoint(post.content);

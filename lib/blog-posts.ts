@@ -20,7 +20,31 @@ export interface BlogPost {
   seo?: { title: string; description: string; image: string; imageAlt: string };
 }
 
-export const blogPosts: BlogPost[] = [
+// 20-nov-2026 (Álvaro aprobó depurar el blog viejo): estas 14 notas quedan DESPUBLICADAS. El texto sigue abajo, intacto;
+// su page.tsx está en archivo/blog-despublicado/<slug>/ (fuera de app/, así que no se genera la página) y cada URL vieja
+// redirige 301 a /blog en public/_redirects. Para volver a publicar una: sacarla de este conjunto, devolver su carpeta a
+// app/(main)/blog/<slug>/ y borrar su línea de _redirects.
+export const NOTAS_DESPUBLICADAS = new Set<string>([
+  // En inglés
+  'landing-page-cost-chile-2026',
+  'website-conversion-mistakes',
+  'shape-up-methodology-agency',
+  'ai-chatbot-cost-chile-2026',
+  'puchacay-case-doubled-sales',
+  'mvp-startup-cost-chile',
+  'ai-automation-2026',
+  'designing-platforms-shape-up',
+  // En español
+  'shape-up-metodologia-agencia',
+  'chatbot-ia-chile-costo-2026',
+  'caso-puchacay-duplicar-ventas',
+  'mvp-startup-chile-costo',
+  'automatizacion-ia-2026',
+  'disenar-plataformas-shape-up',
+]);
+
+/** Todas las notas, publicadas o no (archivo). Lo público usa `blogPosts`. */
+export const todasLasNotas: BlogPost[] = [
   // --- Blog de la marca «Álvaro Villena IA» (20-nov-2026): van primero en el índice. Viven en lib/blog-notas-marca.ts ---
   ...notasMarca,
   // --- Notas nuevas (26-oct-2026), adaptadas de los guiones de los reels de Álvaro (alvaro-reels/src/*.json) ---
@@ -925,6 +949,10 @@ export const blogPosts: BlogPost[] = [
   },
 ];
 
+/** Notas publicadas: índice, «Más artículos», sitemap. */
+export const blogPosts: BlogPost[] = todasLasNotas.filter((p) => !NOTAS_DESPUBLICADAS.has(p.slug));
+
+/** Busca en todas (también las despublicadas), para que las páginas archivadas sigan compilando si se restauran. */
 export function getBlogPost(slug: string): BlogPost | undefined {
-  return blogPosts.find((post) => post.slug === slug);
+  return todasLasNotas.find((post) => post.slug === slug);
 }
