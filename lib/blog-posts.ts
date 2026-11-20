@@ -1,3 +1,5 @@
+import { notasMarca } from './blog-notas-marca';
+
 export interface BlogPost {
   slug: string;
   title: string;
@@ -8,9 +10,17 @@ export interface BlogPost {
   readTime: string;
   keywords: string[];
   language: 'en' | 'es';
+  /** Fecha ISO (AAAA-MM-DD) cuando se conoce el día. La usan el JSON-LD y el sitemap; sin ella mandan las reglas viejas. */
+  isoDate?: string;
+  /** Preguntas frecuentes: se muestran al final de la nota y salen como FAQPage en el JSON-LD. */
+  faq?: { q: string; a: string }[];
+  /** Llamado único de la nota. Si está, BlogPostPage no muestra los llamados genéricos (WhatsApp / diagnóstico / contacto). */
+  cta?: { kicker: string; titulo: string; texto: string; detalle?: string; boton: string; href: string };
 }
 
 export const blogPosts: BlogPost[] = [
+  // --- Blog de la marca «Álvaro Villena IA» (20-nov-2026): van primero en el índice. Viven en lib/blog-notas-marca.ts ---
+  ...notasMarca,
   // --- Notas nuevas (26-oct-2026), adaptadas de los guiones de los reels de Álvaro (alvaro-reels/src/*.json) ---
   {
     slug: 'cinco-niveles-ia-en-tu-negocio',

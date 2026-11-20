@@ -45,7 +45,8 @@ export default function BlogPostPage({ post }: BlogPostPageProps) {
   const contentParts = splitContentAtMidpoint(post.content);
 
   // Octubre: 26-oct-2026. Marzo: el blog solo dice «Marzo 2026», así que va año-mes (ISO 8601), sin inventar el día.
-  const fecha = post.date.startsWith('Octubre') ? '2026-10-26' : '2026-03';
+  // 20-nov-2026: las notas con `isoDate` traen su día exacto.
+  const fecha = post.isoDate ?? (post.date.startsWith('Octubre') ? '2026-10-26' : '2026-03');
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -75,6 +76,19 @@ export default function BlogPostPage({ post }: BlogPostPageProps) {
     },
     keywords: post.keywords.join(', '),
   };
+  // 20-nov-2026: solo las notas que traen `faq` (blog de la marca) suman FAQPage; las demás quedan igual.
+  const faqSchema = post.faq?.length
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: post.faq.map((p) => ({
+          '@type': 'Question',
+          name: p.q,
+          acceptedAnswer: { '@type': 'Answer', text: p.a },
+        })),
+      }
+    : null;
+  const cta = post.cta;
 
   return (
     <>
@@ -83,6 +97,9 @@ export default function BlogPostPage({ post }: BlogPostPageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
       />
+      {faqSchema ? (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      ) : null}
 
       {/* El <html> dice «es» en todo el sitio (export estático): las notas en inglés declaran su idioma aquí. */}
       <main lang={post.language === 'en' ? 'en' : 'es'} className="pt-24 md:pt-32 pb-16 md:pb-24">
@@ -157,11 +174,12 @@ export default function BlogPostPage({ post }: BlogPostPageProps) {
           <motion.div
             variants={itemVariants}
             className="blog-content"
-            dangerouslySetInnerHTML={{ __html: contentParts[0] }}
+            dangerouslySetInnerHTML={{ __html: cta ? post.content : contentParts[0] }}
           />
         </motion.div>
 
-        {/* Mid-article CTA */}
+        {/* Mid-article CTA (las notas con `cta` propio no lo llevan: un solo llamado) */}
+        {!cta && (
         <motion.div
           className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 my-12"
           initial="hidden"
@@ -190,9 +208,10 @@ export default function BlogPostPage({ post }: BlogPostPageProps) {
             </a>
           </motion.div>
         </motion.div>
+        )}
 
         {/* Content - second half */}
-        {contentParts[1] && (
+        {!cta && contentParts[1] && (
           <motion.div
             className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8"
             initial="hidden"
@@ -208,7 +227,47 @@ export default function BlogPostPage({ post }: BlogPostPageProps) {
           </motion.div>
         )}
 
+        {/* Preguntas frecuentes (solo notas con `faq`) */}
+        {post.faq?.length ? (
+          <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 mt-12" aria-labelledby="faq-nota">
+            <h2 id="faq-nota" className="text-white text-2xl font-light mb-4">
+              Preguntas frecuentes
+            </h2>
+            <div className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
+              {post.faq.map((f) => (
+                <details key={f.q} className="group py-1">
+                  <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-4 py-3 text-base text-white/85 [&::-webkit-details-marker]:hidden">
+                    <span>{f.q}</span>
+                    <span aria-hidden className="text-accent text-xl leading-none transition-transform group-open:rotate-45">+</span>
+                  </summary>
+                  <p className="pb-4 text-white/55 font-light leading-relaxed">{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        ) : null}
+
+        {/* Llamado propio de la nota */}
+        {cta ? (
+          <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 mt-12">
+            <div className="rounded-2xl border border-rosa/30 bg-rosa/[0.06] p-6 md:p-8">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#5fb2dd]">{cta.kicker}</p>
+              <p className="mt-3 font-serif text-2xl leading-snug text-white">{cta.titulo}</p>
+              <p className="mt-3 text-white/70 font-light leading-relaxed">{cta.texto}</p>
+              {cta.detalle ? <p className="mt-3 text-sm text-white/60 leading-relaxed">{cta.detalle}</p> : null}
+              <Link
+                href={cta.href}
+                className="mt-6 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-rosa px-6 text-sm font-semibold text-white transition-colors hover:bg-[#ff5c9f] sm:w-auto"
+              >
+                {cta.boton}
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </section>
+        ) : null}
+
         {/* End CTA */}
+        {!cta && (
         <motion.div
           className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 mt-16"
           initial="hidden"
@@ -245,6 +304,7 @@ export default function BlogPostPage({ post }: BlogPostPageProps) {
             </div>
           </motion.div>
         </motion.div>
+        )}
 
         {/* Related posts */}
         {relatedPosts.length > 0 && (
