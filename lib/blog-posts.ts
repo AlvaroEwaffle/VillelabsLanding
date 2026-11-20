@@ -16,6 +16,8 @@ export interface BlogPost {
   faq?: { q: string; a: string }[];
   /** Llamado único de la nota. Si está, BlogPostPage no muestra los llamados genéricos (WhatsApp / diagnóstico / contacto). */
   cta?: { kicker: string; titulo: string; texto: string; detalle?: string; boton: string; href: string };
+  /** SEO (20-nov-2026): <title> corto (≤ 48 caracteres, la plantilla suma « | Villelab»), meta description de 140–160 e imagen OG 1200×630. */
+  seo?: { title: string; description: string; image: string; imageAlt: string };
 }
 
 export const blogPosts: BlogPost[] = [

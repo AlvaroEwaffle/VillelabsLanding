@@ -50,7 +50,11 @@ export default function BlogPostPage({ post }: BlogPostPageProps) {
   const fecha = post.isoDate ?? (post.date.startsWith('Octubre') ? '2026-10-26' : '2026-03');
   const articleSchema = {
     '@context': 'https://schema.org',
-    '@type': 'Article',
+    // 20-nov-2026 (SEO): las notas con `seo` van como BlogPosting con imagen y url; las demás siguen como Article.
+    '@type': post.seo ? 'BlogPosting' : 'Article',
+    ...(post.seo
+      ? { url: `${SITE_URL}/blog/${post.slug}`, image: `${SITE_URL}${post.seo.image}`, articleSection: post.category }
+      : {}),
     headline: post.title,
     description: post.excerpt,
     // 13-nov-2026 (AI SEO): fecha real (las notas de octubre decían marzo), idioma del artículo y autor enlazado a /sobre-mi.

@@ -33,5 +33,8 @@ Actualizado el 13 de noviembre de 2026. Los precios de abajo son los que muestra
 - [Sobre mí](https://villelab.com/sobre-mi): formación, trayectoria y equipo.
 - [Proyectos](https://villelab.com/work)
 - [Blog](https://villelab.com/blog)
+  - [Antes de usar la IA para responder tu WhatsApp: escribe qué puede decir tu asistente y qué no](https://villelab.com/blog/antes-de-conectar-ia-a-whatsapp): la hoja de un asistente de IA (lo que puede decir, lo que no y qué hace cuando no sabe) y cómo probarla en un chat antes de usarla con clientes.
+  - [Si llevas semanas en el mismo chat con la IA, puede que por eso te responda peor](https://villelab.com/blog/ia-responde-peor-chat-largo): por qué un chat largo mezcla reglas viejas con las vigentes y cómo pasar a un chat nuevo con un resumen revisado.
+  - [Si le pides a la IA que revise lo que ella misma escribió, te puede dejar pasar lo grave](https://villelab.com/blog/ia-revisa-lo-que-escribio): una prueba con una clínica de ejemplo y cómo revisar en un chat limpio (rol, qué es grave, máximo cinco observaciones, la frase exacta).
 - [Contacto](https://villelab.com/contact)
 - [Mapa del sitio](https://villelab.com/sitemap.xml)

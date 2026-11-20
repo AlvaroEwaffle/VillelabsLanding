@@ -9,6 +9,8 @@ import type { BlogPost } from './blog-posts';
  * pruebas reales en ~/.claude/youtube-alvaro/demos/{chat-largo,revisor-limpio}/ (19-nov-2026, negocios de ejemplo).
  * Fuente externa abierta el 20-nov-2026: Chroma, «Context Rot» (14-jul-2025, 18 modelos).
  * Límites: sin precio, «Taller en vivo», sin hora de apertura del jueves 26, sin «automático»/«responde solo»/«24/7» y afines.
+ * SEO (20-nov, pedido de Álvaro): `seo` con <title> corto, description e imagen OG propia (public/og/blog-<slug>.jpg, solo texto);
+ * enlaces internos solo entre estas 3 notas, envolviendo palabras ya aprobadas por el revisor.
  * Un solo llamado por nota (`cta`): BlogPostPage no muestra el WhatsApp de «diagnóstico» cuando la nota trae `cta`.
  * El link a /lista lleva solo ?src=blog-<slug> (lo que /lista registra; UTM en un link interno abriría otra sesión en GA4).
  * /esqueleto no registra src: ahí va UTM, como en app/lista/textos.ts.
@@ -26,6 +28,13 @@ const ctaTaller = (slug: string, texto: string): NonNullable<BlogPost['cta']> =>
 export const notasMarca: BlogPost[] = [
   {
     slug: 'antes-de-conectar-ia-a-whatsapp',
+    seo: {
+      title: 'Asistente de IA en WhatsApp: qué puede decir',
+      description:
+        'Antes de usar la IA para responder tu WhatsApp, escribe una hoja: lo que tu asistente puede decir, lo que no y qué hace cuando no sabe. Así no inventa.',
+      image: '/og/blog-antes-de-conectar-ia-a-whatsapp.jpg',
+      imageAlt: 'Antes de usar la IA para responder tu WhatsApp, escribe qué puede decir tu asistente y qué no',
+    },
     title: 'Antes de usar la IA para responder tu WhatsApp: escribe qué puede decir tu asistente y qué no',
     date: '20 de noviembre de 2026',
     isoDate: '2026-11-20',
@@ -73,7 +82,7 @@ export const notasMarca: BlogPost[] = [
 
 <h2>Y qué hace cuando no sabe</h2>
 <p>La tercera parte de la hoja es la más simple: qué pasa cuando la pregunta no está escrita. La respuesta sana es que esa conversación pasa por ti. Por ejemplo: «Déjame confirmarlo y te respondo». Mejor un cliente que espera una respuesta que uno que recibió un «sí» que no podías cumplir.</p>
-<p>Al partir, lo más seguro es que el asistente te prepare las respuestas y tú las revises antes de enviarlas. Con el tiempo vas viendo qué preguntas maneja bien y dónde le falta información a la hoja.</p>
+<p>Al partir, lo más seguro es que el asistente te prepare las respuestas y <a href="/blog/ia-revisa-lo-que-escribio">tú las revises antes de enviarlas</a>. Con el tiempo vas viendo qué preguntas maneja bien y dónde le falta información a la hoja.</p>
 
 <h2>Pruébala antes de conectar nada</h2>
 <p>Con la hoja escrita, puedes probarla hoy mismo sin conectar nada. Pega la hoja en un chat con la IA y escríbele como si fueras un cliente: pregúntale algo que está en la hoja, algo que no está, y pídele un descuento. Si inventa, a la hoja le falta una regla. La agregas y vuelves a probar.</p>
@@ -112,6 +121,13 @@ export const notasMarca: BlogPost[] = [
   },
   {
     slug: 'ia-responde-peor-chat-largo',
+    seo: {
+      title: '¿La IA te responde peor en un chat largo?',
+      description:
+        'La IA vuelve a leer toda la conversación cada vez que le escribes. En un chat de semanas se mezclan reglas viejas. Qué hacer: resumen, chat nuevo y revisar.',
+      image: '/og/blog-ia-responde-peor-chat-largo.jpg',
+      imageAlt: '¿Semanas en el mismo chat con la IA? Puede que por eso te responda peor',
+    },
     title: 'Si llevas semanas en el mismo chat con la IA, puede que por eso te responda peor',
     date: '20 de noviembre de 2026',
     isoDate: '2026-11-20',
@@ -164,7 +180,7 @@ export const notasMarca: BlogPost[] = [
 
 <h2>Si es el asistente de tu negocio, sus reglas no pueden vivir en un chat</h2>
 <p>Todo esto se vuelve más serio cuando la IA prepara respuestas para tus clientes. Si las reglas de tu negocio están desparramadas en un chat de semanas, tu asistente puede confundir el precio viejo con el nuevo, igual que en la pastelería.</p>
-<p>Las reglas de un asistente van en una hoja aparte: qué responde, qué nunca promete y cuándo te pasa la conversación a ti. Si cambias un precio, lo cambias en la hoja, no en el mensaje número cuarenta de un chat.</p>
+<p>Las reglas de un asistente van en <a href="/blog/antes-de-conectar-ia-a-whatsapp">una hoja aparte</a>: qué responde, qué nunca promete y cuándo te pasa la conversación a ti. Si cambias un precio, lo cambias en la hoja, no en el mensaje número cuarenta de un chat.</p>
 
 <h2>En resumen</h2>
 <ul>
@@ -199,6 +215,13 @@ export const notasMarca: BlogPost[] = [
   },
   {
     slug: 'ia-revisa-lo-que-escribio',
+    seo: {
+      title: '¿Sirve que la IA revise su propio texto?',
+      description:
+        'Si la IA revisa su propio texto en el mismo chat, puede dejar pasar lo grave. Cómo revisar en un chat limpio: rol, qué es grave, cinco observaciones y la frase.',
+      image: '/og/blog-ia-revisa-lo-que-escribio.jpg',
+      imageAlt: 'Si la IA revisa lo que ella misma escribió, puede dejar pasar lo grave',
+    },
     title: 'Si le pides a la IA que revise lo que ella misma escribió, te puede dejar pasar lo grave',
     date: '20 de noviembre de 2026',
     isoDate: '2026-11-20',
@@ -239,7 +262,7 @@ export const notasMarca: BlogPost[] = [
 
 <h2>Por qué creo que funcionó mejor</h2>
 <p>Hay dos razones, y conviene ser honesto con las dos.</p>
-<p>La primera es el chat limpio. Mi explicación: en el mismo chat, la IA revisa con todo lo que ya pensó al escribir: la intención, el tono que buscaba, lo que quería decir. Le cuesta mirar el texto como lo va a leer alguien que no estaba ahí. En un chat nuevo solo tiene el texto, igual que tu cliente.</p>
+<p>La primera es el chat limpio. Mi explicación: en el mismo chat, la IA revisa con todo lo que ya pensó al escribir: la intención, el tono que buscaba, lo que quería decir. Le cuesta mirar el texto como lo va a leer alguien que no estaba ahí. En <a href="/blog/ia-responde-peor-chat-largo">un chat nuevo</a> solo tiene el texto, igual que tu cliente.</p>
 <p>La segunda es que al chat limpio le dije qué era grave, y al mismo chat no. Así que el tip son las dos cosas juntas: otro chat y criterios claros. Fue una sola prueba, no una ley: a veces el mismo chat sí encuentra cosas. Pero cuando lo que está en juego es una promesa a un cliente, vale la pena el minuto extra.</p>
 
 <h2>Cómo hacerlo con tus propios mensajes</h2>
@@ -253,7 +276,7 @@ export const notasMarca: BlogPost[] = [
 
 <h2>¿Y quién revisa lo que tu asistente le prepara a tus clientes?</h2>
 <p>Esta pregunta importa más que la del ejemplo. Si usas la IA para preparar respuestas a tus clientes, alguien tiene que revisar lo que dicen antes de que salgan. Y ese alguien no debería ser el mismo chat que las escribió.</p>
-<p>La forma más simple: lo que tu asistente prepara, lo apruebas tú antes de enviarlo. Y lo que es grave en tu negocio queda escrito en sus reglas, para que ni el que escribe ni el que revisa tengan que adivinarlo.</p>
+<p>La forma más simple: lo que tu asistente prepara, lo apruebas tú antes de enviarlo. Y lo que es grave en tu negocio queda <a href="/blog/antes-de-conectar-ia-a-whatsapp">escrito en sus reglas</a>, para que ni el que escribe ni el que revisa tengan que adivinarlo.</p>
 
 <h2>En resumen</h2>
 <ul>
