@@ -3,7 +3,8 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { TALLER } from '@/lib/productos/taller';
-import TextoExp25 from './Exp25';
+import TextoExp25, { IconoWhatsApp } from './Exp25';
+import { EXP25_SOBRE } from './sorteo';
 import { medirToque } from './medicion';
 import { EXP25_BOTON } from './textos';
 
@@ -69,7 +70,15 @@ export default function BarraFija() {
         className="mx-auto flex min-h-[52px] max-w-sm cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#FF3D8B] px-3 text-[length:clamp(16px,5.2vw,19px)] font-bold text-white transition-colors duration-200 hover:bg-[#ff5c9f] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/70"
       >
         <TextoExp25 a="Entrar al grupo de WhatsApp " b={`${EXP25_BOTON} `} />
-        <ArrowRight className="h-5 w-5" aria-hidden />
+        {/* Revisor 20-nov: en 25B la barra no tiene línea de abajo, así que el ícono de WhatsApp reemplaza la flecha. */}
+        {EXP25_SOBRE ? (
+          <>
+            <ArrowRight className="exp25-a h-5 w-5" aria-hidden />
+            <IconoWhatsApp className="exp25-b h-5 w-5" />
+          </>
+        ) : (
+          <ArrowRight className="h-5 w-5" aria-hidden />
+        )}
       </a>
     </div>
   );
