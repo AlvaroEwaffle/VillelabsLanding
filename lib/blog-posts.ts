@@ -1,4 +1,4 @@
-import { notasMarca } from './blog-notas-marca';
+import { ctaTaller, notasMarca } from './blog-notas-marca';
 
 export interface BlogPost {
   slug: string;
@@ -50,6 +50,8 @@ export const todasLasNotas: BlogPost[] = [
   // --- Notas nuevas (26-oct-2026), adaptadas de los guiones de los reels de Álvaro (alvaro-reels/src/*.json) ---
   {
     slug: 'cinco-niveles-ia-en-tu-negocio',
+    // 20-nov-2026: mismo recuadro del taller que las notas de la marca (reemplaza los llamados genéricos de sitio web).
+    cta: ctaTaller('cinco-niveles-ia-en-tu-negocio'),
     title: '¿En qué nivel de IA está tu negocio? Hay cinco',
     date: 'Octubre 2026',
     excerpt:
@@ -82,6 +84,8 @@ export const todasLasNotas: BlogPost[] = [
   },
   {
     slug: 'agente-decide-solo-o-pregunta',
+    // 20-nov-2026: mismo recuadro del taller que las notas de la marca (reemplaza los llamados genéricos de sitio web).
+    cta: ctaTaller('agente-decide-solo-o-pregunta'),
     title: '¿Tu agente debería decidir solo o preguntarte primero?',
     date: 'Octubre 2026',
     excerpt:
@@ -118,6 +122,8 @@ export const todasLasNotas: BlogPost[] = [
   },
   {
     slug: 'por-que-la-ia-se-olvida-pizarra-y-cuaderno',
+    // 20-nov-2026: mismo recuadro del taller que las notas de la marca (reemplaza los llamados genéricos de sitio web).
+    cta: ctaTaller('por-que-la-ia-se-olvida-pizarra-y-cuaderno'),
     title: 'Por qué la IA se olvida de lo que le contaste ayer',
     date: 'Octubre 2026',
     excerpt:

@@ -16,7 +16,10 @@ import type { BlogPost } from './blog-posts';
  * /esqueleto no registra src: ahí va UTM, como en app/lista/textos.ts.
  */
 
-const ctaTaller = (slug: string, texto: string): NonNullable<BlogPost['cta']> => ({
+export const ctaTaller = (
+  slug: string,
+  texto = 'En vivo, armamos juntos el asistente de IA de tu negocio, con sus reglas en una hoja.'
+): NonNullable<BlogPost['cta']> => ({
   kicker: 'Taller en vivo',
   titulo: 'Arma el asistente de IA de tu negocio',
   texto,
