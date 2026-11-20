@@ -3,7 +3,9 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { TALLER } from '@/lib/productos/taller';
+import TextoExp25 from './Exp25';
 import { medirToque } from './medicion';
+import { EXP25_BOTON } from './textos';
 
 // Barra fija inferior con el botón al grupo (EXP-24, solo B: vive dentro de .cola-b, que en A no se muestra). 19-nov-2026,
 // pedido de Álvaro tras ver las capturas. Aparece cuando el botón 1 ya quedó arriba del pantallazo y se esconde mientras
@@ -66,7 +68,8 @@ export default function BarraFija() {
         onClick={() => medirToque('fijo')}
         className="mx-auto flex min-h-[52px] max-w-sm cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#FF3D8B] px-3 text-[length:clamp(16px,5.2vw,19px)] font-bold text-white transition-colors duration-200 hover:bg-[#ff5c9f] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/70"
       >
-        Entrar al grupo de WhatsApp <ArrowRight className="h-5 w-5" aria-hidden />
+        <TextoExp25 a="Entrar al grupo de WhatsApp " b={`${EXP25_BOTON} `} />
+        <ArrowRight className="h-5 w-5" aria-hidden />
       </a>
     </div>
   );

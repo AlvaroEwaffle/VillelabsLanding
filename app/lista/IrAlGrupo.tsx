@@ -4,7 +4,8 @@ import { useSyncExternalStore } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { TALLER } from '@/lib/productos/taller';
 import { medirToque } from './medicion';
-import { NOTA_GRUPO } from './textos';
+import TextoExp25 from './Exp25';
+import { EXP25_BOTON, NOTA_GRUPO } from './textos';
 
 // Botón al grupo del taller (ver app/lista/page.tsx). EXP-24 (19-nov-2026): hay hasta tres (1 en la pantalla 1, 2 y 3
 // en la cola de B); cada toque se mide con su posición («lista · v=B · botón 2 · src=…»).
@@ -36,7 +37,8 @@ export default function IrAlGrupo({ boton, nota = false, className = 'mt-4' }: {
         // grande. En pantallas de 320 px baja a ~17 px para que entre en una línea.
         className="inline-flex min-h-[56px] w-full cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#FF3D8B] px-3 text-[length:clamp(16px,5.2vw,19px)] font-bold text-white shadow-rosa transition-colors duration-200 hover:bg-[#ff5c9f] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/70"
       >
-        Entrar al grupo de WhatsApp <ArrowRight className="h-5 w-5" aria-hidden />
+        <TextoExp25 a="Entrar al grupo de WhatsApp " b={`${EXP25_BOTON} `} />
+        <ArrowRight className="h-5 w-5" aria-hidden />
       </a>
       {nota && <p className="mt-2 text-center text-sm text-slate-300">{NOTA_GRUPO}</p>}
       {enAppMeta && (

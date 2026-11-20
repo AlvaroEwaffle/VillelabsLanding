@@ -4,7 +4,9 @@ import { useId, useRef, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { registrarLead } from '@/lib/productos/leads';
 import { correoValido } from '@/lib/productos/esqueleto/parcial';
-import { medirCorreo, visitaLista } from './medicion';
+import { medirCorreo, medirHoja, visitaLista } from './medicion';
+import { conHoja } from './sorteo';
+import { EXP25_GRACIAS_HOJA, EXP25_HOJA_HREF, EXP25_HOJA_TEXTO } from './textos';
 
 // Segundo camino de /lista (19-nov-2026, Álvaro 18:31): para quien no quiere entrar al grupo, nombre + correo y le aviso
 // por correo cuando abra las inscripciones. Secundario: un enlace plegado bajo el botón 1 (A y B) y antes del cierre (B).
@@ -77,9 +79,22 @@ export default function PorCorreo({ lugar, className = '' }: { lugar: 1 | 2; cla
       </button>
       <div id={`${id}-panel`} hidden={!abierto} data-sin-barra={abierto ? '' : undefined} className="mt-2 rounded-2xl border border-white/10 bg-white/[0.04] p-4">
         {estado === 'listo' ? (
-          <p role="status" className="text-base text-white">
-            Listo. Te escribo al correo cuando abra las inscripciones.
-          </p>
+          // EXP-25 B: la hoja va en pantalla (no se promete por correo: desde villelab.com cae en spam). Fuera de 25B, igual que hoy.
+          conHoja(visitaLista().v) ? (
+            <div role="status">
+              <p className="text-base text-white">Listo. Te escribo al correo cuando abra las inscripciones.</p>
+              <p className="mt-3 text-[15px] leading-snug text-slate-200">
+                {EXP25_GRACIAS_HOJA}{' '}
+                <a href={EXP25_HOJA_HREF} onClick={medirHoja} className="font-semibold text-[#5fb2dd] underline underline-offset-4 hover:text-white">
+                  {EXP25_HOJA_TEXTO}
+                </a>
+              </p>
+            </div>
+          ) : (
+            <p role="status" className="text-base text-white">
+              Listo. Te escribo al correo cuando abra las inscripciones.
+            </p>
+          )
         ) : (
           <form noValidate onSubmit={enviar} className="space-y-3">
             <div>

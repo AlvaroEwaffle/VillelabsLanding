@@ -4,16 +4,19 @@
 //   - Carga  → «lista · v=A · src=X»                 + GA4 lista_click  { src, v }
 //   - Toque  → «lista · v=B · botón 2 · src=X»       + GA4 lista_boton  { src, v, boton }   (sendBeacon, sin esperar)
 //              (la barra fija inferior de B es «botón fijo»)
-//   - Scroll → «lista · v=B · scroll 50 % · src=X»   + GA4 lista_scroll { src, v, pct }     (solo B, 25/50/75 una vez)
+//   - Scroll → «lista · v=B · scroll 50 % · src=X»   + GA4 lista_scroll { src, v, pct }     (solo el largo, 25/50/75 una vez)
 //   - FAQ    → «lista · v=B · faq 2 «¿…?» · src=X»  + GA4 lista_faq    { src, v, pregunta } (cada pregunta, la 1.ª vez)
 //   - Correo → «lista · v=A · correo abierto|enviado · src=X» + GA4 lista_correo_abierto|enviado { src, v, lugar }
 //              (el registro mismo además sale como «🎯 Nuevo registro en lista-taller» por lib/productos/leads.ts)
+// EXP-25 encendido (interruptor EXP25_SOBRE en sorteo.ts): los mismos textos con v=25A | v=25B («lista · v=25B · botón 1 · src=X»)
+// y la etiqueta «[EXP-25 A|B]» en Slack; GA4 recibe v=25A|25B. Solo en 25B: «lista · v=25B · hoja · src=X» (+ GA4 lista_hoja) al tocar
+// el link a /esqueleto de la pantalla de gracias del correo. El registro por correo queda con version:25a|25b.
 // Pruebas: ?src=qa…, ?qa o navigator.webdriver no mandan nada (ni Slack ni GA4). En localhost eventos.ts no manda a Slack.
 // Lector: ~/.claude/embudo-villelab/lista-boton.mjs (lee el formato viejo «lista · src=» y el nuevo, por versión y botón).
 
 import { eventosActivos, registrarEvento, sid } from '@/lib/productos/eventos';
 import { srcLista } from '@/lib/productos/taller';
-import { asignarVersion, type VersionLista } from './sorteo';
+import { asignarVersionMedida, EXP25_SOBRE, type VersionMedida } from './sorteo';
 
 const MEDICION_GA4 = 'G-8KYM943L8X';
 // Misma clave que usa lib/productos/eventos.ts para el hilo de Slack de la visita.
@@ -28,7 +31,10 @@ type VentanaGtag = typeof window & {
 export interface VisitaLista {
   src: string;
   prueba: boolean;
-  v: VersionLista;
+  /** A|B de EXP-24, o 25A|25B con EXP-25 encendido (ver sorteo.ts). */
+  v: VersionMedida;
+  /** ¿Ve la cola (el largo)? Apagado EXP-25: v === 'B'. Encendido: si la ganadora de EXP-24 fue B. */
+  larga: boolean;
 }
 
 let visita: VisitaLista | null = null;
@@ -45,7 +51,7 @@ export function visitaLista(): VisitaLista {
   } catch {
     /* src directo, no prueba */
   }
-  visita = { src, prueba, v: asignarVersion() };
+  visita = { src, prueba, ...asignarVersionMedida() };
   return visita;
 }
 
@@ -80,9 +86,14 @@ function ga4(evento: string, params: Record<string, unknown>) {
   }
 }
 
-function slack(detalle: string, v: VersionLista) {
+// Etiqueta de Slack: «[EXP-24 A|B]» o, con EXP-25 encendido, «[EXP-25 A|B]» (functions/api/evento.ts solo acepta A|B|C|C2).
+function etiqueta(v: VersionMedida): { exp: string; variante: string } {
+  return EXP25_SOBRE ? { exp: '25', variante: v.replace('25', '') } : { exp: '24', variante: v };
+}
+
+function slack(detalle: string, v: VersionMedida) {
   try {
-    registrarEvento('paso', { detalle, exp: '24', variante: v });
+    registrarEvento('paso', { detalle, ...etiqueta(v) });
   } catch {
     /* sin Slack la página sigue */
   }
@@ -120,6 +131,33 @@ export function medirCorreo(paso: 'abierto' | 'enviado', lugar: 1 | 2) {
   ga4(paso === 'abierto' ? 'lista_correo_abierto' : 'lista_correo_enviado', { src, v, lugar });
 }
 
+/** Aviso a Slack en el mismo toque (sendBeacon o fetch keepalive), sin esperar la cola: la página puede irse enseguida. */
+function avisoInmediato(detalle: string, v: VersionMedida) {
+  if (!eventosActivos()) return;
+  let hilo: string | undefined;
+  try {
+    hilo = sessionStorage.getItem(CLAVE_HILO) ?? undefined;
+  } catch {
+    /* sin almacenamiento: va como mensaje propio */
+  }
+  const cuerpo = JSON.stringify({ tipo: 'paso', sid: sid(), hilo, ruta: location.pathname, ...etiqueta(v), detalle });
+  let enviado = false;
+  try {
+    enviado = Boolean(navigator.sendBeacon?.('/api/evento', new Blob([cuerpo], { type: 'text/plain' })));
+  } catch {
+    /* cae al fetch */
+  }
+  if (!enviado) {
+    try {
+      void fetch('/api/evento', { method: 'POST', headers: { 'content-type': 'text/plain' }, body: cuerpo, keepalive: true }).catch(
+        () => {},
+      );
+    } catch {
+      /* se pierde este aviso y listo */
+    }
+  }
+}
+
 /**
  * Toque de un botón al grupo. Sale en el mismo toque con sendBeacon (o fetch keepalive) y sin preventDefault: la
  * navegación al grupo no espera a nada. No pasa por la cola de eventos (que espera la respuesta de la carga).
@@ -127,33 +165,21 @@ export function medirCorreo(paso: 'abierto' | 'enviado', lugar: 1 | 2) {
 export function medirToque(boton: 1 | 2 | 3 | 'fijo') {
   const { src, prueba, v } = visitaLista();
   if (prueba) return;
-  const detalle = `lista · v=${v} · botón ${boton} · src=${src}`;
-  if (eventosActivos()) {
-    let hilo: string | undefined;
-    try {
-      hilo = sessionStorage.getItem(CLAVE_HILO) ?? undefined;
-    } catch {
-      /* sin almacenamiento: va como mensaje propio */
-    }
-    const cuerpo = JSON.stringify({ tipo: 'paso', sid: sid(), hilo, ruta: location.pathname, exp: '24', variante: v, detalle });
-    let enviado = false;
-    try {
-      enviado = Boolean(navigator.sendBeacon?.('/api/evento', new Blob([cuerpo], { type: 'text/plain' })));
-    } catch {
-      /* cae al fetch */
-    }
-    if (!enviado) {
-      try {
-        void fetch('/api/evento', { method: 'POST', headers: { 'content-type': 'text/plain' }, body: cuerpo, keepalive: true }).catch(
-          () => {},
-        );
-      } catch {
-        /* se pierde este aviso y listo */
-      }
-    }
-  }
+  avisoInmediato(`lista · v=${v} · botón ${boton} · src=${src}`, v);
   try {
     conGtag().gtag!('event', 'lista_boton', { src, v, boton, send_to: MEDICION_GA4, transport_type: 'beacon' });
+  } catch {
+    /* sin GA4 igual navega */
+  }
+}
+
+/** EXP-25 B: tocó el link a la hoja (/esqueleto) en la pantalla de gracias del correo. «lista · v=25B · hoja · src=X». */
+export function medirHoja() {
+  const { src, prueba, v } = visitaLista();
+  if (prueba) return;
+  avisoInmediato(`lista · v=${v} · hoja · src=${src}`, v);
+  try {
+    conGtag().gtag!('event', 'lista_hoja', { src, v, send_to: MEDICION_GA4, transport_type: 'beacon' });
   } catch {
     /* sin GA4 igual navega */
   }

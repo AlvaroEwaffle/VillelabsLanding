@@ -10,8 +10,9 @@ import IrAlGrupo from './IrAlGrupo';
 import MedirLista from './MedirLista';
 import PorCorreo from './PorCorreo';
 import Preguntas, { type Pregunta } from './Preguntas';
-import { SCRIPT_EXP24 } from './sorteo';
-import { NOTA_GRUPO } from './textos';
+import TextoExp25, { CSS_EXP25 } from './Exp25';
+import { SCRIPT_SORTEO } from './sorteo';
+import { EXP25_RECUADRO, NOTA_GRUPO } from './textos';
 
 // /lista?src=<origen> — puerta medida al grupo de WhatsApp del taller del mié 2-dic-2026 (18-nov-2026, propuesta del
 // embudo-analista). Mide la carga («🧭 lista · src=…» en #revenue-villelab y GA4 lista_click con src) y el toque del botón
@@ -52,7 +53,8 @@ export const metadata: Metadata = {
 const fraunces = Fraunces({ variable: '--font-fraunces', subsets: ['latin'], weight: ['400', '600'] });
 
 // La cola nace oculta y solo se muestra con data-exp24="B" en <html> (lo pone SCRIPT_EXP24 antes de pintarla): sin parpadeo.
-const CSS_EXP24 = `.cola-b{display:none}html[data-exp24="B"] .cola-b{display:block}${CSS_ANIMAR}`;
+// EXP-25 encendido suma CSS_EXP25 (texto A o B según data-exp25); apagado es cadena vacía y el CSS queda igual que hoy.
+const CSS_EXP24 = `.cola-b{display:none}html[data-exp24="B"] .cola-b{display:block}${CSS_ANIMAR}${CSS_EXP25}`;
 
 type Item = { icono: LucideIcon; titulo: string; texto: string };
 
@@ -153,7 +155,7 @@ function Banda({ children, alterna = false, id }: { children: React.ReactNode; a
 export default function ListaPage() {
   return (
     <main className={`${fraunces.variable} min-h-[100svh] bg-[#0f172a] text-slate-200`}>
-      <script dangerouslySetInnerHTML={{ __html: SCRIPT_EXP24 }} />
+      <script dangerouslySetInnerHTML={{ __html: SCRIPT_SORTEO }} />
       <style dangerouslySetInnerHTML={{ __html: CSS_EXP24 }} />
       <MedirLista />
 
@@ -182,7 +184,7 @@ export default function ListaPage() {
         <div className="mt-4 flex items-start gap-3 rounded-2xl border border-[#2175a1]/50 bg-[#2175a1]/15 px-4 py-3 text-left">
           <Bell className="mt-0.5 h-5 w-5 shrink-0 text-[#5fb2dd]" aria-hidden />
           <p className="text-[15px] leading-snug text-white">
-            Entra al grupo de WhatsApp: el jueves 26 aviso ahí primero cuando abra las inscripciones.
+            <TextoExp25 a="Entra al grupo de WhatsApp: el jueves 26 aviso ahí primero cuando abra las inscripciones." b={EXP25_RECUADRO} />
           </p>
         </div>
         <IrAlGrupo boton={1} nota />

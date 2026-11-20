@@ -37,7 +37,7 @@ function contar(el: HTMLElement) {
 
 export default function AnimarLista() {
   useEffect(() => {
-    if (visitaLista().v !== 'B') return;
+    if (!visitaLista().larga) return;
     let reducido = false;
     try {
       reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
