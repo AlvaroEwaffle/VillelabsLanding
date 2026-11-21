@@ -21,7 +21,8 @@ export default function BarraFija() {
     let cuadro = 0;
     const medir = () => {
       cuadro = 0;
-      const b1 = document.getElementById('boton-1');
+      // EXP-26 encendido: conviven el botón 1 de hoy (#boton-1) y el de la pantalla nueva (#boton-1-26); vale el que se ve.
+      const b1 = [document.getElementById('boton-1'), document.getElementById('boton-1-26')].find((el) => el && el.getClientRects().length > 0);
       if (!b1) return;
       const pasoElPrimero = b1.getBoundingClientRect().bottom < 0;
       const aLaVista = (el: Element | null) => {

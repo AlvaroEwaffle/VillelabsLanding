@@ -11,12 +11,15 @@
 // EXP-25 encendido (interruptor EXP25_SOBRE en sorteo.ts): los mismos textos con v=25A | v=25B («lista · v=25B · botón 1 · src=X»)
 // y la etiqueta «[EXP-25 A|B]» en Slack; GA4 recibe v=25A|25B. Solo en 25B: «lista · v=25B · hoja · src=X» (+ GA4 lista_hoja) al tocar
 // el link a /esqueleto de la pantalla de gracias del correo. El registro por correo queda con version:25a|25b.
+// EXP-26 encendido (interruptor EXP26_SOBRE en sorteo.ts): los mismos textos con v=26A | v=26B («lista · v=26B · botón 1 · src=X»)
+// y la etiqueta «[EXP-26 A|B]» en Slack; GA4 recibe v=26A|26B. El botón de la pantalla nueva (26B) se mide como «botón 1», igual que
+// el de la pantalla de hoy: la comparación es botón 1 contra botón 1. El registro por correo queda con version:26a|26b.
 // Pruebas: ?src=qa…, ?qa o navigator.webdriver no mandan nada (ni Slack ni GA4). En localhost eventos.ts no manda a Slack.
 // Lector: ~/.claude/embudo-villelab/lista-boton.mjs (lee el formato viejo «lista · src=» y el nuevo, por versión y botón).
 
 import { eventosActivos, registrarEvento, sid } from '@/lib/productos/eventos';
 import { srcLista } from '@/lib/productos/taller';
-import { asignarVersionMedida, EXP25_SOBRE, type VersionMedida } from './sorteo';
+import { asignarVersionMedida, EXP25_SOBRE, EXP26_SOBRE, type VersionMedida } from './sorteo';
 
 const MEDICION_GA4 = 'G-8KYM943L8X';
 // Misma clave que usa lib/productos/eventos.ts para el hilo de Slack de la visita.
@@ -86,8 +89,10 @@ function ga4(evento: string, params: Record<string, unknown>) {
   }
 }
 
-// Etiqueta de Slack: «[EXP-24 A|B]» o, con EXP-25 encendido, «[EXP-25 A|B]» (functions/api/evento.ts solo acepta A|B|C|C2).
+// Etiqueta de Slack: «[EXP-24 A|B]», con EXP-25 encendido «[EXP-25 A|B]», con EXP-26 encendido «[EXP-26 A|B]»
+// (functions/api/evento.ts solo acepta A|B|C|C2 como variante y dos dígitos como exp).
 function etiqueta(v: VersionMedida): { exp: string; variante: string } {
+  if (EXP26_SOBRE) return { exp: '26', variante: v.replace('26', '') };
   return EXP25_SOBRE ? { exp: '25', variante: v.replace('25', '') } : { exp: '24', variante: v };
 }
 

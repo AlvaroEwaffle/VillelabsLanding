@@ -11,7 +11,8 @@ import MedirLista from './MedirLista';
 import PorCorreo from './PorCorreo';
 import Preguntas, { type Pregunta } from './Preguntas';
 import TextoExp25, { CSS_EXP25 } from './Exp25';
-import { SCRIPT_SORTEO } from './sorteo';
+import Pantalla26, { CSS_EXP26 } from './Pantalla26';
+import { EXP26_SOBRE, SCRIPT_SORTEO } from './sorteo';
 import { EXP25_RECUADRO, NOTA_GRUPO } from './textos';
 
 // /lista?src=<origen> — puerta medida al grupo de WhatsApp del taller del mié 2-dic-2026 (18-nov-2026, propuesta del
@@ -54,7 +55,8 @@ const fraunces = Fraunces({ variable: '--font-fraunces', subsets: ['latin'], wei
 
 // La cola nace oculta y solo se muestra con data-exp24="B" en <html> (lo pone SCRIPT_EXP24 antes de pintarla): sin parpadeo.
 // EXP-25 encendido suma CSS_EXP25 (texto A o B según data-exp25); apagado es cadena vacía y el CSS queda igual que hoy.
-const CSS_EXP24 = `.cola-b{display:none}html[data-exp24="B"] .cola-b{display:block}${CSS_ANIMAR}${CSS_EXP25}`;
+// EXP-26 encendido suma CSS_EXP26 (pantalla 1 de hoy o la nueva según data-exp26); apagado es cadena vacía.
+const CSS_EXP24 = `.cola-b{display:none}html[data-exp24="B"] .cola-b{display:block}${CSS_ANIMAR}${CSS_EXP25}${CSS_EXP26}`;
 
 type Item = { icono: LucideIcon; titulo: string; texto: string };
 
@@ -92,15 +94,17 @@ const CIFRAS = [
 ];
 
 const PREGUNTAS: Pregunta[] = [
-  { p: '¿Cuánto cuesta?', r: 'Es un taller pagado. El precio lo publico el jueves 26, primero en el grupo.' },
+  // 21-nov (revisor): «Es un taller pagado» fuera.
+  { p: '¿Cuánto cuesta?', r: 'Es un taller en vivo; el precio lo publico el jueves 26, primero en el grupo.' },
   {
     p: '¿Necesito saber programar?',
     r: 'No. Necesitas un computador con Chrome, una cuenta de Claude de pago (plan Pro o superior) y WhatsApp Web con un número de prueba. Antes del taller te pido llenar una hoja con tus respuestas: son 15 minutos.',
   },
   {
-    p: '¿Queda funcionando todo el día?',
-    // 19-nov 20:07 (audio de Álvaro, decisión sobre lo que enseña el taller): sí. Sin «24/7», «solo», «automático» ni «mientras duermes».
-    r: 'Sí. En el taller te enseño cómo dejarlo funcionando durante el día. Necesitas un computador encendido con Chrome abierto y una conexión a internet constante.',
+    // 21-nov (revisor): el «Sí» a «¿Queda funcionando todo el día?» prometía más de lo probado. Lo probado: contesta mientras el
+    // computador está encendido con Chrome y WhatsApp Web abiertos. Sin «24/7», «todo el día», «solo», «automático» ni «mientras duermes».
+    p: '¿Cuándo funciona?',
+    r: 'Mientras tu computador esté encendido, con Chrome y WhatsApp Web abiertos y con internet. Si cierras el computador o WhatsApp Web, se detiene hasta que lo vuelvas a abrir. En el taller lo conectas a un número de prueba y lo pruebas con un mensaje.',
   },
   {
     p: '¿Contesta cualquier cosa por mí?',
@@ -160,7 +164,7 @@ export default function ListaPage() {
       <MedirLista />
 
       {/* Pantalla 1 · igual en A y B · el botón tiene que quedar dentro de 360×640. */}
-      <section className="mx-auto max-w-sm px-4 pb-10 pt-5 text-center">
+      <section className={`mx-auto max-w-sm px-4 pb-10 pt-5 text-center${EXP26_SOBRE ? ' p26-a' : ''}`}>
         {/* 18-nov-2026 (pedido de Álvaro): el chibi de la marca; con el rediseño, 56 px. */}
         <img
           src="/chat/chibi-feliz.webp"
@@ -190,6 +194,9 @@ export default function ListaPage() {
         <IrAlGrupo boton={1} nota />
         <PorCorreo lugar={1} className="mt-3" />
       </section>
+
+      {/* EXP-26 B · primera pantalla de preventa (solo con EXP26_SOBRE encendido; apagado no pinta nada). */}
+      <Pantalla26 />
 
       {/* Cola · solo B (EXP-24). pb para que la barra fija no tape el final. */}
       <div className="cola-b pb-24">

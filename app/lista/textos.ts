@@ -19,3 +19,21 @@ export const EXP25_NOTA = 'Te lleva a un grupo de WhatsApp de avisos. Sales cuan
 export const EXP25_HOJA_HREF = '/esqueleto?utm_source=lista&utm_medium=correo';
 export const EXP25_HOJA_TEXTO = 'villelab.com/esqueleto';
 export const EXP25_GRACIAS_HOJA = 'Mientras, arma la hoja de tu asistente: gratis, en unos 15 minutos. Es la tarea previa del taller.';
+
+// ─── EXP-26 (21-nov-2026, audio de Álvaro 00:31): primera pantalla de preventa. Solo se usan con EXP26_SOBRE encendido. ───
+// Urgencia solo con hechos: las inscripciones abren el jueves 26 (ya publicado) y la preventa dura 48 horas (audio de Álvaro:
+// «esto va a ser real, solo 48 horas»). Sin precio, sin «cupos limitados», sin contador y sin hora de apertura hasta que Álvaro
+// los fije. Si las 48 horas no se confirman, poner PREVENTA_48H = false: la pantalla usa el texto de respaldo, sin plazo.
+export const PREVENTA_48H = true;
+export const EXP26_OFERTA_TITULO = 'Sé de los primeros en enterarte';
+export const EXP26_OFERTA = PREVENTA_48H
+  ? 'Abro las inscripciones el jueves 26 y la preventa dura solo 48 horas.'
+  : 'Abro las inscripciones el jueves 26 y aviso primero en la lista.';
+export const EXP26_BOTON = 'Únete a la lista de espera en WhatsApp';
+export const EXP26_NOTA = 'Grupo solo de avisos. Sales cuando quieras.';
+// Resultado real (ESTRATEGIA-2DIC §3 y post li-581-conversaciones): 5 negocios con el asistente de Fidelidapp, versión gestionada,
+// en los 30 días al 17-nov-2026: 581 conversaciones y 35 reservas tomadas por WhatsApp (41 contando Instagram). Sin nombres.
+// «4 reuniones en un evento» queda fuera: Álvaro aún no confirma que salga publicada (bandeja 21-nov 00:25).
+export const EXP26_PRUEBA_ANTETITULO = 'Resultado real · 30 días';
+export const EXP26_PRUEBA_NOTA =
+  '5 negocios con Fidelidapp, mi herramienta, al 17 de noviembre. No es lo que armas en el taller ni una promesa.';
