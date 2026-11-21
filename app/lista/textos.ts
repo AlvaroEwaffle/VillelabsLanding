@@ -27,13 +27,14 @@ export const EXP25_GRACIAS_HOJA = 'Mientras, arma la hoja de tu asistente: grati
 export const PREVENTA_48H = true;
 export const EXP26_OFERTA_TITULO = 'Sé de los primeros en enterarte';
 export const EXP26_OFERTA = PREVENTA_48H
-  ? 'Abro las inscripciones el jueves 26 y la preventa dura solo 48 horas.'
+  ? 'El jueves 26 abro las inscripciones y aviso primero en el grupo. La preventa dura solo 48 horas.'
   : 'Abro las inscripciones el jueves 26 y aviso primero en la lista.';
 export const EXP26_BOTON = 'Únete a la lista de espera en WhatsApp';
 export const EXP26_NOTA = 'Grupo solo de avisos. Sales cuando quieras.';
 // Resultado real (ESTRATEGIA-2DIC §3 y post li-581-conversaciones): 5 negocios con el asistente de Fidelidapp, versión gestionada,
 // en los 30 días al 17-nov-2026: 581 conversaciones y 35 reservas tomadas por WhatsApp (41 contando Instagram). Sin nombres.
 // «4 reuniones en un evento» queda fuera: Álvaro aún no confirma que salga publicada (bandeja 21-nov 00:25).
-export const EXP26_PRUEBA_ANTETITULO = 'Resultado real · 30 días';
+// Revisor 21-nov (PASA CON CAMBIOS): antetítulo y nota para que la cifra no se lea como promesa del taller.
+export const EXP26_PRUEBA_ANTETITULO = 'En el WhatsApp de 5 negocios';
 export const EXP26_PRUEBA_NOTA =
-  '5 negocios con Fidelidapp, mi herramienta, al 17 de noviembre. No es lo que armas en el taller ni una promesa.';
+  '5 negocios con Fidelidapp (versión gestionada), en los 30 días al 17 de noviembre. No es lo que armas en el taller.';

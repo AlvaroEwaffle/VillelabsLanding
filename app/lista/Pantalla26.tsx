@@ -28,7 +28,7 @@ export default function Pantalla26() {
   if (!EXP26_SOBRE) return null;
   return (
     <section className="p26-b mx-auto max-w-sm px-4 pb-10 pt-4 text-center">
-      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#5fb2dd]">Taller en vivo</p>
+      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#5fb2dd]">Taller en vivo con Álvaro</p>
       <ul className="mt-2 flex flex-wrap justify-center gap-1.5 text-sm font-medium text-white" aria-label="Cuándo y cuánto dura">
         {DATOS.map((d) => (
           <li key={d} className="rounded-full border border-white/15 bg-white/[0.06] px-3 py-1">
@@ -36,10 +36,10 @@ export default function Pantalla26() {
           </li>
         ))}
       </ul>
-      <h1 className="mt-3 font-serif text-[1.8rem] leading-[1.1] text-white">Arma el asistente de IA de tu negocio</h1>
+      <h1 className="mt-3 font-serif text-[1.65rem] leading-[1.1] text-white">Arma el asistente de IA de tu negocio en WhatsApp&nbsp;Web</h1>
 
       {/* Un solo resultado real, sin nombres. Cifras: textos.ts (ESTRATEGIA-2DIC §3 y post li-581-conversaciones). */}
-      <div className="mt-4 rounded-2xl border border-white/10 bg-white/[0.05] px-4 py-3">
+      <div className="mt-3 rounded-2xl border border-white/10 bg-white/[0.05] px-4 py-3">
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#5fb2dd]">{EXP26_PRUEBA_ANTETITULO}</p>
         <dl className="mt-2 grid grid-cols-2 gap-2">
           <div className="flex flex-col">
@@ -47,11 +47,11 @@ export default function Pantalla26() {
             <dd className="order-1 font-serif text-[2.1rem] font-semibold leading-none tabular-nums text-white">581</dd>
           </div>
           <div className="flex flex-col">
-            <dt className="order-2 mt-1 text-[15px] leading-tight text-slate-200">reservas por WhatsApp</dt>
+            <dt className="order-2 mt-1 text-[15px] leading-tight text-slate-200">reservas</dt>
             <dd className="order-1 font-serif text-[2.1rem] font-semibold leading-none tabular-nums text-white">35</dd>
           </div>
         </dl>
-        <p className="mt-2 text-[13px] leading-snug text-slate-400">{EXP26_PRUEBA_NOTA}</p>
+        <p className="mt-2 text-[15px] leading-snug text-slate-300">{EXP26_PRUEBA_NOTA}</p>
       </div>
 
       {/* La oferta de la lista: solo hechos (jueves 26 y 48 horas de preventa). Sin precio, cupos, contador ni hora. */}
