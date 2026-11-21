@@ -61,7 +61,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry('/workshops/lider-del-futuro', 0.5),
     // Blog
     // 20-nov-2026: las notas con `isoDate` (blog de la marca) llevan su día exacto.
-    ...blogPosts.map((p) => entry(`/blog/${p.slug}`, 0.6, 'monthly', p.isoDate ?? fechaNota(p.date))),
+    ...blogPosts.map((p) => entry(`/blog/${p.slug}`, 0.6, 'monthly', p.actualizado ?? p.isoDate ?? fechaNota(p.date))),
     // Legales
     entry('/privacidad', 0.2, 'yearly'),
     entry('/privacy', 0.2, 'yearly'),

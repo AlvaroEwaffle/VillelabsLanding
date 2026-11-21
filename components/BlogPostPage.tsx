@@ -12,6 +12,7 @@ import {
 import type { BlogPost } from '@/lib/blog-posts';
 import { blogPosts } from '@/lib/blog-posts';
 import { useTranslation, getWhatsAppUrl } from '@/lib/i18n';
+import NovedadesPorCorreo from '@/components/blog/NovedadesPorCorreo';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://villelab.com';
 
@@ -59,7 +60,7 @@ export default function BlogPostPage({ post }: BlogPostPageProps) {
     description: post.excerpt,
     // 13-nov-2026 (AI SEO): fecha real (las notas de octubre decían marzo), idioma del artículo y autor enlazado a /sobre-mi.
     datePublished: fecha,
-    dateModified: fecha,
+    dateModified: post.actualizado ?? fecha,
     inLanguage: post.language === 'en' ? 'en' : 'es-CL',
     author: {
       '@type': 'Person',
@@ -235,24 +236,8 @@ export default function BlogPostPage({ post }: BlogPostPageProps) {
           </motion.div>
         )}
 
-        {/* Llamado propio de la nota */}
-        {cta ? (
-          <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 mt-12">
-            <div className="rounded-2xl border border-rosa/30 bg-rosa/[0.06] p-6 md:p-8">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#5fb2dd]">{cta.kicker}</p>
-              <p className="mt-3 font-serif text-2xl leading-snug text-white">{cta.titulo}</p>
-              <p className="mt-3 text-white/70 font-light leading-relaxed">{cta.texto}</p>
-              {cta.detalle ? <p className="mt-3 text-sm text-white/60 leading-relaxed">{cta.detalle}</p> : null}
-              <Link
-                href={cta.href}
-                className="mt-6 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-rosa px-6 text-sm font-semibold text-white transition-colors hover:bg-[#ff5c9f] sm:w-auto"
-              >
-                {cta.boton}
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </section>
-        ) : null}
+        {/* Llamado propio de la nota: nombre + correo (21-nov-2026) */}
+        {cta ? <NovedadesPorCorreo slug={post.slug} cta={cta} /> : null}
 
         {/* Preguntas frecuentes (solo notas con `faq`) */}
         {post.faq?.length ? (

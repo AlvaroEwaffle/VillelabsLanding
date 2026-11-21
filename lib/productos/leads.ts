@@ -24,7 +24,17 @@ const CLAVE_COLA = 'villelab_leads_pendientes';
 /** «curso-modulo0»: dejó el correo en /curso para ver el módulo 0 gratis (11-nov-2026). */
 /** «cotizador-agentes»: pidió que le manden su cotización de agentes desde /cotizador (borrador 12-nov-2026). */
 /** «lista-taller»: pidió en /lista que le avisen por correo cuando abran las inscripciones del taller del 2-dic (19-nov-2026). */
-export type ProductoLead = 'esqueleto' | 'workshop' | 'guia-1' | 'curso' | 'curso-lead' | 'curso-modulo0' | 'cotizador-agentes' | 'lista-taller';
+/** «blog-novedades»: dejó nombre y correo al final de una nota del blog para recibir novedades y el detalle del taller (21-nov-2026). */
+export type ProductoLead =
+  | 'esqueleto'
+  | 'workshop'
+  | 'guia-1'
+  | 'curso'
+  | 'curso-lead'
+  | 'curso-modulo0'
+  | 'cotizador-agentes'
+  | 'lista-taller'
+  | 'blog-novedades';
 
 export interface DatosLead {
   nombre: string;
