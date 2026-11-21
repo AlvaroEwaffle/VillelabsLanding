@@ -147,7 +147,7 @@ export default function NovedadesPorCorreo({ slug, cta }: { slug: string; cta: N
             </button>
             <p id={`${id}-uso`} className="text-xs leading-relaxed text-slate-400">
               Al enviar, aceptas que te escriba a este correo con novedades y el detalle del taller. Nada más: no comparto tu
-              correo y cada mensaje trae cómo darte de baja.{' '}
+              correo, y si me respondes «no más», te saco de la lista.{' '}
               <a href="/privacidad" className="text-[#5fb2dd] underline underline-offset-2 hover:text-white">
                 Privacidad
               </a>

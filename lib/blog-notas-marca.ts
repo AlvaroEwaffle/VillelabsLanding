@@ -73,9 +73,9 @@ export const notasMarca: BlogPost[] = [
 <p>Una IA como ChatGPT o Claude escribe muy bien. Pero no sabe a qué comunas despachas, cuánto demora un pedido ni si haces descuentos. Si no se lo escribiste en ninguna parte, va a completar el hueco con algo que suene razonable.</p>
 
 <h2>Lo aprendí a la mala: sin reglas escritas, no podía soltarlo</h2>
-<p>Cuando armé mis primeros asistentes, lo que más me costó no fue la parte técnica. Fue delegar. Tenía que estar muy encima, revisando todo, porque no había escrito en ninguna parte qué podían hacer y qué no. Sinceramente, es algo que todavía sigo trabajando.</p>
-<p>Lo que cambió las cosas fue escribir las reglas. Hace poco, en un evento, conseguí los datos de unas 30 personas. Se los pasé a mi agente con una sola instrucción: háblales a todos y consigue reuniones. Les escribió, les ofreció horarios reales de mi agenda, contestó lo que le preguntaban y dejó anotados a los que dijeron «veamos el lunes». Salieron 4 reuniones.</p>
-<p>Yo solo di la instrucción inicial. Pudo hacerlo porque ya estaba escrito dónde mirar mi agenda, qué horarios ofrecer y a quién le estaba hablando. Esa es la hoja.</p>
+<p>Cuando armé mis primeros asistentes, lo que más me costó fue delegar. Tenía que estar muy encima, revisando todo, porque no había escrito en ninguna parte qué podían hacer y qué no. Sinceramente, es algo que todavía sigo trabajando.</p>
+<p>Lo que más me ha ayudado es escribir las reglas. Hace poco, en un evento, conseguí los datos de unas 30 personas. Se los pasé a mi agente con una sola instrucción: háblales a todos y consigue reuniones. Les escribió, les ofreció horarios reales de mi agenda, contestó lo que le preguntaban y dejó anotados a los que dijeron «veamos el lunes». Salieron 4 reuniones.</p>
+<p>Yo solo di la instrucción inicial. Pudo hacerlo porque ya estaba escrito dónde mirar mi agenda, qué horarios ofrecer y a quién le estaba hablando. Esa es la hoja. Eso lo hizo mi sistema, después de meses afinando sus reglas. Al partir, lo sano es que tu asistente prepare y tú envíes.</p>
 
 <h2>Un ejemplo: «¿despachan a mi comuna?»</h2>
 <p>Un cliente pregunta si despachas a su comuna. Si eso no está escrito en ninguna parte, el asistente puede inventar un «sí, claro». Suena amable. El problema llega cuando el cliente paga y resulta que no llegas hasta allá.</p>
@@ -380,11 +380,11 @@ export const notasMarca: BlogPost[] = [
 <p>Un ejemplo mío de este nivel: en un evento conseguí los datos de unas 30 personas y le di a mi agente una sola instrucción, conseguir reuniones. Escribió, ofreció horarios reales de mi agenda y anotó a los que pidieron hablar el lunes. Salieron 4 reuniones. Funcionó porque las reglas ya estaban escritas: dónde mirar la agenda, qué ofrecer y a quién le hablaba.</p>
 
 <h2>En qué estoy yo</h2>
-<p>Trabajé como PM en grandes compañías y hoy tengo dos negocios donde uso agentes a diario. Siempre me ha costado mantenerme en la cresta de la ola: leo muchos blogs, sigo mucho contenido y veo webinars para estar al día. Lo último que estoy intentando dominar son los loops y las metas: rutinas que sostengan resultados del negocio, no solo tareas sueltas.</p>
+<p>Trabajé como jefe de proyectos en grandes compañías y hoy tengo dos negocios donde uso agentes a diario. Siempre me ha costado mantenerme en la cresta de la ola: leo muchos blogs, sigo mucho contenido y veo charlas en línea para estar al día. Lo último que estoy intentando dominar son las rutinas con metas: que sostengan resultados del negocio, no solo tareas sueltas.</p>
 <p>Y mi error más grande al partir fue no saber delegar. Tenía que estar muy encima de mi asistente. Lo que me ha ido soltando es definir bien las reglas y el sistema, para poder confiar en el agente.</p>
 
 <h2>¿En qué nivel estás tú?</h2>
-<p>La mayoría de la gente que conozco está en el básico. Pasar al intermedio es el salto más grande, porque es cuando la IA deja de conversar y empieza a entregarte cosas. Si quieres subir uno, parte por elegir una sola tarea que se repita todas las semanas y pídele el resultado completo, no ideas. Por ahí se entra.</p>
+<p>Mucha gente parte en el básico. Pasar al intermedio es el salto más grande, porque es cuando la IA deja de conversar y empieza a entregarte cosas. Si quieres subir uno, parte por elegir una sola tarea que se repita todas las semanas y pídele el resultado completo, no ideas. Por ahí se entra.</p>
 `,
     faq: [
       {
@@ -439,7 +439,7 @@ export const notasMarca: BlogPost[] = [
 <p>Respuesta corta: lo que se puede deshacer, lo hace sin preguntarte. Lo que compromete plata, lo que vas a entregar o una fecha, te lo pregunta antes. Y preparar un borrador nunca necesita permiso. Es la regla que uso con todos mis agentes.</p>
 
 <h2>Mi error: no sabía delegar</h2>
-<p>Cuando armé mis primeros asistentes, lo que más me costó fue delegar. Tenía que estar muy encima, mirando todo lo que hacían, porque no tenía claro qué podían hacer sin mí y qué no. Al final, el asistente me ahorraba trabajo, pero no me soltaba.</p>
+<p>Cuando armé mis primeros asistentes, lo que más me costó fue delegar. Tenía que estar muy encima, mirando todo lo que hacían, porque no tenía claro qué podían hacer sin mí y qué no.</p>
 <p>Es algo que todavía sigo trabajando. Lo que me ha ayudado es definir las reglas por escrito, y esta es la más importante. Te la muestro con una imagen.</p>
 
 <h2>Imagina una calle</h2>
@@ -463,7 +463,7 @@ export const notasMarca: BlogPost[] = [
 
 <h2>Si estás partiendo, empieza más abajo</h2>
 <p>Mi consejo: al principio, que todo sea borrador y lo envíes tú. A medida que ves qué hace bien, vas subiendo la línea de a poco. Así fui soltando yo.</p>
-<p>Y vale la pena. En una clínica donde ya está instalado, en menos de dos semanas pudieron delegar buena parte de lo repetitivo y operativo, y se sacaron de encima un estrés grande. El dueño me dijo que el tiempo que ganó lo va a pasar con su familia, y que eso no tiene precio.</p>
+<p>Y vale la pena. En una clínica que ya trabaja con un agente, en menos de dos semanas pudieron delegar buena parte de lo repetitivo y operativo, y se sacaron de encima un estrés grande. El dueño me dijo que el tiempo que ganó lo va a pasar con su familia, y que eso no tiene precio.</p>
 
 <h2>La regla, en una frase</h2>
 <p>Lo que se deshace, sin preguntar. Lo que compromete, te pregunta. Con esa regla, y con <a href="/blog/antes-de-conectar-ia-a-whatsapp">la hoja de lo que puede decir</a>, puedes delegar sin estar mirando todo el día y sin la sorpresa de un correo que no debió salir.</p>
