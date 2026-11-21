@@ -27,7 +27,7 @@ export const EXP25_SOBRE: VersionLista | null = null;
 //     + «sé de los primeros en enterarte: la preventa dura solo 48 horas» + botón «Únete a la lista de espera en WhatsApp»);
 //   - la medición marca v=26A / v=26B y viaja a Slack como «[EXP-26 A|B]». ?v=A|B fuerza la versión de EXP-26 sin guardar.
 // No se mezcla con EXP-25: si los dos interruptores quedan encendidos, el build falla (ver abajo).
-export const EXP26_SOBRE: VersionLista | null = null;
+export const EXP26_SOBRE: VersionLista | null = 'A';
 
 export const CLAVE_EXP26 = 'vl_exp26';
 export const ATRIBUTO_EXP26 = 'data-exp26';
