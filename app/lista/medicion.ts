@@ -4,7 +4,10 @@
 //   - Carga  → «lista · v=A · src=X»                 + GA4 lista_click  { src, v }
 //   - Toque  → «lista · v=B · botón 2 · src=X»       + GA4 lista_boton  { src, v, boton }   (sendBeacon, sin esperar)
 //              (la barra fija inferior de B es «botón fijo»)
-//   - Scroll → «lista · v=B · scroll 50 % · src=X»   + GA4 lista_scroll { src, v, pct }     (solo el largo, 25/50/75 una vez)
+//   - Scroll → «lista · v=B · scroll 50 % · src=X»   + GA4 lista_scroll { src, v, pct }     (25/50/75 una vez; todas las versiones
+//              desde el 22-nov, antes solo el largo)
+//   - Tiempo → «lista · v=26A · tiempo 10 s · src=X» + GA4 lista_tiempo { src, v, s }      (10 y 30 s con la pestaña visible, una
+//              vez cada uno, todas las versiones; 22-nov-2026: en las cortas es la señal de visita interesada)
 //   - FAQ    → «lista · v=B · faq 2 «¿…?» · src=X»  + GA4 lista_faq    { src, v, pregunta } (cada pregunta, la 1.ª vez)
 //   - Correo → «lista · v=A · correo abierto|enviado · src=X» + GA4 lista_correo_abierto|enviado { src, v, lugar }
 //              (el registro mismo además sale como «🎯 Nuevo registro en lista-taller» por lib/productos/leads.ts)
@@ -119,6 +122,14 @@ export function medirScroll(pct: 25 | 50 | 75) {
   if (prueba) return;
   slack(`lista · v=${v} · scroll ${pct} % · src=${src}`, v);
   ga4('lista_scroll', { src, v, pct });
+}
+
+/** Segundos con la pestaña visible (10 y 30). «lista · v=26A · tiempo 10 s · src=X». */
+export function medirTiempo(s: 10 | 30) {
+  const { src, prueba, v } = visitaLista();
+  if (prueba) return;
+  slack(`lista · v=${v} · tiempo ${s} s · src=${src}`, v);
+  ga4('lista_tiempo', { src, v, s });
 }
 
 export function medirPregunta(n: number, pregunta: string) {

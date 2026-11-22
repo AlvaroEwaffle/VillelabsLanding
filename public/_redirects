@@ -46,3 +46,5 @@
 /blog/automatizacion-ia-2026/         /blog  301
 /blog/disenar-plataformas-shape-up    /blog  301
 /blog/disenar-plataformas-shape-up/   /blog  301
+# 22-nov-2026: link roto con la comilla final pegada («…negocio»), visto en la lectura del embudo. El navegador manda la comilla codificada (%C2%BB).
+/blog/cinco-niveles-ia-en-tu-negocio%C2%BB  /blog/cinco-niveles-ia-en-tu-negocio  301
