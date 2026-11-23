@@ -4,6 +4,7 @@ import { useId, useRef, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { registrarLead } from '@/lib/productos/leads';
 import { correoValido } from '@/lib/productos/esqueleto/parcial';
+import Calificacion from './Calificacion';
 import { medirCorreo, medirHoja, visitaLista } from './medicion';
 import { conHoja } from './sorteo';
 import { EXP25_GRACIAS_HOJA, EXP25_HOJA_HREF, EXP25_HOJA_TEXTO } from './textos';
@@ -91,9 +92,13 @@ export default function PorCorreo({ lugar, className = '' }: { lugar: 1 | 2; cla
               </p>
             </div>
           ) : (
-            <p role="status" className="text-base text-white">
-              Listo. Te escribo al correo cuando abra las inscripciones.
-            </p>
+            // 23-nov-2026: el registro ya salió; en vez de terminar aquí siguen 3 preguntas opcionales y el grupo (Calificacion.tsx).
+            <div>
+              <p role="status" className="text-base text-white">
+                Listo. Te escribo al correo cuando abra las inscripciones.
+              </p>
+              <Calificacion />
+            </div>
           )
         ) : (
           <form noValidate onSubmit={enviar} className="space-y-3">

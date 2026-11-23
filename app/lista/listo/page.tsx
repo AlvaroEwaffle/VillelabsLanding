@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Fraunces } from 'next/font/google';
 import { ArrowRight, Bot, CalendarDays, Instagram, Laptop, Radio } from 'lucide-react';
 import { SITE_URL } from '@/lib/productos/seo';
+import GrupoListo from './GrupoListo';
 import MedirListo from './MedirListo';
 
 // /lista/listo?src=<origen> (23-nov-2026, sí de Álvaro en el chat): página de «ya estás en la lista» para quien dejó su correo
@@ -63,6 +64,11 @@ export default function ListoPage() {
             ))}
           </ul>
         </div>
+      </section>
+
+      {/* 23-nov-2026: el grupo de avisos, sin preguntas (no sabemos quién es: viene del formulario de Meta). */}
+      <section className="mx-auto max-w-sm px-4 pt-10">
+        <GrupoListo />
       </section>
 
       <section className="mx-auto max-w-sm px-4 py-10">

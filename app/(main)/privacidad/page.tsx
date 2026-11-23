@@ -26,7 +26,8 @@ export default function PrivacidadPage() {
         <h2 id="lista-taller" className="text-xl font-light mb-4 scroll-mt-24">Lista del taller en vivo</h2>
         <p className="text-white/70 font-light leading-relaxed mb-4">
           Si dejas tu nombre y tu correo en la lista del taller, ya sea en este sitio o en un formulario de Instagram o Facebook, los
-          guardamos para avisarte cuando abran las inscripciones y para enviarte contenido relacionado con el taller.
+          guardamos para avisarte cuando abran las inscripciones y para enviarte contenido relacionado con el taller. Si respondes las tres preguntas que aparecen después (qué negocio tienes, qué tarea te quita más tiempo y qué te ha
+          frenado), también guardamos tus respuestas junto a tu nombre y correo para preparar el taller.
         </p>
         <p className="text-white/70 font-light leading-relaxed mb-4">
           Si te anotas en un formulario de Instagram o Facebook, tus datos los recibe primero Meta, la empresa dueña de esas redes, y

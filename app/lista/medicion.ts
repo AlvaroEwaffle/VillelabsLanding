@@ -200,3 +200,39 @@ export function medirHoja() {
     /* sin GA4 igual navega */
   }
 }
+
+// ─── Calificación y grupo después del correo (23-nov-2026, sí de Álvaro por WhatsApp 16:17) ───
+// Después de enviar nombre y correo (el registro ya quedó): 3 preguntas de un toque y luego el botón al grupo.
+//   - Calificación → «lista · v=A · calificación completa|parcial|saltada · negocio=X · tarea=Y · freno=Z · src=S»
+//                    + GA4 lista_calificacion { src, v, estado, negocio, tarea, freno }
+//     (sale en el hilo de la visita, el mismo del «🎯 Nuevo registro en lista-taller»: así queda unida al correo)
+//   - Grupo        → «lista · v=A · grupo tras correo · src=S» + GA4 lista_grupo_correo { src, v }
+//   - Copiar link  → «lista · v=A · copiar link · src=S»       + GA4 lista_copiar_link { src, v }
+// No cuentan como «botón N»: los toques de EXP-26 (botón 1 contra botón 1) quedan igual.
+
+export type Respuestas = { negocio?: string; tarea?: string; freno?: string };
+
+export function medirCalificacion(estado: 'completa' | 'parcial' | 'saltada', r: Respuestas) {
+  const { src, prueba, v } = visitaLista();
+  if (prueba) return;
+  const partes = (['negocio', 'tarea', 'freno'] as const).filter((k) => r[k]).map((k) => `${k}=${r[k]}`);
+  slack(`lista · v=${v} · calificación ${estado}${partes.map((p) => ` · ${p}`).join('')} · src=${src}`, v);
+  ga4('lista_calificacion', { src, v, estado, negocio: r.negocio ?? '', tarea: r.tarea ?? '', freno: r.freno ?? '' });
+}
+
+/** Toque al grupo o al botón de copiar el link, en el paso final después del correo. Sale en el mismo toque. */
+export function medirGrupoCorreo(accion: 'grupo' | 'copiar') {
+  const { src, prueba, v } = visitaLista();
+  if (prueba) return;
+  avisoInmediato(`lista · v=${v} · ${accion === 'grupo' ? 'grupo tras correo' : 'copiar link'} · src=${src}`, v);
+  try {
+    conGtag().gtag!('event', accion === 'grupo' ? 'lista_grupo_correo' : 'lista_copiar_link', {
+      src,
+      v,
+      send_to: MEDICION_GA4,
+      transport_type: 'beacon',
+    });
+  } catch {
+    /* sin GA4 igual navega */
+  }
+}
