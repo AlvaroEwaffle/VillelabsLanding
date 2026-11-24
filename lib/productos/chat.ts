@@ -70,7 +70,7 @@ const ESQUELETO: Pregunta[] = [
 const COTIZADOR: Pregunta[] = [
   {
     p: '¿Cuánto cuesta?',
-    r: `La reunión de 30 minutos es gratis. La implementación parte desde ${uf(PRECIOS_AGENTES.implementacionUF)} y el mantenimiento es de ${uf(PRECIOS_AGENTES.mantenimientoUF)} al mes si ya tienes licencia de Claude, o ${uf(PRECIOS_AGENTES.mantenimientoConLicenciaUF)} al mes con la licencia incluida. ${NOTA_IVA.es}`,
+    r: `La reunión de 30 minutos no tiene costo. La implementación parte desde ${uf(PRECIOS_AGENTES.implementacionUF)} y el mantenimiento es de ${uf(PRECIOS_AGENTES.mantenimientoUF)} al mes si ya tienes licencia de Claude, o ${uf(PRECIOS_AGENTES.mantenimientoConLicenciaUF)} al mes con la licencia incluida. ${NOTA_IVA.es}`,
   },
   {
     p: '¿Qué es un agente?',
