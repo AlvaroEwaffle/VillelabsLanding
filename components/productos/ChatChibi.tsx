@@ -31,7 +31,7 @@ const CLAVE = 'vl_chat';
 const CLAVE_SALUDO = 'vl_chat_saludo';
 const SALUDO = 'Hola, ¿tienes dudas? Elige una pregunta o escríbeme lo que quieras.';
 // Portada: invita a escribir (no hay preguntas para elegir). Sin «automatizar»: palabra vetada en el texto público del sitio.
-const SALUDO_PORTADA = '¡Hola! Soy el asistente de Álvaro. Te ayudo a ver qué tareas repetitivas de tu negocio puede hacer un asistente por ti. Cuéntame: ¿qué es lo que más se te repite en la semana?';
+const SALUDO_PORTADA = '¡Hola! Soy el asistente de Álvaro. Te ayudo a ver qué tareas repetitivas de tu negocio se pueden automatizar. Cuéntame: ¿qué es lo que más se te repite en la semana?';
 const SALUDOS = new Set([SALUDO, SALUDO_PORTADA]);
 const ESPERA_WA = 120_000; // sin respuesta en 2 min → ofrecer WhatsApp
 const ESPERA_MAX = 15 * 60_000; // deja de consultar a los 15 min del último mensaje
