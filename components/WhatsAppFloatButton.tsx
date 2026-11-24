@@ -29,7 +29,12 @@ export default function WhatsAppFloatButton() {
   const enCurso = (pathname || '').replace(/\/+$/, '') === '/curso';
 
   useEffect(() => {
-    const onScroll = () => setPastHero(window.scrollY > 480);
+    // 24-nov-2026 (auditoría visual): en la portada tapaba texto del inicio. Si la página marca su inicio con data-hero,
+    // en celular aparece recién cuando ese bloque ya pasó entero; si no, a los 480 px como antes.
+    const onScroll = () => {
+      const hero = document.querySelector<HTMLElement>('[data-hero]');
+      setPastHero(window.scrollY > (hero ? hero.offsetTop + hero.offsetHeight - 80 : 480));
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
