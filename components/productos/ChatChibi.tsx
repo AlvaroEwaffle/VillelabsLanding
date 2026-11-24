@@ -5,11 +5,15 @@
 //  - Preguntas listas con respuesta inmediata (lib/productos/chat.ts).
 //  - Lo que la persona escribe va a Slack (/api/chat) y se responde en vivo desde ahí; el widget consulta cada 5 s.
 //  - Si en 2 minutos nadie responde, ofrece seguir por WhatsApp.
+//  - 24-nov-2026: en la portada funciona «a pedido» (lib/productos/chat.ts): sin burbuja ni saludo; lo abre el botón
+//    «Pruébalo en vivo» con el evento EVENTO_ABRIR_CHAT, con foco en el campo de texto. En celular ocupa casi toda la
+//    pantalla, anclado arriba, y se achica con el teclado (visualViewport) para que el botón de enviar quede a la vista.
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { X, Send } from 'lucide-react';
-import { PREGUNTAS_CHAT, rutaConChat } from '@/lib/productos/chat';
+import { EVENTO_ABRIR_CHAT, preguntasDe, rutaChatAPedido, rutaConChat } from '@/lib/productos/chat';
+import { trackCTAClick } from '@/lib/ga4';
 import { eventosActivos, experimento, registrarEvento, sid } from '@/lib/productos/eventos';
 import { leerUtm } from '@/lib/productos/utm';
 
@@ -48,7 +52,8 @@ function guardar(e: Estado) {
 
 export default function ChatChibi() {
   const pathname = usePathname();
-  const ruta = rutaConChat(pathname);
+  const aPedido = rutaChatAPedido(pathname);
+  const ruta = rutaConChat(pathname) ?? aPedido;
   const [abierto, setAbierto] = useState(false);
   const [saludo, setSaludo] = useState(false);
   const [estado, setEstado] = useState<Estado | null>(null);
@@ -57,6 +62,8 @@ export default function ChatChibi() {
   const [enviando, setEnviando] = useState(false);
   const [error, setError] = useState('');
   const lista = useRef<HTMLDivElement>(null);
+  const campo = useRef<HTMLInputElement>(null);
+  const [altoVisible, setAltoVisible] = useState<number | null>(null);
   // En celular no tapa el hero (igual que el botón de WhatsApp de antes): aparece recién al bajar.
   const [visible, setVisible] = useState(false);
   useEffect(() => {
@@ -84,9 +91,34 @@ export default function ChatChibi() {
     });
   }, []);
 
+  // A pedido: la página abre el panel con un evento (botón «Pruébalo en vivo» de la portada).
+  useEffect(() => {
+    if (!aPedido) return;
+    const f = (e: Event) => {
+      const origen = (e as CustomEvent<{ origen?: string }>).detail?.origen || 'pagina';
+      setAbierto(true);
+      setSaludo(false);
+      trackCTAClick('pruebalo_en_vivo', `${window.location.pathname}:${origen}`);
+      registrarEvento('chat', { detalle: `abrió el chat en ${aPedido} (${origen})` });
+      window.setTimeout(() => campo.current?.focus(), 80);
+    };
+    window.addEventListener(EVENTO_ABRIR_CHAT, f);
+    return () => window.removeEventListener(EVENTO_ABRIR_CHAT, f);
+  }, [aPedido]);
+
+  // A pedido, abierto: seguir el alto realmente visible (el teclado del celular lo achica).
+  useEffect(() => {
+    if (!aPedido || !abierto || !window.visualViewport) return;
+    const vv = window.visualViewport;
+    const f = () => setAltoVisible(Math.round(vv.height));
+    f();
+    vv.addEventListener('resize', f);
+    return () => vv.removeEventListener('resize', f);
+  }, [aPedido, abierto]);
+
   // Saludo a los 6 s de estar visible, una vez por sesión.
   useEffect(() => {
-    if (!ruta || !visible) return;
+    if (!ruta || !visible || aPedido) return;
     let visto = false;
     try {
       visto = sessionStorage.getItem(CLAVE_SALUDO) === '1';
@@ -103,7 +135,7 @@ export default function ChatChibi() {
       }
     }, 6000);
     return () => window.clearTimeout(id);
-  }, [ruta, visible]);
+  }, [ruta, visible, aPedido]);
 
   // Bajar al último mensaje.
   useEffect(() => {
@@ -153,7 +185,9 @@ export default function ChatChibi() {
   }, [estado?.t, estado?.ultimoEnvio, actualizar]);
 
   if (!ruta || !estado) return null;
-  const preguntas = PREGUNTAS_CHAT[ruta] ?? [];
+  const preguntas = preguntasDe(ruta);
+  // A pedido y cerrado: no se pinta nada (ni burbuja ni saludo).
+  if (aPedido && !abierto) return null;
   const yaPreguntadas = new Set(estado.msgs.filter((m) => m.de === 'yo').map((m) => m.texto));
 
   const abrir = () => {
@@ -248,16 +282,29 @@ export default function ChatChibi() {
   return (
     <div
       data-sin-rastreo
-      className={`fixed z-[9999] right-4 sm:right-6 ${abajo} flex flex-col items-end gap-3 transition-opacity duration-300 ${
-        visible || abierto ? 'opacity-100' : 'pointer-events-none opacity-0'
-      }`}
+      className={
+        aPedido
+          ? // Celular: anclado arriba, casi a pantalla completa. Escritorio: abajo a la derecha, sobre el botón de WhatsApp.
+            'fixed inset-x-2 top-[4.5rem] z-[10000] flex flex-col items-stretch sm:inset-x-auto sm:right-6 sm:top-auto sm:bottom-[calc(env(safe-area-inset-bottom)+5.5rem)] sm:items-end'
+          : `fixed z-[9999] right-4 sm:right-6 ${abajo} flex flex-col items-end gap-3 transition-opacity duration-300 ${
+              visible || abierto ? 'opacity-100' : 'pointer-events-none opacity-0'
+            }`
+      }
     >
       {abierto && (
         <section
           role="dialog"
           aria-label="Chat con el asistente de Álvaro"
-          className="flex w-[min(22rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0d1b2a] shadow-[0_18px_60px_rgba(0,0,0,0.45)]"
-          style={{ maxHeight: 'min(32rem, calc(100dvh - 9rem))' }}
+          className={`flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0d1b2a] shadow-[0_18px_60px_rgba(0,0,0,0.45)] ${
+            aPedido ? 'w-full sm:w-[min(24rem,calc(100vw-2rem))]' : 'w-[min(22rem,calc(100vw-2rem))]'
+          }`}
+          style={{
+            maxHeight: aPedido
+              ? altoVisible
+                ? `min(36rem, ${altoVisible - 84}px)`
+                : 'min(36rem, calc(100dvh - 5.25rem))'
+              : 'min(32rem, calc(100dvh - 9rem))',
+          }}
         >
           <header className="flex items-center gap-3 border-b border-white/10 bg-[#13263b] px-4 py-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -321,6 +368,7 @@ export default function ChatChibi() {
 
           <form onSubmit={enviar} className="flex items-center gap-2 border-t border-white/10 px-3 py-3">
             <input
+              ref={campo}
               value={texto}
               onChange={(e) => setTexto(e.target.value)}
               maxLength={600}

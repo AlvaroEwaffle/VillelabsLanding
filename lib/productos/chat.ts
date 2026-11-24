@@ -98,3 +98,19 @@ export function rutaConChat(pathname: string | null): string | null {
   const r = (pathname || '').replace(/\/+$/, '') || '/';
   return r in PREGUNTAS_CHAT ? r : null;
 }
+
+/*
+ * Chat «a pedido» (24-nov-2026 18:05, Álvaro sobre el botón «Pruébalo en vivo» de la portada: «que abra ahí mismo una
+ * ventana»). En estas rutas el chat NO muestra su burbuja ni saluda solo, y el botón de WhatsApp flotante sigue ahí:
+ * el panel se abre únicamente cuando la página dispara el evento EVENTO_ABRIR_CHAT. Mismas preguntas listas del
+ * cotizador (hablan de lo mismo que la portada: asistentes a medida) y mismo /api/chat; no cambia nada del backend.
+ */
+export const EVENTO_ABRIR_CHAT = 'vl:abrir-chat';
+const PREGUNTAS_A_PEDIDO: Record<string, Pregunta[]> = { '/': COTIZADOR };
+export function rutaChatAPedido(pathname: string | null): string | null {
+  const r = (pathname || '').replace(/\/+$/, '') || '/';
+  return r in PREGUNTAS_A_PEDIDO ? r : null;
+}
+export function preguntasDe(ruta: string): Pregunta[] {
+  return PREGUNTAS_CHAT[ruta] ?? PREGUNTAS_A_PEDIDO[ruta] ?? [];
+}

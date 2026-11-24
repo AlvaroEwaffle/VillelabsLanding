@@ -7,6 +7,7 @@ import { NOTA_IVA, PRECIOS_AGENTES, PRECIO_CTO_USD, TEXTO_PRECIO_AGENTES, uf, us
 import HeroFondo from '@/components/HeroFondo';
 import { FAQ_HOME } from '@/lib/faq';
 import AgenteTrabajando from '@/components/AgenteTrabajando';
+import { EVENTO_ABRIR_CHAT } from '@/lib/productos/chat';
 
 /*
  * Home de Villelab (26-oct-2026). Estructura tipo ewaffle.cl: una promesa, el problema en tres líneas,
@@ -470,30 +471,29 @@ function Kicker({ children }: { children: React.ReactNode }) {
 }
 
 /*
- * Botones del hero en español (24-nov-2026 18:03, Álvaro): el destacado es «Pruébalo en vivo» y abre un chat de WhatsApp
- * con el asistente; el otro, «Revisa si esto es para ti», lleva al flujo de 3 preguntas (/diagnostic → /agendar). La
- * palabra «diagnóstico» ya no se usa en los llamados de la portada. Medición: ConversionClickTracker registra el clic de
- * WhatsApp con el origen `hero-pruebalo` (data-track-location).
+ * Botones del hero en español (24-nov-2026 18:03–18:05, Álvaro): el destacado es «Pruébalo en vivo» y abre AHÍ MISMO el
+ * chat del sitio («ni siquiera que abra un WhatsApp, que abra ahí mismo una ventana»): dispara EVENTO_ABRIR_CHAT y
+ * components/productos/ChatChibi.tsx abre el panel con foco en el campo de texto. El otro, «Revisa si esto es para ti»,
+ * lleva al flujo de 3 preguntas (/diagnostic → /agendar). La palabra «diagnóstico» ya no se usa en los llamados de la
+ * portada. Medición: cta_click «pruebalo_en_vivo» con origen `hero-pruebalo` (la registra el chat al abrirse).
  */
-const PRUEBALO_TEXTO = 'Hola, vengo de villelab.com y quiero probar el asistente en vivo.';
 function CtasHero() {
   return (
     <>
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap md:mt-[clamp(.75rem,2.4vh,2rem)]">
-        <a
-          href={`${WHATSAPP}?text=${encodeURIComponent(PRUEBALO_TEXTO)}`}
-          target="_blank"
-          rel="noopener noreferrer"
+        <button
+          type="button"
+          onClick={() => window.dispatchEvent(new CustomEvent(EVENTO_ABRIR_CHAT, { detail: { origen: 'hero-pruebalo' } }))}
           data-track-location="hero-pruebalo"
           className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-rosa px-6 text-lg font-bold text-[#0f172a] hover:bg-[#ff5c9f]"
         >
           <MessageCircle className="h-5 w-5" aria-hidden /> Pruébalo en vivo
-        </a>
+        </button>
         <Link href="/diagnostic" className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/25 px-6 text-base text-slate-100 hover:border-white/50 sm:min-h-[52px]">
           Revisa si esto es para ti <ArrowRight className="h-4 w-4" aria-hidden />
         </Link>
       </div>
-      <p className="mt-3 text-base leading-snug text-slate-300">Te responde el asistente de Álvaro por WhatsApp.</p>
+      <p className="mt-3 text-base leading-snug text-slate-300">Te responde el asistente de Álvaro, aquí mismo.</p>
     </>
   );
 }
