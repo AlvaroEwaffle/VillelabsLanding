@@ -26,6 +26,8 @@ import {
   Phone,
 } from 'lucide-react';
 import { useTranslation } from '@/lib/i18n';
+import { registrarLead } from '@/lib/productos/leads';
+import { leerUtm } from '@/lib/productos/utm';
 
 /* ------------------------------------------------------------------ */
 /*  Types                                                              */
@@ -46,6 +48,51 @@ const EASE_SMOOTH = [0.6, -0.05, 0.01, 0.99] as const;
  * El cierre lleva a /agendar?ref=diagnostico (agendador embebido), ya no sale a Capu.
  */
 const PREGUNTAS = [1, 0, 2];
+
+/*
+ * 24-nov-2026 · el contacto del diagnóstico ya no se pierde. Antes «Ver mi diagnóstico» mandaba nombre, correo y teléfono
+ * solo al dataLayer. Ahora, además, pasa por el mismo camino que /esqueleto, /lista y el blog (lib/productos/leads.ts →
+ * registrarLead): contacto en Fidelidapp (cuenta «Alvaro Villena», etiquetas villelab-productos, producto:diagnostico,
+ * negocio:…, dolor:…, equipo:…, recomendado:…, ref:… y los UTM) y aviso «🎯 Nuevo registro en diagnostico» en el Slack de
+ * eventos, en el hilo de la visita. Si la persona salta el paso de datos, no se registra nada.
+ * Pruebas (?qa, ?src=qa…, utm_source=qa… o navegador automatizado): no registra ni avisa, igual que el blog.
+ * Una vez por correo y por sesión: si vuelve atrás o repite el diagnóstico con el mismo correo, no se duplica.
+ */
+// Etiqueta corta de cada alternativa, por posición original de la pregunta (0 = dolor, 1 = tipo de negocio, 2 = equipo).
+const ETIQUETAS: Record<number, { clave: string; valores: string[] }> = {
+  0: { clave: 'dolor', valores: ['pocos-clientes-nuevos', 'no-retengo-clientes', 'tareas-manuales', 'sin-metricas'] },
+  1: { clave: 'negocio', valores: ['comercio-retail', 'servicios-profesionales', 'empresa-b2b', 'startup'] },
+  2: { clave: 'equipo', valores: ['solo-yo', '2-5', '6-20', 'mas-de-20'] },
+};
+const CLAVE_ENVIADOS = 'vl_diagnostico_enviados';
+
+function esPrueba(): boolean {
+  try {
+    const q = new URLSearchParams(window.location.search);
+    return (
+      Boolean((navigator as Navigator & { webdriver?: boolean }).webdriver) ||
+      /^qa/i.test(q.get('src') ?? '') ||
+      /^qa/i.test(q.get('utm_source') ?? '') ||
+      /^qa/i.test(leerUtm().utm_source ?? '') ||
+      q.has('qa')
+    );
+  } catch {
+    return false;
+  }
+}
+
+/** true la primera vez que se ve este correo en la sesión; después false (no se registra dos veces). */
+function primeraVez(correo: string): boolean {
+  const c = correo.trim().toLowerCase();
+  try {
+    const vistos = JSON.parse(window.sessionStorage.getItem(CLAVE_ENVIADOS) ?? '[]') as string[];
+    if (vistos.includes(c)) return false;
+    window.sessionStorage.setItem(CLAVE_ENVIADOS, JSON.stringify([...vistos, c].slice(-10)));
+  } catch {
+    /* sin almacenamiento manda el candado en memoria de abajo */
+  }
+  return true;
+}
 
 const QUESTION_ICONS = [
   Briefcase,     // Q1: mayor dolor
@@ -210,6 +257,8 @@ export default function DiagnosticContent() {
   const [leadPhone, setLeadPhone] = useState('');
   const [leadFormTouched, setLeadFormTouched] = useState(false);
   const leadNameRef = useRef<HTMLInputElement>(null);
+  // Correos ya registrados en esta carga (respaldo de sessionStorage).
+  const registrados = useRef<Set<string>>(new Set());
 
   /* ---- Compute category scores ---- */
 
@@ -317,6 +366,32 @@ export default function DiagnosticContent() {
         // posición original de cada pregunta = alternativa elegida (0-3)
         diagnostic_answers: PREGUNTAS.map((orig, i) => `${orig + 1}:${selectedAnswers[i] ?? ''}`).join(','),
       });
+
+      // Contacto a Fidelidapp + aviso a Slack (ver la nota de arriba). No se espera la respuesta: el resultado se muestra altiro.
+      const correo = leadEmail.trim().toLowerCase();
+      if (!esPrueba() && !registrados.current.has(correo) && primeraVez(correo)) {
+        registrados.current.add(correo);
+        const respuestas: Record<string, string | undefined> = {};
+        PREGUNTAS.forEach((orig, i) => {
+          const a = selectedAnswers[i];
+          const e = ETIQUETAS[orig];
+          if (e && a !== null && a !== undefined) respuestas[e.clave] = e.valores[a];
+        });
+        let ref: string | undefined;
+        try {
+          ref = (new URLSearchParams(window.location.search).get('ref') ?? '').slice(0, 40) || undefined;
+        } catch {
+          /* sin ref */
+        }
+        void registrarLead({
+          nombre: leadName.trim(),
+          correo,
+          whatsapp: leadPhone.trim(),
+          producto: 'diagnostico',
+          detalles: { ...respuestas, recomendado: topCategories[0], ref },
+          avisoDetallesPrimero: true,
+        });
+      }
 
       setShowLeadModal(false);
       setShowResults(true);

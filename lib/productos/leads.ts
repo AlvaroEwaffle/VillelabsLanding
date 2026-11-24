@@ -25,6 +25,7 @@ const CLAVE_COLA = 'villelab_leads_pendientes';
 /** «cotizador-agentes»: pidió que le manden su cotización de agentes desde /cotizador (borrador 12-nov-2026). */
 /** «lista-taller»: pidió en /lista que le avisen por correo cuando abran las inscripciones del taller del 2-dic (19-nov-2026). */
 /** «blog-novedades»: dejó nombre y correo al final de una nota del blog para recibir novedades y el detalle del taller (21-nov-2026). */
+/** «diagnostico»: dejó nombre, correo y teléfono al terminar las 3 preguntas de /diagnostic (24-nov-2026). */
 export type ProductoLead =
   | 'esqueleto'
   | 'workshop'
@@ -34,7 +35,8 @@ export type ProductoLead =
   | 'curso-modulo0'
   | 'cotizador-agentes'
   | 'lista-taller'
-  | 'blog-novedades';
+  | 'blog-novedades'
+  | 'diagnostico';
 
 export interface DatosLead {
   nombre: string;
@@ -43,6 +45,11 @@ export interface DatosLead {
   producto: ProductoLead;
   /** Detalles extra que quedan como etiquetas «clave:valor» (rubro, cargo, etc.). */
   detalles?: Record<string, string | undefined>;
+  /**
+   * En el aviso de Slack caben 6 datos (functions/api/evento.ts). Con true van primero los `detalles` propios y después
+   * los UTM; sin esto (todos los demás productos) el orden sigue siendo UTM primero. Las etiquetas de Fidelidapp no cambian.
+   */
+  avisoDetallesPrimero?: boolean;
 }
 
 type Pendiente = { cuerpo: Record<string, string>; intentos: number; fecha: string };
@@ -108,7 +115,9 @@ function guardarCola(cola: Pendiente[]) {
 export async function registrarLead(datos: DatosLead): Promise<boolean> {
   if (typeof window === 'undefined' || !datos.correo?.trim()) return false;
   // Los UTM de la visita (lib/productos/utm.ts) viajan en los detalles de todo lead, para atribuir por canal.
-  datos = { ...datos, detalles: { ...leerUtm(), ...datos.detalles } };
+  const propios = datos.detalles ?? {};
+  const utm = leerUtm();
+  datos = { ...datos, detalles: datos.avisoDetallesPrimero ? { ...propios, ...utm } : { ...utm, ...propios } };
   const cuerpo = armarCuerpo(datos);
   // Aviso al Slack de Villelabs (en el hilo de la visita), salga o no el registro en Fidelidapp.
   registrarEvento('lead', { detalle: datos.producto, nombre: datos.nombre, correo: datos.correo, datos: datos.detalles ?? {} });
