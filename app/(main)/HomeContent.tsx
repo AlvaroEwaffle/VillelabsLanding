@@ -324,6 +324,7 @@ const PORTADA_CSS = `
  * 24-nov-2026 · recomendaciones públicas del perfil de LinkedIn de Álvaro (2019; captura que mandó él por WhatsApp).
  * Solo extractos textuales (se corrigieron tildes y una errata; los cortes van con «…»). Son de colegas y socios: no se
  * les llama clientes ni se relacionan con los asistentes. Sin empresas de terceros, sin fotos (iniciales).
+ * 17:07 (Álvaro): se retiró una de las cinco; quedan cuatro, con la de Felipe Luna Guzmán destacada.
  * 17:04 (Álvaro: «les falta color y realidad»): color por persona, la relación y fecha que muestra LinkedIn, y enlace al perfil.
  */
 const LINKEDIN_RECOMENDACIONES = 'https://www.linkedin.com/in/alvarovillena/details/recommendations/';
@@ -333,9 +334,9 @@ const MISMO_EQUIPO = 'Trabajó con Álvaro en el mismo equipo';
 const CARGO_SUPERIOR = 'Con un cargo superior al de Álvaro, sin ser su jefe directo';
 const RECOMENDACIONES: Recomendacion[] = [
   {
-    nombre: 'Johana Tapia',
-    cargo: 'Cofundadora de Ewaffle',
-    cita: '…jamás se le pasa un seguimiento, una minuta o una tarea a la que se haya comprometido… Siempre colocará a las personas antes que a los procesos y por ende, la tecnología.',
+    nombre: 'Felipe Luna Guzmán',
+    cargo: 'Agile Coach',
+    cita: 'Como Project Manager es un profesional responsable, ejecutivo y que retira impedimentos con el fin de entregar las mejores soluciones y respuestas a los clientes.',
     relacion: `${MISMO_EQUIPO} · julio 2019`,
     color: '#ff8fbd',
   },
@@ -359,13 +360,6 @@ const RECOMENDACIONES: Recomendacion[] = [
     cita: 'Es un profesional altamente analítico, con un fuerte componente de trabajo en equipo y muy humano en su actuar…',
     relacion: `${MISMO_EQUIPO} · julio 2019`,
     color: '#fcd34d',
-  },
-  {
-    nombre: 'Felipe Luna Guzmán',
-    cargo: 'Agile Coach',
-    cita: 'Como Project Manager es un profesional responsable, ejecutivo y que retira impedimentos con el fin de entregar las mejores soluciones y respuestas a los clientes.',
-    relacion: `${MISMO_EQUIPO} · julio 2019`,
-    color: '#c4b5fd',
   },
 ];
 /*
@@ -749,7 +743,7 @@ export default function HomeContent() {
         <p className="mt-8 text-sm text-slate-400">{c.autor}</p>
       </section>
 
-      {/* Recomendaciones de LinkedIn: una cita destacada y cuatro en lista con filete (sin cajas) */}
+      {/* Recomendaciones de LinkedIn: una cita destacada y tres en lista con filete (sin cajas) */}
       {es && (
         <section id="recomendaciones" aria-labelledby="recomendaciones-titulo" className="pt-pantalla mx-auto w-full max-w-6xl px-4 sm:px-6">
           <h2 id="recomendaciones-titulo" className="max-w-3xl font-serif text-3xl text-white sm:text-4xl">Lo que dicen quienes han trabajado conmigo</h2>
@@ -770,7 +764,7 @@ export default function HomeContent() {
                 Ver las recomendaciones en LinkedIn <ArrowRight className="h-5 w-5" aria-hidden />
               </a>
             </div>
-            <ul className="grid gap-x-8 gap-y-7 sm:grid-cols-2">
+            <ul className="grid gap-y-7">
               {RECOMENDACIONES.slice(1).map((r) => (
                 <li key={r.nombre}>
                   <figure className="border-l-[3px] pl-4" style={{ borderColor: r.color }}>
