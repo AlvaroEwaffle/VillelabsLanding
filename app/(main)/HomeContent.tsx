@@ -324,7 +324,9 @@ const PORTADA_CSS = `
  * 24-nov-2026 · recomendaciones públicas del perfil de LinkedIn de Álvaro (2019; captura que mandó él por WhatsApp).
  * Solo extractos textuales (se corrigieron tildes y una errata; los cortes van con «…»). Son de colegas y socios: no se
  * les llama clientes ni se relacionan con los asistentes. Sin empresas de terceros, sin fotos (iniciales).
- * 17:07 (Álvaro): se retiró una de las cinco; quedan cuatro, con la de Felipe Luna Guzmán destacada.
+ * 17:07 (Álvaro): se retiró una de las cinco; quedan cuatro.
+ * 17:19 (Álvaro: «son demasiado de PM»): otros extractos textuales de la misma captura, sobre la persona, la tecnología
+ * y el trato; la de Diego Orrego va destacada y la de Andrés Felipe García Muñoz (una sola frase) queda al final.
  * 17:04 (Álvaro: «les falta color y realidad»): color por persona, la relación y fecha que muestra LinkedIn, y enlace al perfil.
  */
 const LINKEDIN_RECOMENDACIONES = 'https://www.linkedin.com/in/alvarovillena/details/recommendations/';
@@ -334,18 +336,25 @@ const MISMO_EQUIPO = 'Trabajó con Álvaro en el mismo equipo';
 const CARGO_SUPERIOR = 'Con un cargo superior al de Álvaro, sin ser su jefe directo';
 const RECOMENDACIONES: Recomendacion[] = [
   {
-    nombre: 'Felipe Luna Guzmán',
-    cargo: 'Agile Coach',
-    cita: 'Como Project Manager es un profesional responsable, ejecutivo y que retira impedimentos con el fin de entregar las mejores soluciones y respuestas a los clientes.',
+    nombre: 'Diego Orrego',
+    cargo: 'Emprendedor, ingeniero',
+    cita: '…busca constantemente gestionar contextos de alto riesgo en donde la creatividad y la innovación en tecnologías son su estandarte.',
     relacion: `${MISMO_EQUIPO} · julio 2019`,
     color: '#ff8fbd',
   },
   {
     nombre: 'Claudio Aliaga',
     cargo: 'Senior Software Engineer',
-    cita: 'Tiene un muy buen trato con el equipo y da espacios para la colaboración y la mejora continua de sus integrantes.',
+    cita: '…es un excelente profesional y un muy buen líder… Tiene un muy buen trato con el equipo y da espacios para la colaboración y la mejora continua de sus integrantes.',
     relacion: `${CARGO_SUPERIOR} · agosto 2019`,
     color: '#5fb2dd',
+  },
+  {
+    nombre: 'Felipe Luna Guzmán',
+    cargo: 'Agile Coach',
+    cita: 'Álvaro es un profesional integral… Entregando todas las herramientas e instancias para tener una óptima transformación en nuestro equipo y organización.',
+    relacion: `${MISMO_EQUIPO} · julio 2019`,
+    color: '#fcd34d',
   },
   {
     nombre: 'Andrés Felipe García Muñoz',
@@ -353,13 +362,6 @@ const RECOMENDACIONES: Recomendacion[] = [
     cita: 'Álvaro es un profesional que gracias a sus habilidades de gestión y calidad humana le permitieron liderar varios tracks de proyectos de tecnología del área comercial.',
     relacion: `${CARGO_SUPERIOR} · agosto 2019`,
     color: '#6ee7b7',
-  },
-  {
-    nombre: 'Diego Orrego',
-    cargo: 'Emprendedor, ingeniero',
-    cita: 'Es un profesional altamente analítico, con un fuerte componente de trabajo en equipo y muy humano en su actuar…',
-    relacion: `${MISMO_EQUIPO} · julio 2019`,
-    color: '#fcd34d',
   },
 ];
 /*
