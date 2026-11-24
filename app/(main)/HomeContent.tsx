@@ -371,8 +371,8 @@ function Pregunta({ q, a }: { q: string; a: string }) {
  * La versión en inglés (HomeContent, más abajo) no cambia.
  */
 const ES = {
-  kicker: 'Ordeno la atención de clientes y los seguimientos de tu negocio',
-  titulo: '¿Respondes a mano lo mismo todos los días?',
+  kicker: 'Ordeno la atención de clientes, los seguimientos y la operación de tu negocio',
+  titulo: '¿Cuántas horas a la semana se te van en tareas que repites una y otra vez?',
   cinta: ['Taller en vivo', 'miércoles 2 de diciembre', 'Arma tu asistente paso a paso', 'Anótate en la lista'],
   quien: {
     titulo: 'Hola, soy Álvaro. Esto partió con un amigo agobiado.',
