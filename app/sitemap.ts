@@ -34,6 +34,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry('/sobre-mi', 0.7),
     entry('/contact', 0.9),
     entry('/diagnostic', 0.8),
+    // 24-nov-2026: agendador de Capu embebido.
+    entry('/agendar', 0.8),
     entry('/asesoria', 0.7),
     // Productos digitales (8-nov-2026): imán gratis, venta de la Guía 1, workshop y curso. La guía (/guia/prospeccion), el módulo 0, las diapositivas y /reels van con noindex.
     entry('/esqueleto', 0.9),
