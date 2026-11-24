@@ -27,11 +27,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Villelab | Agentes de IA para el trabajo de tu equipo",
+    default: "Villelab | Asistentes de IA para el trabajo repetitivo de tu negocio",
     template: "%s | Villelab",
   },
   description:
-    "Instalamos y operamos agentes de IA que hacen el trabajo repetitivo de tu equipo: correo, propuestas, seguimientos y reportes. Con frenos: lo que compromete plata, alcance o fechas pasa por una persona.",
+    "Armamos y acompañamos asistentes de IA que hacen el trabajo repetitivo de tu negocio: correo, propuestas, seguimientos y reportes. Con freno: lo que compromete plata, lo prometido o una fecha pasa por una persona.",
   // 9-nov-2026: palabras del comprador pyme (antes: keywords en inglés de la época de agencia web).
   keywords: [
     "cómo conseguir clientes para mi pyme",
@@ -67,24 +67,24 @@ export const metadata: Metadata = {
     locale: "es_CL",
     url: siteUrl,
     siteName: "Villelab",
-    title: "Villelab | Agentes de IA para el trabajo de tu equipo",
+    title: "Villelab | Asistentes de IA para el trabajo repetitivo de tu negocio",
     description:
-      "Instalamos y operamos agentes de IA que hacen el trabajo repetitivo de tu equipo: correo, propuestas, seguimientos y reportes. Con frenos: lo que compromete plata, alcance o fechas pasa por una persona.",
+      "Armamos y acompañamos asistentes de IA que hacen el trabajo repetitivo de tu negocio: correo, propuestas, seguimientos y reportes. Con freno: lo que compromete plata, lo prometido o una fecha pasa por una persona.",
     images: [
       {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Villelab - Agentes de IA para el trabajo de tu equipo",
+        alt: "Villelab · Asistentes de IA para el trabajo repetitivo de tu negocio",
       },
       { url: "/icono.png", width: 512, height: 512, alt: "Villelab" },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Villelab | Agentes de IA para el trabajo de tu equipo",
+    title: "Villelab | Asistentes de IA para el trabajo repetitivo de tu negocio",
     description:
-      "Instalamos y operamos agentes de IA que hacen el trabajo repetitivo de tu equipo: correo, propuestas, seguimientos y reportes. Con frenos: lo que compromete plata, alcance o fechas pasa por una persona.",
+      "Armamos y acompañamos asistentes de IA que hacen el trabajo repetitivo de tu negocio: correo, propuestas, seguimientos y reportes. Con freno: lo que compromete plata, lo prometido o una fecha pasa por una persona.",
     creator: "@alvarovillena",
     images: ["/og-image.jpg"],
   },
