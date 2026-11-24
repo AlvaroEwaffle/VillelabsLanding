@@ -188,12 +188,16 @@ const COPY = {
  * Límites: cifras de sus negocios en proporciones, sin nombres de clientes, sin precio del taller. No se tocaron el muro
  * de logos, la cita de Jooycar ni «+8 años» (decisiones pendientes de Álvaro).
  */
+// 24-nov-2026 18:13 (Álvaro: «en los resultados deja solo los títulos […] minimalista y enfocar el mensaje»): cada cifra es
+// un título corto (cifra grande + pocas palabras) y TODOS los límites que la hacen honesta van juntos en la nota de abajo.
+// Si se cambia una cifra, se cambia también su línea en CIFRAS_NOTA: ningún calificador se pierde, solo se mueve.
 const CIFRAS = [
-  { cifra: 'Casi el triple', texto: 'de proyectos en Ewaffle, mi agencia, de 2025 a 2026, mientras empezaba a trabajar con asistentes a diario.' },
-  { cifra: '46 de cada 100', texto: 'mensajes llegan entre las 21:00 y las 9:00, en uno de los negocios que acompañamos con Fidelidapp (30 días al 17 de noviembre).' },
-  { cifra: 'Cerca de 6 de cada 100', texto: 'conversaciones por WhatsApp terminan en reserva, en 5 negocios que usan Fidelidapp con nuestro acompañamiento (30 días al 17 de noviembre).' },
+  { cifra: 'Casi el triple', resto: 'de proyectos' },
+  { cifra: '46 de cada 100', resto: 'mensajes llegan de noche' },
+  { cifra: 'Cerca de 6 de cada 100', resto: 'chats terminan en reserva' },
 ];
-const CIFRAS_NOTA = 'Cifras de mis negocios y de negocios que usan Fidelidapp, sin nombres. No son una promesa de lo que vas a obtener.';
+const CIFRAS_NOTA =
+  'Proyectos: Ewaffle, mi agencia, de 2025 a 2026, mientras empezaba a trabajar con asistentes a diario. Mensajes de noche: de 21:00 a 9:00, en uno de los negocios que acompañamos con Fidelidapp. Reservas: conversaciones por WhatsApp en 5 negocios que usan Fidelidapp con nuestro acompañamiento. Los dos últimos: 30 días al 17 de noviembre. Sin nombres. No son una promesa de lo que vas a obtener.';
 
 const MINI_CASOS: { nombre: string; logo?: string; lineas: string[] }[] = [
   {
@@ -305,35 +309,52 @@ const QUIEN = {
  * contenido; el hero incluye las cifras como franja inferior y achica letra y espacios en pantallas bajas antes que cortar.
  * La barra de navegación es fija (64 px, 80 px desde 768): el hero la descuenta con padding-top.
  */
+const CINTA = ['¿Respondes a mano lo mismo por WhatsApp?', 'Taller en vivo', 'miércoles 2 de diciembre', 'Anótate en la lista'];
+
 const PORTADA_CSS = `
 .pt-pantalla{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:4.5rem;padding-bottom:1.5rem}
 .pt-hero{padding-top:4rem}
-.pt-hero-main{min-height:calc(100vh - 4rem);min-height:calc(100svh - 4rem);padding-block:1.5rem}
-.pt-h1{font-size:2rem;line-height:1.15;margin-top:.75rem}
+.pt-hero-main{min-height:calc(100vh - 4rem - var(--cinta,0px));min-height:calc(100svh - 4rem - var(--cinta,0px));padding-block:1.5rem}
+.pt-cinta{position:relative;z-index:1;display:block;flex:none;height:2.75rem;overflow:hidden;border-block:1px solid rgba(95,178,221,.35);background:rgba(18,52,78,.92);color:#fff;font-size:1rem;line-height:2.75rem;white-space:nowrap}
+.pt-cinta-pista{display:inline-flex;animation:pt-cinta 80s linear infinite;will-change:transform}
+.pt-cinta:hover .pt-cinta-pista,.pt-cinta:focus-visible .pt-cinta-pista{animation-play-state:paused}
+.pt-cinta-grupo{display:inline-flex}
+.pt-cinta-item{display:inline-flex;align-items:center;gap:.875rem;padding-right:.875rem}
+.pt-cinta-item i{font-style:normal;color:#5fb2dd}
+.pt-cinta-item u{text-underline-offset:4px;text-decoration-color:#5fb2dd;font-weight:600}
+.pt-cinta-item svg{color:#5fb2dd}
+@keyframes pt-cinta{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){
+  .pt-cinta{white-space:normal;height:auto;min-height:2.75rem;line-height:1.3;padding:.5rem 1rem;text-align:center}
+  .pt-cinta-pista{animation:none;display:block}
+  .pt-cinta-grupo:not(:first-child),.pt-cinta-item:not(:first-child){display:none}
+  .pt-cinta-item{display:inline;padding:0}
+  .pt-cinta-item i{margin-inline:.5rem}
+  .pt-cinta-item i:last-child{display:none}
+}
+.pt-h1{font-size:2.375rem;line-height:1.12;margin-top:1rem}
 .pt-bajada{font-size:1.0625rem;line-height:1.45;margin-top:1rem}
-.pt-franja{margin-bottom:1.25rem;font-size:1rem}
 .pt-cifras-caja{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
 .pt-cifras{padding-block:4.25rem 1rem}
 .pt-cifra{padding-block:.625rem}
-.pt-cifra dt{font-size:2rem;line-height:1.1}
-.pt-cifra dd{font-size:1rem;line-height:1.35;margin-top:.25rem}
-.pt-nota{font-size:1rem;line-height:1.35;margin-top:.5rem}
-.pt-chibi-m{width:96px;flex:none}
+.pt-cifra strong{font-size:2rem;line-height:1.05}
+.pt-cifra span{font-size:1.25rem;line-height:1.25;margin-top:.25rem}
+.pt-nota{font-size:1rem;line-height:1.3;margin-top:.5rem}
+.pt-chibi-m{width:88px;flex:none}
 @media (min-width:768px){
   .pt-pantalla{padding-top:5.5rem}
   .pt-hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding-top:5rem}
   .pt-hero-main{flex:1 1 auto;min-height:0;padding-block:clamp(.5rem,2.2vh,2.5rem)}
   .pt-cifras-caja{min-height:0;display:block}
-  .pt-h1{font-size:clamp(2rem,5.8vh,3.4rem);margin-top:clamp(.5rem,1.6vh,1.25rem)}
+  .pt-h1{font-size:clamp(2.25rem,7vh,4.25rem);line-height:1.1;margin-top:clamp(.75rem,2.2vh,1.5rem)}
   .pt-bajada{font-size:clamp(1rem,2.2vh,1.125rem);line-height:1.5;margin-top:clamp(.625rem,2vh,1.5rem)}
-  .pt-franja{margin-bottom:clamp(.625rem,2vh,1.5rem);font-size:.875rem}
   .pt-chibi-m{display:none}
   .pt-chibi-d{margin-bottom:calc(-1 * clamp(.625rem,1.8vh,1.25rem))}
   .pt-cifras{padding-block:clamp(.625rem,1.8vh,1.25rem)}
   .pt-cifra{padding-block:0}
-  .pt-cifra dt{font-size:clamp(1.5rem,3.4vh,2rem)}
-  .pt-cifra dd{font-size:.9375rem;line-height:1.3;margin-top:.25rem}
-  .pt-nota{font-size:.875rem;line-height:1.3;margin-top:clamp(.375rem,1.2vh,.75rem)}
+  .pt-cifra strong{font-size:clamp(1.625rem,3.8vh,2.25rem)}
+  .pt-cifra span{font-size:1.0625rem;margin-top:.125rem}
+  .pt-nota{font-size:.8125rem;line-height:1.35;margin-top:clamp(.5rem,1.4vh,.875rem)}
 }
 @media (min-width:1024px){.pt-cifras{padding-right:max(1.5rem,calc(190px - (100vw - 1152px) / 2))}}
 @media (min-width:1024px) and (max-height:840px){.pt-panel{zoom:.8}}
@@ -480,7 +501,7 @@ function Kicker({ children }: { children: React.ReactNode }) {
 function CtasHero() {
   return (
     <>
-      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap md:mt-[clamp(.75rem,2.4vh,2rem)]">
+      <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap md:mt-[clamp(1rem,3.4vh,2.5rem)]">
         <button
           type="button"
           onClick={() => window.dispatchEvent(new CustomEvent(EVENTO_ABRIR_CHAT, { detail: { origen: 'hero-pruebalo' } }))}
@@ -493,7 +514,6 @@ function CtasHero() {
           Revisa si esto es para ti <ArrowRight className="h-4 w-4" aria-hidden />
         </Link>
       </div>
-      <p className="mt-3 text-base leading-snug text-slate-300">Te responde el asistente de Álvaro, aquí mismo.</p>
     </>
   );
 }
@@ -568,26 +588,38 @@ export default function HomeContent() {
     <main className="relative w-full overflow-x-hidden bg-slate-950" id="home" aria-label="Main content">
       <style dangerouslySetInnerHTML={{ __html: PORTADA_CSS }} />
       {/* Promesa (fondo animado detrás, ver components/HeroFondo.tsx). Mide una pantalla: promesa + panel arriba, cifras abajo. */}
-      <section className="pt-hero relative isolate overflow-hidden" data-hero>
+      <section className="pt-hero relative isolate overflow-hidden" data-hero style={es ? ({ '--cinta': '2.75rem' } as React.CSSProperties) : undefined}>
         <HeroFondo />
+        {/* Aviso del taller: cinta a todo el ancho bajo el menú (18:13, Álvaro: «un banner rotando abajo del menú»). Lenta,
+            se detiene con el mouse o el foco, y con prefers-reduced-motion queda fija y centrada. Su alto se descuenta del hero. */}
+        {es && (
+          <Link href="/lista?src=portada-cinta" aria-label={`${CINTA.join(' · ')}`} className="pt-cinta">
+            <span className="pt-cinta-pista" aria-hidden>
+              {[0, 1].map((g) => (
+                <span key={g} className="pt-cinta-grupo">
+                  {[0, 1, 2].map((r) => (
+                    <span key={r} className="pt-cinta-item">
+                      <strong>{CINTA[0]}</strong>
+                      <i>·</i>
+                      {CINTA[1]}
+                      <i>·</i>
+                      {CINTA[2]}
+                      <i>·</i>
+                      <u>{CINTA[3]}</u> <ArrowRight className="inline h-4 w-4" />
+                      <i>·</i>
+                    </span>
+                  ))}
+                </span>
+              ))}
+            </span>
+          </Link>
+        )}
         <div className="pt-hero-main mx-auto grid w-full max-w-6xl content-center gap-8 px-4 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-10">
           <div className="min-w-0">
-            {/* Salida para el dueño de pyme (análisis UX «Rodrigo», 8-nov-2026). 24-nov-2026: lleva a la lista del taller, ya no al esqueleto. */}
-            {language !== 'en' && (
-              <Link
-                href="/lista?src=portada-franja"
-                className="pt-franja flex min-h-[48px] w-full max-w-2xl items-center gap-2 rounded-2xl border border-[#5fb2dd]/40 bg-[#5fb2dd]/10 px-3 py-1.5 leading-snug text-slate-100 hover:border-[#5fb2dd] sm:gap-3 sm:px-4 sm:py-2"
-              >
-                <MessageCircle className="hidden h-5 w-5 shrink-0 text-[#5fb2dd] sm:block" aria-hidden />
-                <span className="min-w-0 flex-1">
-                  <strong className="text-white">¿Respondes a mano lo mismo por WhatsApp?</strong> Taller en vivo el 2 de diciembre
-                </span>
-                <ArrowRight className="h-4 w-4 shrink-0 text-[#5fb2dd]" aria-hidden />
-              </Link>
-            )}
             <Kicker>{c.kicker}</Kicker>
             <h1 className="pt-h1 max-w-4xl font-serif text-white">{c.titulo}</h1>
-            <p className="pt-bajada max-w-2xl text-slate-300">{c.bajada}</p>
+            {/* 18:13 (Álvaro): en español el hero va solo con el título, sin bajada. */}
+            {es ? null : <p className="pt-bajada max-w-2xl text-slate-300">{c.bajada}</p>}
             {es ? <CtasHero /> : <Ctas c={c} catalogo={false} hero />}
           </div>
           {/* Panel "agente trabajando": a la derecha en escritorio. En celular (es) no va, para que entren las cifras. */}
@@ -616,15 +648,15 @@ export default function HomeContent() {
                   <img src="/portada/alvaro-chibi.webp" alt="Álvaro" width={290} height={346} loading="lazy" decoding="async" className="pt-chibi-m h-auto [filter:drop-shadow(0_0_1.5px_rgba(255,255,255,0.65))]" />
                   <h2 id="cifras-titulo" className="pb-2 font-serif text-2xl leading-tight text-white md:pb-0 md:font-sans md:text-base md:font-semibold md:text-[#5fb2dd]">Lo que pasa en mis negocios</h2>
                 </div>
-                <dl className="mt-3 grid divide-y divide-white/10 md:mt-2 md:grid-cols-3 md:gap-x-8 md:divide-y-0">
+                <ul className="mt-3 grid divide-y divide-white/10 md:mt-2 md:grid-cols-3 md:gap-x-8 md:divide-y-0">
                   {CIFRAS.map((x) => (
-                    <div key={x.cifra} className="pt-cifra">
-                      <dt className="font-serif text-white">{x.cifra}</dt>
-                      <dd className="text-slate-200">{x.texto}</dd>
-                    </div>
+                    <li key={x.cifra} className="pt-cifra">
+                      <strong className="block font-serif font-normal text-white">{x.cifra}</strong>
+                      <span className="block font-semibold text-slate-100">{x.resto}</span>
+                    </li>
                   ))}
-                </dl>
-                <p className="pt-nota text-slate-300">{CIFRAS_NOTA}</p>
+                </ul>
+                <p className="pt-nota text-slate-400">{CIFRAS_NOTA}</p>
               </div>
             </div>
           </section>

@@ -6,14 +6,17 @@
 //  - Lo que la persona escribe va a Slack (/api/chat) y se responde en vivo desde ahí; el widget consulta cada 5 s.
 //  - Si en 2 minutos nadie responde, ofrece seguir por WhatsApp.
 //  - 24-nov-2026: en la portada funciona «a pedido» (lib/productos/chat.ts): sin burbuja ni saludo; lo abre el botón
-//    «Pruébalo en vivo» con el evento EVENTO_ABRIR_CHAT, con foco en el campo de texto. En celular ocupa casi toda la
-//    pantalla, anclado arriba, y se achica con el teclado (visualViewport) para que el botón de enviar quede a la vista.
+//    «Pruébalo en vivo» con el evento EVENTO_ABRIR_CHAT, con foco en el campo de texto. Abre como MODAL (18:13, Álvaro:
+//    «un modal que cubra casi todo»): fondo oscurecido, ~90 % del alto y hasta 720 px de ancho en escritorio, pantalla
+//    completa en celular; cierra con la X, Escape o clic fuera; bloquea el scroll de la página; en celular su alto sigue
+//    al área visible (visualViewport) para que el teclado no tape el botón de enviar.
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { X, Send } from 'lucide-react';
 import { EVENTO_ABRIR_CHAT, preguntasDe, rutaChatAPedido, rutaConChat } from '@/lib/productos/chat';
 import { trackCTAClick } from '@/lib/ga4';
+import { getLenis } from '@/lib/lenis';
 import { eventosActivos, experimento, registrarEvento, sid } from '@/lib/productos/eventos';
 import { leerUtm } from '@/lib/productos/utm';
 
@@ -105,6 +108,24 @@ export default function ChatChibi() {
     window.addEventListener(EVENTO_ABRIR_CHAT, f);
     return () => window.removeEventListener(EVENTO_ABRIR_CHAT, f);
   }, [aPedido]);
+
+  // A pedido, abierto (modal): Escape cierra y la página de atrás no se mueve.
+  useEffect(() => {
+    if (!aPedido || !abierto) return;
+    const tecla = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setAbierto(false);
+    };
+    document.addEventListener('keydown', tecla);
+    const html = document.documentElement;
+    const antes = html.style.overflow;
+    html.style.overflow = 'hidden';
+    getLenis()?.stop();
+    return () => {
+      document.removeEventListener('keydown', tecla);
+      html.style.overflow = antes;
+      getLenis()?.start();
+    };
+  }, [aPedido, abierto]);
 
   // A pedido, abierto: seguir el alto realmente visible (el teclado del celular lo achica).
   useEffect(() => {
@@ -282,10 +303,12 @@ export default function ChatChibi() {
   return (
     <div
       data-sin-rastreo
+      {...(aPedido ? { 'data-lenis-prevent': true, onClick: (e: React.MouseEvent) => e.target === e.currentTarget && setAbierto(false) } : {})}
+      style={aPedido && altoVisible ? { height: altoVisible } : undefined}
       className={
         aPedido
-          ? // Celular: anclado arriba, casi a pantalla completa. Escritorio: abajo a la derecha, sobre el botón de WhatsApp.
-            'fixed inset-x-2 top-[4.5rem] z-[10000] flex flex-col items-stretch sm:inset-x-auto sm:right-6 sm:top-auto sm:bottom-[calc(env(safe-area-inset-bottom)+5.5rem)] sm:items-end'
+          ? // Modal: fondo oscurecido a pantalla completa; el panel va centrado (escritorio) o a pantalla completa (celular).
+            'fixed inset-x-0 top-0 z-[10000] flex h-[100dvh] items-stretch justify-center bg-black/75 backdrop-blur-sm sm:items-center sm:p-6'
           : `fixed z-[9999] right-4 sm:right-6 ${abajo} flex flex-col items-end gap-3 transition-opacity duration-300 ${
               visible || abierto ? 'opacity-100' : 'pointer-events-none opacity-0'
             }`
@@ -295,16 +318,11 @@ export default function ChatChibi() {
         <section
           role="dialog"
           aria-label="Chat con el asistente de Álvaro"
-          className={`flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0d1b2a] shadow-[0_18px_60px_rgba(0,0,0,0.45)] ${
-            aPedido ? 'w-full sm:w-[min(24rem,calc(100vw-2rem))]' : 'w-[min(22rem,calc(100vw-2rem))]'
+          aria-modal={aPedido ? true : undefined}
+          className={`flex flex-col overflow-hidden border-white/10 bg-[#0d1b2a] shadow-[0_18px_60px_rgba(0,0,0,0.45)] ${
+            aPedido ? 'h-full w-full sm:h-[90%] sm:max-w-[720px] sm:rounded-2xl sm:border' : 'w-[min(22rem,calc(100vw-2rem))] rounded-2xl border'
           }`}
-          style={{
-            maxHeight: aPedido
-              ? altoVisible
-                ? `min(36rem, ${altoVisible - 84}px)`
-                : 'min(36rem, calc(100dvh - 5.25rem))'
-              : 'min(32rem, calc(100dvh - 9rem))',
-          }}
+          style={aPedido ? undefined : { maxHeight: 'min(32rem, calc(100dvh - 9rem))' }}
         >
           <header className="flex items-center gap-3 border-b border-white/10 bg-[#13263b] px-4 py-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
