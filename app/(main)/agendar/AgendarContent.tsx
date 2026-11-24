@@ -28,6 +28,8 @@ export default function AgendarContent() {
 
   useEffect(() => {
     const ref = (new URLSearchParams(window.location.search).get('ref') ?? '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 40);
+    // El ref solo existe en el navegador (export estático): se fija una vez, al montar.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setSrc(ref ? `${DISCOVERY_CALL_URL}?ref=${ref}` : DISCOVERY_CALL_URL);
     alDataLayer({ event: 'agendar_vista', agendar_ref: ref || 'directo' });
 
