@@ -262,6 +262,53 @@ const NOTAS_BLOG = [
   },
 ];
 
+/*
+ * 24-nov-2026 (tarde) · pedido de Álvaro: «está muy plano», falta su ayudante y una foto suya; y «todas las secciones son
+ * cards, ir variando, poner imágenes de apoyo». Cada sección cambia de molde: banda de cifras, historia con foto, texto +
+ * lámina, filas, tarjetas (solo las tres ofertas, que sí se comparan), pasos en línea, lámina + lista, muro de logos, lista.
+ * El ayudante aparece tres veces y no más (banda de cifras, problema, prueba). Textos de «Quién está detrás»: solo hechos
+ * de ~/.claude/marca-alvaro/NARRATIVA-ALVARO.md (secciones 1 y 11). Imágenes propias: public/portada y public/blog/niveles.
+ */
+const QUIEN = {
+  titulo: 'Quién está detrás',
+  lineas: [
+    'Soy Álvaro Villena, consultor de productos tecnológicos. Tengo un máster en innovación y emprendimiento y llevo 10 años en proyectos de desarrollo tecnológico.',
+    'Hago esto porque vi con un amigo cómo armar su propio ayudante le facilitó tremendamente la vida: se sacó de encima cosas que lo tenían agobiado, como responder Instagram y WhatsApp todo el rato.',
+    'Hoy uso la IA para el trabajo repetitivo de mis negocios, y te enseño cómo hacerlo.',
+  ],
+  cta: 'Conoce mi historia',
+};
+
+// Lámina propia (dibujo de Álvaro y su ayudante), en marco claro como en el blog.
+function Lamina({ src, alt, className = '' }: { src: string; alt: string; className?: string }) {
+  return (
+    <div className={`overflow-hidden rounded-3xl bg-[#f4f7fb] ${className}`}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={src} alt={alt} width={880} height={652} loading="lazy" decoding="async" className="block h-auto w-full" />
+    </div>
+  );
+}
+
+// Pasos numerados en línea (escritorio) o en columna (celular). Sin cajas.
+function Pasos({ pasos }: { pasos: { n: string; titulo: string; texto: string }[] }) {
+  return (
+    <ol className="mt-6 grid gap-6 md:grid-cols-3 md:gap-0">
+      {pasos.map((p, i) => (
+        <li key={p.n} className="flex gap-4 md:block md:pr-8">
+          <div className="flex shrink-0 items-start md:items-center">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#5fb2dd]/60 font-mono text-base text-[#5fb2dd]">{p.n}</span>
+            {i < pasos.length - 1 ? <span className="ml-3 hidden h-px flex-1 bg-white/15 md:block" aria-hidden /> : null}
+          </div>
+          <div className="min-w-0 md:mt-4">
+            <h4 className="text-lg font-semibold text-white">{p.titulo}</h4>
+            <p className="mt-1 text-base leading-snug text-slate-300">{p.texto}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 function Kicker({ children }: { children: React.ReactNode }) {
   return <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">{children}</p>;
 }
@@ -337,7 +384,7 @@ export default function HomeContent() {
       {/* Promesa (fondo animado detrás, ver components/HeroFondo.tsx) */}
       <section className="relative isolate overflow-hidden" data-hero>
         <HeroFondo />
-        <div className="mx-auto grid max-w-6xl gap-12 px-4 pb-24 pt-24 sm:px-6 sm:pt-36 md:pb-28 md:pt-44 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-10">
+        <div className="mx-auto grid max-w-6xl gap-12 px-4 pb-14 pt-24 sm:px-6 sm:pt-36 md:pb-24 md:pt-44 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-10">
           <div className="min-w-0">
             {/* Salida para el dueño de pyme (análisis UX «Rodrigo», 8-nov-2026). 24-nov-2026: lleva a la lista del taller, ya no al esqueleto. */}
             {language !== 'en' && (
@@ -356,64 +403,112 @@ export default function HomeContent() {
             <h1 className="mt-3 max-w-4xl font-serif text-[2rem] leading-[1.15] sm:mt-5 sm:leading-tight text-white sm:text-5xl lg:text-[3.4rem]">{c.titulo}</h1>
             <p className="mt-4 max-w-2xl text-base leading-snug text-slate-300 sm:mt-6 sm:text-lg sm:leading-normal">{c.bajada}</p>
             <Ctas c={c} catalogo={false} />
-            {/* Cifras propias, justo bajo los botones (24-nov-2026). Una sola placa, una cifra por fila. */}
-            {es && (
-              <section id="cifras" aria-labelledby="cifras-titulo" className="mt-10 max-w-2xl rounded-3xl border border-white/10 bg-slate-950/80 p-5 sm:p-7">
-                <h2 id="cifras-titulo" className="text-base font-semibold text-[#5fb2dd]">Lo que pasa en mis negocios</h2>
-                <dl className="mt-2 divide-y divide-white/10">
-                  {CIFRAS.map((x) => (
-                    <div key={x.cifra} className="py-4">
-                      <dt className="font-serif text-[2.5rem] leading-[1.1] text-white">{x.cifra}</dt>
-                      <dd className="mt-1.5 text-base leading-snug text-slate-200">{x.texto}</dd>
-                    </div>
-                  ))}
-                </dl>
-                <p className="mt-2 text-base leading-snug text-slate-300">{CIFRAS_NOTA}</p>
-              </section>
-            )}
           </div>
-          {/* Panel "agente trabajando": a la derecha en escritorio. En celular (es) lo reemplazan las cifras. */}
+          {/* Panel "agente trabajando": a la derecha en escritorio. En celular (es) no va: sigue la banda de cifras. */}
           <div className={`min-w-0 justify-center lg:justify-end ${es ? 'hidden lg:flex' : 'flex'}`}>
             <AgenteTrabajando lang={language === 'en' ? 'en' : 'es'} />
           </div>
         </div>
       </section>
 
-      {/* Problema */}
+      {/* Cifras propias: banda a todo el ancho, justo bajo la promesa. La presenta el ayudante. */}
+      {es && (
+        <section id="cifras" aria-labelledby="cifras-titulo" className="border-y border-white/10 bg-white/[0.03]">
+          <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+            <div className="flex items-end gap-4">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/portada/ayudante.webp" alt="El ayudante de Álvaro" width={300} height={384} decoding="async" className="h-auto w-[68px] shrink-0 [filter:drop-shadow(0_0_1.5px_rgba(255,255,255,0.6))] sm:w-[84px]" />
+              <h2 id="cifras-titulo" className="pb-1 font-serif text-2xl leading-tight text-white sm:text-3xl">Lo que pasa en mis negocios</h2>
+            </div>
+            <dl className="mt-6 grid divide-y divide-white/10 md:grid-cols-3 md:divide-x md:divide-y-0">
+              {CIFRAS.map((x) => (
+                <div key={x.cifra} className="py-5 md:px-8 md:py-1 md:first:pl-0 md:last:pr-0">
+                  <dt className="font-serif text-[2.25rem] leading-[1.1] text-white">{x.cifra}</dt>
+                  <dd className="mt-2 text-base leading-snug text-slate-200">{x.texto}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-6 max-w-3xl text-base leading-snug text-slate-300">{CIFRAS_NOTA}</p>
+          </div>
+        </section>
+      )}
+
+      {/* Quién está detrás: foto real de Álvaro + su historia en primera persona */}
+      {es && (
+        <section id="quien" aria-labelledby="quien-titulo" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+          <div className="grid items-center gap-8 md:grid-cols-[minmax(0,300px)_1fr] md:gap-12">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/portada/alvaro.webp"
+              alt="Álvaro Villena"
+              width={640}
+              height={640}
+              loading="lazy"
+              decoding="async"
+              className="h-auto w-44 rounded-3xl border border-white/10 object-cover md:w-full"
+            />
+            <div className="min-w-0">
+              <h2 id="quien-titulo" className="font-serif text-3xl text-white sm:text-4xl">{QUIEN.titulo}</h2>
+              {QUIEN.lineas.map((l, i) => (
+                <p key={l} className={`max-w-2xl text-lg leading-snug ${i === 0 ? 'mt-5 text-white' : 'mt-4 text-slate-200'}`}>
+                  {l}
+                </p>
+              ))}
+              <Link href="/sobre-mi" className="mt-4 inline-flex min-h-[48px] items-center gap-2 text-lg font-semibold text-[#5fb2dd] underline underline-offset-4 hover:text-white">
+                {QUIEN.cta} <ArrowRight className="h-5 w-5" aria-hidden />
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Problema: texto a la izquierda, lámina a la derecha */}
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <Kicker>{c.problemaKicker}</Kicker>
-        <h2 className="mt-3 max-w-3xl font-serif text-3xl text-white sm:text-4xl">{c.problemaTitulo}</h2>
-        <ul className="mt-8 grid gap-4 md:grid-cols-3">
-          {c.problemas.map((p) => (
-            <li key={p} className="rounded-2xl border border-white/10 bg-white/[0.02] p-5 text-slate-300">
-              {p}
-            </li>
-          ))}
-        </ul>
+        <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
+          <div className="min-w-0">
+            <Kicker>{c.problemaKicker}</Kicker>
+            <h2 className="mt-3 max-w-3xl font-serif text-3xl text-white sm:text-4xl">{c.problemaTitulo}</h2>
+            <ul className="mt-8 space-y-5 border-l-2 border-rosa/60 pl-5">
+              {c.problemas.map((p) => (
+                <li key={p} className="text-lg leading-snug text-slate-200">
+                  {p}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <Lamina src="/blog/niveles/cierre.webp" alt={es ? 'Álvaro y su ayudante frente a una pregunta' : 'Álvaro and his helper facing a question'} className="mx-auto w-full max-w-md lg:max-w-none" />
+        </div>
       </section>
 
       {/* Por dónde partir: la escalera con estado real (24-nov-2026) */}
       {es && (
         <section id="por-donde-partir" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
           <h2 className="font-serif text-3xl text-white sm:text-4xl">Por dónde partir</h2>
-          <div className="mt-8 grid gap-5 md:grid-cols-3">
-            {CAMINOS.map((x) => (
-              <article key={x.titulo} className="flex flex-col rounded-3xl border border-white/10 bg-white/[0.02] p-6 pr-[4.5rem] sm:pr-6">
-                <p className="text-base font-semibold text-[#5fb2dd]">{x.estado}</p>
-                <h3 className="mt-3 text-2xl text-white">{x.titulo}</h3>
-                <p className="mt-3 flex-1 text-lg leading-snug text-slate-200">{x.texto}</p>
-                {x.externo ? (
-                  <a href={x.href} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex min-h-[48px] items-center gap-2 text-lg font-semibold text-white underline decoration-[#5fb2dd] underline-offset-4 hover:text-[#5fb2dd]">
-                    {x.cta} <ArrowRight className="h-5 w-5" aria-hidden />
-                  </a>
-                ) : (
-                  <Link href={x.href} className="mt-5 inline-flex min-h-[48px] items-center gap-2 text-lg font-semibold text-white underline decoration-[#5fb2dd] underline-offset-4 hover:text-[#5fb2dd]">
-                    {x.cta} <ArrowRight className="h-5 w-5" aria-hidden />
-                  </Link>
-                )}
-              </article>
-            ))}
-          </div>
+          <ul className="mt-8 divide-y divide-white/10 border-y border-white/10">
+            {CAMINOS.map((x) => {
+              const clase = 'inline-flex min-h-[48px] items-center gap-2 text-lg font-semibold text-white underline decoration-[#5fb2dd] underline-offset-4 hover:text-[#5fb2dd]';
+              return (
+                <li key={x.titulo} className="grid gap-x-8 gap-y-2 py-6 md:grid-cols-[15rem_1fr_auto] md:items-center">
+                  <p className="text-base font-semibold text-[#5fb2dd]">{x.estado}</p>
+                  <div className="min-w-0">
+                    <h3 className="text-2xl text-white">{x.titulo}</h3>
+                    <p className="mt-2 max-w-xl text-lg leading-snug text-slate-200">{x.texto}</p>
+                  </div>
+                  <div className="pr-[4.5rem] sm:pr-0">
+                    {x.externo ? (
+                      <a href={x.href} target="_blank" rel="noopener noreferrer" className={clase}>
+                        {x.cta} <ArrowRight className="h-5 w-5" aria-hidden />
+                      </a>
+                    ) : (
+                      <Link href={x.href} className={clase}>
+                        {x.cta} <ArrowRight className="h-5 w-5" aria-hidden />
+                      </Link>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
           <p className="mt-6 pr-[4.5rem] text-base text-slate-300 sm:pr-0">
             ¿Prefieres leer primero? La Guía y el curso están en la{' '}
             <Link href="/academia" className="inline-flex min-h-[44px] items-center font-semibold text-[#5fb2dd] underline underline-offset-4 hover:text-white">
@@ -454,16 +549,7 @@ export default function HomeContent() {
         {es && (
           <div className="mt-10 border-t border-white/10 pt-8">
             <h3 className="text-xl text-white">{c.pasosTitulo}</h3>
-            <ol className="mt-4 grid gap-x-8 gap-y-4 md:grid-cols-3">
-              {c.pasos.map((p) => (
-                <li key={p.n} className="text-base leading-snug text-slate-300">
-                  <strong className="font-semibold text-white">
-                    {p.n} · {p.titulo}.
-                  </strong>{' '}
-                  {p.texto}
-                </li>
-              ))}
-            </ol>
+            <Pasos pasos={c.pasos} />
           </div>
         )}
         <p className="mt-6 text-sm text-slate-400">{NOTA_IVA[language === 'en' ? 'en' : 'es']}</p>
@@ -474,30 +560,28 @@ export default function HomeContent() {
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <Kicker>{c.pasosKicker}</Kicker>
         <h2 className="mt-3 font-serif text-3xl text-white sm:text-4xl">{c.pasosTitulo}</h2>
-        <ol className="mt-10 grid gap-5 md:grid-cols-3">
-          {c.pasos.map((p) => (
-            <li key={p.n} className="rounded-2xl border border-white/10 p-6">
-              <span className="font-mono text-sm text-accent">{p.n}</span>
-              <h3 className="mt-3 text-xl text-white">{p.titulo}</h3>
-              <p className="mt-2 text-slate-300">{p.texto}</p>
-            </li>
-          ))}
-        </ol>
+        <Pasos pasos={c.pasos} />
       </section>
       )}
 
-      {/* Prueba */}
+      {/* Prueba: lámina y freno a la izquierda, los tres casos en lista a la derecha (sin cajas) */}
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <div className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 sm:p-10">
-          <Kicker>{c.pruebaKicker}</Kicker>
-          <h2 className="mt-3 max-w-3xl font-serif text-3xl text-white sm:text-4xl">{c.pruebaTitulo}</h2>
-          <p className="mt-4 max-w-2xl text-slate-300">{c.pruebaBajada}</p>
+        <Kicker>{c.pruebaKicker}</Kicker>
+        <h2 className="mt-3 max-w-3xl font-serif text-3xl text-white sm:text-4xl">{c.pruebaTitulo}</h2>
+        <p className="mt-4 max-w-2xl text-lg leading-snug text-slate-300">{c.pruebaBajada}</p>
+        <div className="mt-10 grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
+          <div className="min-w-0 lg:sticky lg:top-28 lg:self-start">
+            <Lamina src="/blog/niveles/avanzado.webp" alt={es ? 'Álvaro revisa con lápiz un borrador que le dejó su ayudante' : 'Álvaro reviews a draft his helper left for him'} className="mx-auto max-w-md lg:max-w-none" />
+            <p className="mt-5 flex items-start gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-500/[0.06] p-4 text-base leading-snug text-emerald-200">
+              <Shield className="mt-0.5 h-5 w-5 shrink-0" /> {c.freno}
+            </p>
+          </div>
           {es ? (
-            <div id="mini-casos">
-              <ul className="mt-8 grid gap-4 lg:grid-cols-3">
+            <div id="mini-casos" className="min-w-0">
+              <ul className="divide-y divide-white/10 border-y border-white/10">
                 {MINI_CASOS.map((m) => (
-                  <li key={m.nombre} className="rounded-2xl border border-white/10 bg-slate-950/60 p-5">
-                    <h3 className="flex min-h-[28px] items-center gap-3 text-lg font-semibold text-white">
+                  <li key={m.nombre} className="py-6">
+                    <h3 className="flex min-h-[28px] items-center gap-3 text-xl font-semibold text-white">
                       {m.logo ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={m.logo} alt="" loading="lazy" className="h-6 w-auto max-w-[96px] object-contain opacity-90 brightness-0 invert" />
@@ -521,22 +605,19 @@ export default function HomeContent() {
               ))}
             </div>
           ) : (
-            <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+            <ul className="min-w-0 space-y-4">
               {c.agentes.map((a) => {
                 const Icon = a.icon;
                 return (
-                  <li key={a.texto} className="flex items-start gap-3 text-slate-200">
+                  <li key={a.texto} className="flex items-start gap-3 text-lg text-slate-200">
                     <Icon className="mt-0.5 h-5 w-5 shrink-0 text-accent" /> {a.texto}
                   </li>
                 );
               })}
             </ul>
           )}
-          <p className="mt-8 flex items-start gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-500/[0.06] p-4 text-emerald-200">
-            <Shield className="mt-0.5 h-5 w-5 shrink-0" /> {c.freno}
-          </p>
-          <p className="mt-6 text-sm text-slate-400">{c.autor}</p>
         </div>
+        <p className="mt-8 text-sm text-slate-400">{c.autor}</p>
       </section>
 
       {/* Con quién he trabajado */}
@@ -569,17 +650,21 @@ export default function HomeContent() {
       {/* Cómo lo hago yo: dos notas del blog (24-nov-2026) */}
       {es && (
         <section id="como-lo-hago" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-          <h2 className="font-serif text-3xl text-white sm:text-4xl">Cómo lo hago yo</h2>
-          <div className="mt-8 grid gap-5 md:grid-cols-2">
-            {NOTAS_BLOG.map((n) => (
-              <Link key={n.href} href={n.href} className="group flex flex-col rounded-3xl border border-white/10 bg-white/[0.02] p-6 hover:border-[#5fb2dd]/60">
-                <h3 className="text-2xl leading-snug text-white">{n.titulo}</h3>
-                <p className="mt-3 flex-1 text-lg leading-snug text-slate-200">{n.texto}</p>
-                <span className="mt-5 inline-flex min-h-[44px] items-center gap-2 text-lg font-semibold text-[#5fb2dd] group-hover:text-white">
-                  Leer la nota <ArrowRight className="h-5 w-5" aria-hidden />
-                </span>
-              </Link>
-            ))}
+          <div className="grid gap-6 lg:grid-cols-[0.6fr_1.4fr] lg:gap-14">
+            <h2 className="font-serif text-3xl text-white sm:text-4xl">Cómo lo hago yo</h2>
+            <ul className="divide-y divide-white/10 border-y border-white/10">
+              {NOTAS_BLOG.map((n) => (
+                <li key={n.href}>
+                  <Link href={n.href} className="group block py-6">
+                    <h3 className="text-2xl leading-snug text-white group-hover:text-[#5fb2dd]">{n.titulo}</h3>
+                    <p className="mt-2 max-w-2xl text-lg leading-snug text-slate-200">{n.texto}</p>
+                    <span className="mt-2 inline-flex min-h-[44px] items-center gap-2 text-lg font-semibold text-[#5fb2dd] group-hover:text-white">
+                      Leer la nota <ArrowRight className="h-5 w-5" aria-hidden />
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       )}
