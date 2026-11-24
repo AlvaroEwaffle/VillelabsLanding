@@ -1,4 +1,5 @@
 import type { BlogPost } from './blog-posts';
+import { figurasNiveles } from './blog-figuras-niveles';
 
 /*
  * Blog de la marca «Álvaro Villena IA».
@@ -21,6 +22,8 @@ import type { BlogPost } from './blog-posts';
  * El cierre ya no manda a /lista: es el formulario de nombre + correo (components/blog/NovedadesPorCorreo.tsx), origen blog-<slug>.
  * Límites: sin precio, «taller en vivo», mié 2-dic 17:00 Chile, inscripciones jue 26; sin «automático»/«responde solo»/«24/7»
  * y afines. La guía básica gratis no se promete hasta que exista y Álvaro la apruebe.
+ * 24-nov-2026: la nota de los niveles lleva apoyo visual (escalera, mini por nivel, tú/asistente y cierre) desde
+ *   lib/blog-figuras-niveles.ts; el texto no cambió.
  * Enlaces internos solo entre estas 6 notas. /esqueleto no registra src: ahí va UTM.
  */
 
@@ -353,12 +356,14 @@ export const notasMarca: BlogPost[] = [
     language: 'es',
     content: `
 <p>Respuesta corta: para mí hay tres niveles. <strong>Básico</strong>, si todavía solo conversas con la IA. <strong>Intermedio</strong>, si ya le pides resultados concretos. <strong>Avanzado</strong>, si tienes un agente con rutinas, reglas y memoria. Entre medio hay cinco escalones, y cada uno arregla lo que el anterior no puede.</p>
+${figurasNiveles.escalera}
 
 <h2>Por qué me metí en esto</h2>
 <p>Vi cómo a un amigo construir su propio agente le facilitó tremendamente la vida. Se sacó de encima cosas que lo tenían agobiado, como estar respondiendo Instagram y WhatsApp todo el rato.</p>
 <p>Y sinceramente creo que el paso no es tan grande. Así como hoy todos tenemos un computador, tener un agente es como aprender a usar un computador más moderno. Por eso, cuando alguien me dice «ya usamos IA», la pregunta que sigue es: ¿en qué nivel?</p>
 
 <h2>Básico: conversas con la IA</h2>
+${figurasNiveles.basico}
 <p>Es quien todavía solo chatea con ChatGPT o Claude. Le pide ideas, itera con ella, le pregunta cosas. Está bien, por ahí parte casi todo el mundo. Pero no le exige resultados.</p>
 <ul>
 <li><strong>Escalón 1, el chat.</strong> Le preguntas y te responde. El problema: cada vez tienes que explicarle todo de nuevo. Quién eres, qué vendes, cómo escribes.</li>
@@ -366,18 +371,21 @@ export const notasMarca: BlogPost[] = [
 </ul>
 
 <h2>Intermedio: le pides resultados</h2>
+${figurasNiveles.intermedio}
 <p>Aquí ya le pides cosas: un producto, un reporte, un análisis, recomendaciones. Te vuelves bastante más productivo, en el sentido literal: la IA produce cosas.</p>
 <ul>
 <li><strong>Escalón 3, un agente que hace una tarea.</strong> Acá cambia la cosa. Un agente no solo responde: hace. Lee el correo, busca los datos y te deja el borrador listo. Tú lo revisas. Pero se mueve únicamente cuando tú lo llamas.</li>
 </ul>
 
 <h2>Avanzado: un agente con rutinas, reglas y memoria</h2>
+${figurasNiveles.avanzado}
 <p>Es quien ya tiene un agente con estructura: rutinas, reglas escritas y memoria. Probablemente tiene algo en su computador que sostiene todo eso: una planilla, un archivo de reglas, un cuaderno donde el agente anota lo importante.</p>
 <ul>
 <li><strong>Escalón 4, un agente con horario.</strong> Cada mañana revisa la bandeja y te deja el resumen; cada tarde prepara los seguimientos. Pero es uno, haciendo una cosa.</li>
 <li><strong>Escalón 5, varios agentes que se coordinan, con frenos.</strong> Cada uno hace lo suyo: uno ordena el correo, otro arma propuestas, otro cuida los calendarios. Y lo importante te lo preguntan antes. Ese «antes» es el freno, y es <a href="/blog/agente-decide-solo-o-pregunta">lo que te deja delegar</a> sin estar mirándolos todo el día.</li>
 </ul>
 <p>Un ejemplo mío de este nivel: en un evento conseguí los datos de unas 30 personas y le di a mi agente una sola instrucción, conseguir reuniones. Escribió, ofreció horarios reales de mi agenda y anotó a los que pidieron hablar el lunes. Salieron 4 reuniones. Funcionó porque las reglas ya estaban escritas: dónde mirar la agenda, qué ofrecer y a quién le hablaba.</p>
+${figurasNiveles.tuYAsistente}
 
 <h2>En qué estoy yo</h2>
 <p>Trabajé como jefe de proyectos en grandes compañías y hoy tengo dos negocios donde uso agentes a diario. Siempre me ha costado mantenerme en la cresta de la ola: leo muchos blogs, sigo mucho contenido y veo charlas en línea para estar al día. Lo último que estoy intentando dominar son las rutinas con metas: que sostengan resultados del negocio, no solo tareas sueltas.</p>
@@ -385,6 +393,7 @@ export const notasMarca: BlogPost[] = [
 
 <h2>¿En qué nivel estás tú?</h2>
 <p>Mucha gente parte en el básico. Pasar al intermedio es el salto más grande, porque es cuando la IA deja de conversar y empieza a entregarte cosas. Si quieres subir uno, parte por elegir una sola tarea que se repita todas las semanas y pídele el resultado completo, no ideas. Por ahí se entra.</p>
+${figurasNiveles.cierre}
 `,
     faq: [
       {

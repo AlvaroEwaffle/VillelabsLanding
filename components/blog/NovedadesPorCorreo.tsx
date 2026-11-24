@@ -80,7 +80,7 @@ export default function NovedadesPorCorreo({ slug, cta }: { slug: string; cta: N
     'block min-h-[48px] w-full rounded-xl border border-white/15 bg-white/[0.06] px-4 text-base text-white placeholder:text-slate-500 focus:border-[#5fb2dd] focus:outline-none focus:ring-2 focus:ring-[#5fb2dd]/40';
 
   return (
-    <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 mt-12" aria-labelledby={`${id}-titulo`}>
+    <section id="novedades" className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 scroll-mt-24" aria-labelledby={`${id}-titulo`}>
       <div className="rounded-2xl border border-rosa/30 bg-rosa/[0.06] p-6 md:p-8">
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#5fb2dd]">{cta.kicker}</p>
         <h2 id={`${id}-titulo`} className="mt-3 font-serif text-2xl leading-snug text-white">
