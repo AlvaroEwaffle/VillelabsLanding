@@ -9,7 +9,8 @@
 //    «Pruébalo en vivo» con el evento EVENTO_ABRIR_CHAT, con foco en el campo de texto. Abre como MODAL (18:13, Álvaro:
 //    «un modal que cubra casi todo»): fondo oscurecido, ~90 % del alto y hasta 720 px de ancho en escritorio, pantalla
 //    completa en celular; cierra con la X, Escape o clic fuera; bloquea el scroll de la página; en celular su alto sigue
-//    al área visible (visualViewport) para que el teclado no tape el botón de enviar.
+//    al área visible (visualViewport: alto y desplazamiento) para que con el teclado abierto se sigan viendo el
+//    encabezado, los mensajes y el campo; fondo opaco; sin autofoco en pantallas táctiles.
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
@@ -66,7 +67,8 @@ export default function ChatChibi() {
   const [error, setError] = useState('');
   const lista = useRef<HTMLDivElement>(null);
   const campo = useRef<HTMLInputElement>(null);
-  const [altoVisible, setAltoVisible] = useState<number | null>(null);
+  // Área realmente visible (alto y desplazamiento): en iOS, al abrir el teclado, Safari achica Y corre el viewport visual.
+  const [vista, setVista] = useState<{ alto: number; arriba: number } | null>(null);
   // En celular no tapa el hero (igual que el botón de WhatsApp de antes): aparece recién al bajar.
   const [visible, setVisible] = useState(false);
   useEffect(() => {
@@ -103,13 +105,17 @@ export default function ChatChibi() {
       setSaludo(false);
       trackCTAClick('pruebalo_en_vivo', `${window.location.pathname}:${origen}`);
       registrarEvento('chat', { detalle: `abrió el chat en ${aPedido} (${origen})` });
-      window.setTimeout(() => campo.current?.focus(), 80);
+      // Autofoco solo con mouse: en pantallas táctiles el teclado taparía el saludo y las preguntas listas.
+      if (!window.matchMedia('(pointer: coarse)').matches) window.setTimeout(() => campo.current?.focus({ preventScroll: true }), 80);
     };
     window.addEventListener(EVENTO_ABRIR_CHAT, f);
     return () => window.removeEventListener(EVENTO_ABRIR_CHAT, f);
   }, [aPedido]);
 
   // A pedido, abierto (modal): Escape cierra y la página de atrás no se mueve.
+  // 24-nov-2026 (bug en iPhone, Álvaro: «apreté para escribir y como que se perdió el foco»): `overflow: hidden` no frena
+  // el scroll de fondo en iOS Safari; al enfocar el campo la página se corría y el modal quedaba fuera de la vista. El
+  // bloqueo que sí aguanta es fijar el <body> en su posición y devolver el scroll al cerrar.
   useEffect(() => {
     if (!aPedido || !abierto) return;
     const tecla = (e: KeyboardEvent) => {
@@ -117,24 +123,42 @@ export default function ChatChibi() {
     };
     document.addEventListener('keydown', tecla);
     const html = document.documentElement;
-    const antes = html.style.overflow;
+    const body = document.body;
+    const y = window.scrollY;
+    const antes = { overflow: html.style.overflow, position: body.style.position, top: body.style.top, width: body.style.width };
     html.style.overflow = 'hidden';
+    body.style.position = 'fixed';
+    body.style.top = `-${y}px`;
+    body.style.width = '100%';
     getLenis()?.stop();
     return () => {
       document.removeEventListener('keydown', tecla);
-      html.style.overflow = antes;
-      getLenis()?.start();
+      html.style.overflow = antes.overflow;
+      body.style.position = antes.position;
+      body.style.top = antes.top;
+      body.style.width = antes.width;
+      window.scrollTo({ top: y, behavior: 'instant' });
+      const lenis = getLenis();
+      lenis?.scrollTo(y, { immediate: true, force: true });
+      lenis?.start();
     };
   }, [aPedido, abierto]);
 
-  // A pedido, abierto: seguir el alto realmente visible (el teclado del celular lo achica).
+  // A pedido, abierto: el modal ocupa EXACTAMENTE el área visible. Se siguen `resize` y `scroll` del viewport visual:
+  // con el teclado abierto cambia el alto y, en iOS, también el desplazamiento (offsetTop); sin corregirlo, un elemento
+  // `fixed` queda corrido hacia arriba y solo se ve el campo de texto.
   useEffect(() => {
     if (!aPedido || !abierto || !window.visualViewport) return;
     const vv = window.visualViewport;
-    const f = () => setAltoVisible(Math.round(vv.height));
+    const f = () => setVista({ alto: Math.round(vv.height), arriba: Math.max(0, Math.round(vv.offsetTop)) });
     f();
     vv.addEventListener('resize', f);
-    return () => vv.removeEventListener('resize', f);
+    vv.addEventListener('scroll', f);
+    return () => {
+      vv.removeEventListener('resize', f);
+      vv.removeEventListener('scroll', f);
+      setVista(null);
+    };
   }, [aPedido, abierto]);
 
   // Saludo a los 6 s de estar visible, una vez por sesión.
@@ -161,7 +185,7 @@ export default function ChatChibi() {
   // Bajar al último mensaje.
   useEffect(() => {
     lista.current?.scrollTo({ top: lista.current.scrollHeight, behavior: 'smooth' });
-  }, [estado?.msgs.length, abierto, estado?.pidioWa]);
+  }, [estado?.msgs.length, abierto, estado?.pidioWa, vista?.alto]);
 
   // Consultar respuestas mientras haya un chat abierto en Slack y un mensaje reciente.
   useEffect(() => {
@@ -304,11 +328,12 @@ export default function ChatChibi() {
     <div
       data-sin-rastreo
       {...(aPedido ? { 'data-lenis-prevent': true, onClick: (e: React.MouseEvent) => e.target === e.currentTarget && setAbierto(false) } : {})}
-      style={aPedido && altoVisible ? { height: altoVisible } : undefined}
+      style={aPedido && vista ? { height: vista.alto, transform: `translateY(${vista.arriba}px)` } : undefined}
       className={
         aPedido
           ? // Modal: fondo oscurecido a pantalla completa; el panel va centrado (escritorio) o a pantalla completa (celular).
-            'fixed inset-x-0 top-0 z-[10000] flex h-[100dvh] items-stretch justify-center bg-black/75 backdrop-blur-sm sm:items-center sm:p-6'
+            // En celular el fondo es opaco: nunca se ve la página detrás, aunque el teclado mueva la vista.
+            'fixed inset-x-0 top-0 z-[10000] flex h-[100dvh] items-stretch justify-center bg-[#0d1b2a] sm:items-center sm:bg-black/75 sm:p-6 sm:backdrop-blur-sm'
           : `fixed z-[9999] right-4 sm:right-6 ${abajo} flex flex-col items-end gap-3 transition-opacity duration-300 ${
               visible || abierto ? 'opacity-100' : 'pointer-events-none opacity-0'
             }`
@@ -324,7 +349,7 @@ export default function ChatChibi() {
           }`}
           style={aPedido ? undefined : { maxHeight: 'min(32rem, calc(100dvh - 9rem))' }}
         >
-          <header className="flex items-center gap-3 border-b border-white/10 bg-[#13263b] px-4 py-3">
+          <header className="flex shrink-0 items-center gap-3 border-b border-white/10 bg-[#13263b] px-4 py-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/chat/chibi-loop.webp" alt="" width={40} height={40} className="h-10 w-10 rounded-full bg-[#162a44]" />
             <div className="min-w-0 flex-1">
@@ -336,7 +361,7 @@ export default function ChatChibi() {
             </button>
           </header>
 
-          <div ref={lista} data-lenis-prevent className="flex-1 space-y-2 overflow-y-auto px-4 py-3">
+          <div ref={lista} data-lenis-prevent className="min-h-0 flex-1 space-y-2 overflow-y-auto overscroll-contain px-4 py-3">
             {estado.msgs.map((m, i) => (
               <p
                 key={i}
@@ -384,7 +409,7 @@ export default function ChatChibi() {
             )}
           </div>
 
-          <form onSubmit={enviar} className="flex items-center gap-2 border-t border-white/10 px-3 py-3">
+          <form onSubmit={enviar} className={`flex shrink-0 items-center gap-2 border-t border-white/10 px-3 pt-3 ${aPedido ? 'pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:pb-3' : 'pb-3'}`}>
             <input
               ref={campo}
               value={texto}
