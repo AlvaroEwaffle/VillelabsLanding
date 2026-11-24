@@ -24,7 +24,7 @@ import { NOTA_IVA, PRECIOS_AGENTES, PRECIO_CTO_USD, uf, usd } from '@/lib/precio
  * Las demos son simulaciones en el navegador: no llaman a ningún sistema ni envían nada.
  */
 
-const WHATSAPP = 'https://wa.me/56936642308';
+const WHATSAPP = 'https://wa.me/56920115198';
 
 const PRECIOS = {
   implementacion: PRECIOS_AGENTES.implementacionUF,
