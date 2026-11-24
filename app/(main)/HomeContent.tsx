@@ -114,7 +114,7 @@ const COPY = {
       { icon: Megaphone, texto: 'Producen y publican contenido' },
     ],
     freno: 'El freno: nada que comprometa plata, alcance o una fecha de entrega sale sin el sí de una persona.',
-    autor: 'Lo dirige Álvaro Villena · Ex-LATAM Airlines · Ex-PepsiCo vía Toptal · +8 años liderando equipos de producto.',
+    autor: 'Lo dirige Álvaro Villena · 10 años en proyectos de desarrollo tecnológico.',
     clientesKicker: 'Con quién he trabajado',
     clientesTitulo: 'Experiencia con grandes corporaciones y empresas medianas.',
     grupoCorporaciones: 'Grandes corporaciones',
@@ -219,6 +219,20 @@ const MINI_CASOS: { nombre: string; logo?: string; lineas: string[] }[] = [
     ],
   },
 ];
+/*
+ * Tercer bloque de «Prueba» (24-nov-2026 18:00, Álvaro: «agregar un tercero, mi trabajo como PM en Toptal, y ahí metemos
+ * los logos de los clientes»; con eso autoriza nombrar Toptal en la portada). Texto: solo lo que consta en
+ * NARRATIVA-ALVARO.md (sección 9: 2021, freelance PM a través de Toptal). Sin cifras ni resultados.
+ * TOPTAL_CLIENTES: por ahora solo PepsiCo, el único que el sitio ya atribuía a Toptal. Se amplía aquí cuando Álvaro confirme
+ * cuáles más fueron por Toptal, usando los logos que ya están en /logos. NUNCA van aquí Kimberly-Clark ni ACHS; LATAM
+ * Airlines fue empleo directo, tampoco va. El muro de logos de más abajo no se toca.
+ */
+const TOPTAL = {
+  nombre: 'Toptal, mi trabajo como jefe de proyectos',
+  lineas: ['Desde 2021 dirijo proyectos de tecnología para grandes compañías a través de Toptal.'],
+};
+const TOPTAL_CLIENTES: Cliente[] = [{ nombre: 'PepsiCo', logo: '/logos/pepsico.svg' }];
+
 const MINI_CASOS_CIERRE = [
   'En Ewaffle y Fidelidapp, mis dos negocios, trabajo así cada día hábil. Es el mismo método que uso cuando lo armamos contigo.',
   'Por eso parto siempre igual: primero escribimos lo que puede y no puede hacer, y después se enciende.',
@@ -755,6 +769,26 @@ export default function HomeContent() {
                   </ul>
                 </li>
               ))}
+              <li className="py-5">
+                <h3 className="flex min-h-[28px] items-center text-xl font-semibold text-white">{TOPTAL.nombre}</h3>
+                {TOPTAL.lineas.map((l) => (
+                  <p key={l} className="mt-2 text-[1.0625rem] leading-snug text-slate-200">
+                    {l}
+                  </p>
+                ))}
+                <ul className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2">
+                  {TOPTAL_CLIENTES.map((x) => (
+                    <li key={x.nombre} className="flex h-8 items-center">
+                      {x.logo ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={x.logo} alt={x.nombre} loading="lazy" className={`max-h-7 w-auto max-w-[120px] object-contain ${x.color ? '' : 'opacity-80 brightness-0 invert'}`} />
+                      ) : (
+                        <span className="text-base font-medium text-slate-200">{x.nombre}</span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </li>
             </ul>
           ) : (
             <ul className="min-w-0 space-y-4">
