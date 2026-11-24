@@ -11,6 +11,9 @@
 //    completa en celular; cierra con la X, Escape o clic fuera; bloquea el scroll de la página; en celular su alto sigue
 //    al área visible (visualViewport: alto y desplazamiento) para que con el teclado abierto se sigan viendo el
 //    encabezado, los mensajes y el campo; fondo opaco; sin autofoco en pantallas táctiles.
+//  - 24-nov-2026 19:36-19:37 (Álvaro probó en su iPhone): en la portada, saludo propio y sin preguntas listas; en todas
+//    las rutas, tras enviar, burbuja «escribiendo» mientras se espera la respuesta (se va al llegar la respuesta o a los
+//    2 min, cuando se pide el WhatsApp), y con el chat abierto esperando se consulta cada 3 s en vez de 5 s.
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
@@ -27,6 +30,9 @@ type Estado = { t?: string; k: string; msgs: Msg[]; desde?: string; ultimoEnvio?
 const CLAVE = 'vl_chat';
 const CLAVE_SALUDO = 'vl_chat_saludo';
 const SALUDO = 'Hola, ¿tienes dudas? Elige una pregunta o escríbeme lo que quieras.';
+// Portada: invita a escribir (no hay preguntas para elegir). Sin «automatizar»: palabra vetada en el texto público del sitio.
+const SALUDO_PORTADA = '¡Hola! Soy el asistente de Álvaro. Te ayudo a ver qué tareas repetitivas de tu negocio puede hacer un asistente por ti. Cuéntame: ¿qué es lo que más se te repite en la semana?';
+const SALUDOS = new Set([SALUDO, SALUDO_PORTADA]);
 const ESPERA_WA = 120_000; // sin respuesta en 2 min → ofrecer WhatsApp
 const ESPERA_MAX = 15 * 60_000; // deja de consultar a los 15 min del último mensaje
 
@@ -65,6 +71,8 @@ export default function ChatChibi() {
   const [wa, setWa] = useState('');
   const [enviando, setEnviando] = useState(false);
   const [error, setError] = useState('');
+  // Reloj para que la burbuja «escribiendo» se apague sola a los 2 min aunque no llegue nada.
+  const [ahora, setAhora] = useState(0);
   const lista = useRef<HTMLDivElement>(null);
   const campo = useRef<HTMLInputElement>(null);
   // Área realmente visible (alto y desplazamiento): en iOS, al abrir el teclado, Safari achica Y corre el viewport visual.
@@ -182,10 +190,27 @@ export default function ChatChibi() {
     return () => window.clearTimeout(id);
   }, [ruta, visible, aPedido]);
 
+  // «Escribiendo»: desde el último envío hasta que llega una respuesta posterior a mi último mensaje, o 2 min.
+  const ultimoYo = estado ? estado.msgs.map((m) => m.de).lastIndexOf('yo') : -1;
+  const respondido = !!estado && estado.msgs.some((m, i) => i > ultimoYo && m.de === 'bot' && !!m.ts);
+  const enEspera = !!estado?.ultimoEnvio && !respondido && !estado.pidioWa;
+  const escribiendo = enEspera && ahora - (estado?.ultimoEnvio ?? 0) < ESPERA_WA;
+  useEffect(() => {
+    const desde = estado?.ultimoEnvio;
+    if (!desde) return;
+    setAhora(Date.now());
+    const resto = desde + ESPERA_WA - Date.now();
+    if (resto <= 0) return;
+    const id = window.setTimeout(() => setAhora(Date.now()), resto + 50);
+    return () => window.clearTimeout(id);
+  }, [estado?.ultimoEnvio]);
   // Bajar al último mensaje.
   useEffect(() => {
     lista.current?.scrollTo({ top: lista.current.scrollHeight, behavior: 'smooth' });
-  }, [estado?.msgs.length, abierto, estado?.pidioWa, vista?.alto]);
+  }, [estado?.msgs.length, abierto, estado?.pidioWa, vista?.alto, escribiendo]);
+
+  // Con el chat abierto y esperando respuesta se consulta cada 3 s; si no, cada 5 s como antes.
+  const rapido = abierto && enEspera;
 
   // Consultar respuestas mientras haya un chat abierto en Slack y un mensaje reciente.
   useEffect(() => {
@@ -222,12 +247,12 @@ export default function ChatChibi() {
       }
     };
     consultar();
-    const id = window.setInterval(consultar, 5000);
+    const id = window.setInterval(consultar, rapido ? 3000 : 5000);
     return () => {
       vivo = false;
       window.clearInterval(id);
     };
-  }, [estado?.t, estado?.ultimoEnvio, actualizar]);
+  }, [estado?.t, estado?.ultimoEnvio, actualizar, rapido]);
 
   if (!ruta || !estado) return null;
   const preguntas = preguntasDe(ruta);
@@ -274,7 +299,12 @@ export default function ChatChibi() {
     setError('');
     if (!eventosActivos()) {
       // localhost / pruebas automatizadas: no se manda a Slack.
-      actualizar((s) => ({ ...s, msgs: [...s.msgs, { de: 'yo', texto: v }, { de: 'bot', texto: '(modo prueba: este mensaje no se envía)' }] }));
+      // Imita el flujo real (acuse + «escribiendo») para poder revisarlo en local; nunca llega respuesta.
+      actualizar((s) => ({
+        ...s,
+        ultimoEnvio: Date.now(),
+        msgs: [...s.msgs, { de: 'yo', texto: v }, { de: 'bot', texto: 'Recibido. Te respondo aquí en un ratito, no cierres esta página. (modo prueba: este mensaje no se envía)' }],
+      }));
       setTexto('');
       return;
     }
@@ -354,7 +384,7 @@ export default function ChatChibi() {
             <img src="/chat/chibi-loop.webp" alt="" width={40} height={40} className="h-10 w-10 rounded-full bg-[#162a44]" />
             <div className="min-w-0 flex-1">
               <p className="text-sm font-medium text-white">Asistente de Álvaro</p>
-              <p className="text-xs text-slate-400">Preguntas al tiro · lo demás, en vivo</p>
+              <p className="text-xs text-slate-400">{preguntas.length ? 'Preguntas al tiro · lo demás, en vivo' : 'Te respondo en vivo'}</p>
             </div>
             <button type="button" onClick={() => setAbierto(false)} aria-label="Cerrar chat" className="rounded-full p-1.5 text-slate-400 hover:bg-white/10 hover:text-white">
               <X className="h-5 w-5" />
@@ -369,9 +399,23 @@ export default function ChatChibi() {
                   m.de === 'yo' ? 'ml-auto bg-[#2175a1] text-white' : 'bg-white/[0.06] text-slate-200'
                 }`}
               >
-                {m.texto}
+                {i === 0 && m.de === 'bot' && !m.ts && SALUDOS.has(m.texto) ? (aPedido ? SALUDO_PORTADA : SALUDO) : m.texto}
               </p>
             ))}
+            {escribiendo && (
+              <p role="status" className="flex w-fit items-center gap-1 rounded-2xl bg-white/[0.06] px-3 py-2.5 text-sm text-slate-300">
+                <span className="sr-only">El asistente está escribiendo</span>
+                {[0, 1, 2].map((n) => (
+                  <span
+                    key={n}
+                    aria-hidden
+                    className="h-2 w-2 rounded-full bg-slate-300 motion-safe:animate-bounce"
+                    style={{ animationDelay: `${n * 0.15}s` }}
+                  />
+                ))}
+                <span aria-hidden className="hidden pl-1 motion-reduce:inline">escribiendo…</span>
+              </p>
+            )}
             {preguntas.some((p) => !yaPreguntadas.has(p.p)) && (
               <div className="flex flex-wrap gap-2 pt-1">
                 {preguntas
@@ -415,7 +459,7 @@ export default function ChatChibi() {
               value={texto}
               onChange={(e) => setTexto(e.target.value)}
               maxLength={600}
-              placeholder="Escribe tu pregunta…"
+              placeholder={preguntas.length ? 'Escribe tu pregunta…' : 'Escribe aquí…'}
               aria-label="Tu mensaje"
               className="min-w-0 flex-1 rounded-xl border border-white/10 bg-[#0a1522] px-3 py-2 text-base text-white placeholder:text-slate-500 focus:border-[#5fb2dd] focus:outline-none"
             />

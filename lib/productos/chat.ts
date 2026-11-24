@@ -102,30 +102,13 @@ export function rutaConChat(pathname: string | null): string | null {
 /*
  * Chat «a pedido» (24-nov-2026 18:05, Álvaro sobre el botón «Pruébalo en vivo» de la portada: «que abra ahí mismo una
  * ventana»). En estas rutas el chat NO muestra su burbuja ni saluda solo, y el botón de WhatsApp flotante sigue ahí:
- * el panel se abre únicamente cuando la página dispara el evento EVENTO_ABRIR_CHAT. Preguntas listas propias (PORTADA)
+ * el panel se abre únicamente cuando la página dispara el evento EVENTO_ABRIR_CHAT. Sin preguntas listas (ver abajo)
  * y mismo /api/chat; no cambia nada del backend.
  */
 export const EVENTO_ABRIR_CHAT = 'vl:abrir-chat';
-// Preguntas listas de la portada (24-nov-2026, lectura de «Rodrigo»): las del cotizador en llano, con «asistente».
-const PORTADA: Pregunta[] = [
-  {
-    p: '¿Cuánto cuesta?',
-    r: `La primera conversación, de 30 minutos, no tiene costo. El armado parte desde ${uf(PRECIOS_AGENTES.implementacionUF)} y el acompañamiento es de ${uf(PRECIOS_AGENTES.mantenimientoUF)} al mes si ya pagas tu programa de IA (Claude), o ${uf(PRECIOS_AGENTES.mantenimientoConLicenciaUF)} al mes con el programa incluido. ${NOTA_IVA.es}`,
-  },
-  {
-    p: '¿Qué es un asistente?',
-    r: 'Un ayudante que hace una tarea completa por ti todos los días: revisa, ordena, deja las respuestas escritas y te avisa. Lo dejamos armado para que lo que compromete plata, lo prometido o una fecha te lo pregunte antes.',
-  },
-  {
-    p: '¿Tengo que saber de tecnología?',
-    r: 'No. Álvaro lo arma contigo y lo deja funcionando en una tarea de verdad de tu negocio.',
-  },
-  {
-    p: '¿Qué pasa en la conversación de 30 minutos?',
-    r: 'Es una videollamada con Álvaro. Revisan juntos en qué se te va el tiempo y Álvaro te dice con qué asistente partiría, o si un asistente no tiene sentido para ti. Sin compromiso.',
-  },
-];
-const PREGUNTAS_A_PEDIDO: Record<string, Pregunta[]> = { '/': PORTADA };
+// Portada sin preguntas listas (24-nov-2026 19:37, Álvaro: «quitemos esas preguntas prellenadas, la idea es que vivan la
+// experiencia asistente real»): solo el saludo y el campo para escribir. Las demás rutas conservan las suyas.
+const PREGUNTAS_A_PEDIDO: Record<string, Pregunta[]> = { '/': [] };
 export function rutaChatAPedido(pathname: string | null): string | null {
   const r = (pathname || '').replace(/\/+$/, '') || '/';
   return r in PREGUNTAS_A_PEDIDO ? r : null;
