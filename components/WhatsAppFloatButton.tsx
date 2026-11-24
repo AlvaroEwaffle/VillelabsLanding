@@ -17,7 +17,7 @@ const MENSAJE_POR_PAGINA: Record<string, string> = {
 function urlWhatsApp(pathname: string | null, porDefecto: string): string {
   const ruta = (pathname || '').replace(/\/+$/, '') || '/';
   const mensaje = MENSAJE_POR_PAGINA[ruta];
-  return mensaje ? `https://wa.me/56920115198?text=${encodeURIComponent(mensaje)}` : porDefecto;
+  return mensaje ? `https://wa.me/56936642308?text=${encodeURIComponent(mensaje)}` : porDefecto;
 }
 
 export default function WhatsAppFloatButton() {

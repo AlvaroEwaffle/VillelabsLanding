@@ -95,7 +95,7 @@ export function getWhatsAppUrl(language: Language): string {
     language === 'es'
       ? 'Hola, vengo de villelab.com y quiero saber si un agente tiene sentido para mi equipo.'
       : 'Hi, I found villelab.com and want to know if an agent makes sense for my team.';
-  return `https://wa.me/56920115198?text=${encodeURIComponent(message)}`;
+  return `https://wa.me/56936642308?text=${encodeURIComponent(message)}`;
 }
 
 export type { Language, TranslationDictionary };

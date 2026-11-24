@@ -14,7 +14,7 @@ import AgenteTrabajando from '@/components/AgenteTrabajando';
  * Precios: solo desde lib/precios.ts, espejo de VPM/Villelabs/pricing/price-book.json (los mismos que /catalogo y /agentes).
  */
 
-const WHATSAPP = 'https://wa.me/56920115198';
+const WHATSAPP = 'https://wa.me/56936642308';
 
 // Nombres que Álvaro autorizó mostrar. Sin logo => insignia de texto.
 // `color`: logos tipo sello (fondo propio) que se ven mal en blanco plano; van con sus colores.

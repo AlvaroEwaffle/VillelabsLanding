@@ -631,7 +631,7 @@ export default function DiagnosticContent() {
                     {t.pages.diagnostic.bookDiscoveryCall}
                   </a>
                   <a
-                    href="https://wa.me/56920115198?text=Hola%2C%20acabo%20de%20hacer%20el%20diagn%C3%B3stico%20en%20villelab.com%20y%20me%20gustar%C3%ADa%20conversar."
+                    href="https://wa.me/56936642308?text=Hola%2C%20acabo%20de%20hacer%20el%20diagn%C3%B3stico%20en%20villelab.com%20y%20me%20gustar%C3%ADa%20conversar."
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full border border-accent/30 bg-accent/10 text-accent font-medium text-base hover:bg-accent/20 transition-all duration-300"
