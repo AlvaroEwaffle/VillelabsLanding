@@ -743,8 +743,8 @@ export const es: TranslationDictionary = {
       resultIntro: 'Analizamos tus respuestas y estas son las soluciones que más impacto tendrían en tu negocio.',
       categories: {
         ai_agents: {
-          title: 'Agentes de IA y Automatización',
-          description: 'Automatiza tareas repetitivas y mejora la comunicación con tus clientes usando agentes de inteligencia artificial que trabajan 24/7 por ti.',
+          title: 'Asistentes de IA y Automatización',
+          description: 'Automatiza tareas repetitivas y ordena la comunicación con tus clientes con asistentes de IA que trabajan con tus reglas.',
         },
         custom_software: {
           title: 'Software a Medida',
@@ -752,7 +752,7 @@ export const es: TranslationDictionary = {
         },
         loyalty_program: {
           title: 'Programa de Fidelización',
-          description: 'Retén a tus clientes actuales con un sistema de recompensas y comunicación que los haga volver. Cuesta 5x menos retener que adquirir.',
+          description: 'Retén a tus clientes actuales con un sistema de recompensas y comunicación que los haga volver.',
         },
         website: {
           title: 'Sitio Web que Convierte',
