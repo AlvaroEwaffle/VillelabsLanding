@@ -40,14 +40,18 @@ const CSS = `<style>
 .nv-fig *{box-sizing:border-box}
 .nv-b{--c:#cbd5e1}.nv-i{--c:#5fb2dd}.nv-a{--c:#ff8fbd}
 .nv-cap{display:block;margin-top:.75rem;color:#cbd5e1;font-size:1rem;line-height:1.5}
-.nv-esc{display:flex;flex-direction:column;gap:.625rem;margin:0;padding:0;list-style:none}
+.nv-esc{display:grid;gap:.625rem}
+.nv-pic{display:block;overflow:hidden;border-radius:.75rem;background:#f4f7fb;line-height:0}
+.nv-pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.nv-niv{display:grid;gap:.625rem}
+.nv-niv .nv-mini{margin:0}
 .nv-paso{display:flex;gap:.875rem;align-items:flex-start;padding:.875rem 1rem;border:1px solid rgba(255,255,255,.12);border-left:4px solid var(--c);border-radius:.75rem;background:rgba(255,255,255,.04)}
 .nv-ico{flex:none;display:flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;border-radius:.625rem;background:rgba(255,255,255,.07);color:var(--c)}
 .nv-txt{min-width:0}
 .nv-tag{display:block;color:var(--c);font-size:1rem;font-weight:600}
 .nv-nom{display:block;margin-top:.125rem;color:#fff;font-size:1.125rem;font-weight:600;line-height:1.3}
 .nv-fra{display:block;margin-top:.25rem;color:#cbd5e1;font-size:1rem}
-.nv-mini{display:flex;align-items:center;gap:.875rem;margin:0 0 1.25rem;padding:.75rem 1rem;border:1px solid rgba(255,255,255,.12);border-radius:.75rem;background:rgba(255,255,255,.04);color:#ededed;font-size:1rem;line-height:1.4}
+.nv-mini{display:flex;align-items:center;gap:.875rem;margin:0;padding:.75rem 1rem;border:1px solid rgba(255,255,255,.12);border-radius:.75rem;background:rgba(255,255,255,.04);color:#ededed;font-size:1rem;line-height:1.4}
 .nv-mini svg{flex:none}
 .nv-mini .nv-icos{display:flex;gap:.5rem;color:var(--c)}
 .nv-mini b{color:var(--c);font-weight:600}
@@ -57,7 +61,7 @@ const CSS = `<style>
 .nv-it{display:flex;gap:.625rem;align-items:flex-start;padding:.375rem 0;color:#ededed;font-size:1rem}
 .nv-it svg{flex:none;margin-top:.125rem;color:var(--c)}
 .nv-fle{display:flex;justify-content:center;color:#cbd5e1}
-.nv-cual{padding:1.25rem 1rem;border:1px solid rgba(95,178,221,.45);border-radius:1rem;background:rgba(33,117,161,.12)}
+.nv-cual{display:grid;gap:1rem;padding:1.25rem 1rem;border:1px solid rgba(95,178,221,.45);border-radius:1rem;background:rgba(33,117,161,.12)}
 .nv-cual .nv-tit{display:block;margin-bottom:.75rem;color:#fff;font-size:1.25rem;font-weight:600;line-height:1.3}
 .nv-op{display:flex;flex-direction:column;gap:.125rem;padding:.75rem 0 .75rem .875rem;border-left:4px solid var(--c);margin-bottom:.625rem;font-size:1rem}
 .nv-op span{color:#ededed}
@@ -65,22 +69,36 @@ const CSS = `<style>
 .blog-content a.nv-ir{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:3rem;margin-top:.5rem;padding:.625rem 1rem;border:1px solid #5fb2dd;border-radius:999px;color:#fff;font-size:1rem;font-weight:600;text-decoration:none}
 .blog-content a.nv-ir:hover{background:rgba(95,178,221,.18);color:#fff}
 @media (min-width:768px){
-.nv-esc{flex-direction:column-reverse}
-.nv-paso{width:66%;margin-left:calc(var(--n) * 8.5%)}
+.nv-esc{grid-template-columns:1fr 1fr}
+.nv-niv{grid-template-columns:minmax(0,340px) minmax(0,1fr);align-items:center}
+.nv-cual{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center}
 .nv-dos{grid-template-columns:1fr auto 1fr;align-items:stretch}
 .nv-fle{align-items:center}
 .nv-fle svg{transform:rotate(-90deg)}
 .nv-cual{padding:1.5rem}
 }
+@media (min-width:1100px){
+.nv-esc{grid-template-columns:repeat(3,1fr)}
+.nv-fig{width:min(1040px,calc(100vw - 6rem));margin-left:50%;transform:translateX(-50%)}
+}
 </style>`;
 
-/** 1 · Diagrama principal: los cinco escalones (apilados en celular; en escritorio suben de izquierda a derecha). */
+/**
+ * Ilustraciones del mini cómic de la marca (Álvaro y su ayudante), 24-nov-2026: cuadros fijos sacados con Remotion desde
+ * ~/Dev/alvaro-reels/src/v1123/comic/blog-niveles-stills.tsx (mismos personajes del reel «Los tres niveles»), en WebP de
+ * 880 × 652 dentro de public/blog/niveles/. En los textos públicos y alt van como «Álvaro» y «su ayudante».
+ */
+const dibujo = (nombre: string, alt: string) =>
+  `<span class="nv-pic"><img src="/blog/niveles/${nombre}.webp" width="880" height="652" loading="lazy" decoding="async" alt="${alt}"></span>`;
+
+/** 1 · Diagrama principal: los cinco escalones (apilados 1→5 en celular; en escritorio, grilla de 2 o 3 columnas en orden 1→5, con el dibujo en la primera celda). */
 const ESCALERA = `${CSS}
 <figure class="nv-fig">
-<div role="img" aria-label="Diagrama de los cinco escalones, del más simple al más avanzado. ${ESCALONES.map(
+<div role="img" aria-label="Álvaro y su ayudante presentan los cinco escalones, del más simple al más avanzado. ${ESCALONES.map(
   (e, i) => `Escalón ${i + 1}, nivel ${NOMBRE_NIVEL[e.nivel].toLowerCase()}: ${e.nombre.toLowerCase()}. ${e.frase}`
 ).join(' ')}">
 <div class="nv-esc">
+${dibujo('escalera', 'Dibujo: Álvaro y su ayudante, un robot rojo, muestran una escalera de cinco peldaños.')}
 ${ESCALONES.map(
   (e, i) =>
     `<div class="nv-paso nv-${e.nivel}" style="--n:${i}"><span class="nv-ico">${svg(ICONO[i], 26)}</span><span class="nv-txt"><span class="nv-tag">Escalón ${i + 1} · ${NOMBRE_NIVEL[e.nivel]}</span><span class="nv-nom">${e.nombre}</span><span class="nv-fra">${e.frase}</span></span></div>`
@@ -102,12 +120,12 @@ const barras = (encendidas: number[], color: string) =>
 const COLOR: Record<Nivel, string> = { b: '#cbd5e1', i: '#5fb2dd', a: '#ff8fbd' };
 
 /** 2 · Apoyo chico bajo el subtítulo de cada nivel: en qué parte de la escalera está. */
-const mini = (nivel: Nivel, pasos: number[], texto: string) =>
-  `<div class="nv-mini nv-${nivel}" role="img" aria-label="Nivel ${NOMBRE_NIVEL[nivel].toLowerCase()}: ${texto} de los cinco.">${barras(pasos, COLOR[nivel])}<span><b>${NOMBRE_NIVEL[nivel]}</b><br>${texto} de cinco</span><span class="nv-icos">${pasos.map((p) => svg(ICONO[p - 1])).join('')}</span></div>`;
+const mini = (nivel: Nivel, pasos: number[], texto: string, img: string, alt: string) =>
+  `<div class="nv-fig nv-niv">${dibujo(img, alt)}<div class="nv-mini nv-${nivel}" role="img" aria-label="Nivel ${NOMBRE_NIVEL[nivel].toLowerCase()}: ${texto} de los cinco.">${barras(pasos, COLOR[nivel])}<span><b>${NOMBRE_NIVEL[nivel]}</b><br>${texto} de cinco</span><span class="nv-icos">${pasos.map((p) => svg(ICONO[p - 1])).join('')}</span></div></div>`;
 
-const MINI_BASICO = mini('b', [1, 2], 'escalones 1 y 2');
-const MINI_INTERMEDIO = mini('i', [3], 'escalón 3');
-const MINI_AVANZADO = mini('a', [4, 5], 'escalones 4 y 5');
+const MINI_BASICO = mini('b', [1, 2], 'escalones 1 y 2', 'basico', 'Dibujo: Álvaro y su ayudante conversan con globos de chat sobre una mesa vacía.');
+const MINI_INTERMEDIO = mini('i', [3], 'escalón 3', 'intermedio', 'Dibujo: el ayudante le entrega a Álvaro una hoja con un gráfico ya hecho.');
+const MINI_AVANZADO = mini('a', [4, 5], 'escalones 4 y 5', 'avanzado', 'Dibujo: Álvaro revisa con un lápiz la hoja que su ayudante le dejó lista en la bandeja.');
 
 const CHECK = svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 20);
 const items = (lista: string[]) => lista.map((t) => `<span class="nv-it">${CHECK}<span>${t}</span></span>`).join('');
@@ -133,11 +151,12 @@ const OPCIONES: [Nivel, string][] = [
 
 /** 3 · Cierre: «¿En qué nivel estás tú?», que baja al llamado de la nota (el formulario de NovedadesPorCorreo, #novedades). */
 const CIERRE = `<div class="nv-fig nv-cual">
-<div role="img" aria-label="¿En qué nivel estás tú? ${OPCIONES.map(([n, t]) => `${t}: nivel ${NOMBRE_NIVEL[n].toLowerCase()}.`).join(' ')}">
+${dibujo('cierre', 'Dibujo: Álvaro y su ayudante con un globo con un signo de pregunta.')}
+<div><div role="img" aria-label="¿En qué nivel estás tú? ${OPCIONES.map(([n, t]) => `${t}: nivel ${NOMBRE_NIVEL[n].toLowerCase()}.`).join(' ')}">
 <span class="nv-tit">¿En qué nivel estás tú?</span>
 ${OPCIONES.map(([n, t]) => `<div class="nv-op nv-${n}"><b>${NOMBRE_NIVEL[n]}</b><span>${t}</span></div>`).join('\n')}
 </div>
-<a class="nv-ir" href="#novedades">Cómo subir un nivel ${svg('<path d="M12 4v15M6 13l6 6 6-6"/>', 20)}</a>
+<a class="nv-ir" href="#novedades">Cómo subir un nivel ${svg('<path d="M12 4v15M6 13l6 6 6-6"/>', 20)}</a></div>
 </div>`;
 
 export const figurasNiveles = {
