@@ -10,7 +10,7 @@ export const es: TranslationDictionary = {
     workshops: 'Academia',
     catalog: 'Catálogo',
     contact: 'Contacto',
-    bookACall: 'Agenda un diagnóstico',
+    bookACall: 'Revisa si es para ti',
     menu: 'Menú',
     closeMenu: 'Cerrar menú',
     openMenu: 'Abrir menú',

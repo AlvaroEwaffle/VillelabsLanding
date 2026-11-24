@@ -55,7 +55,7 @@ const COPY = {
     titulo: 'Agentes de IA que hacen el trabajo repetitivo de tu equipo.',
     bajada:
       'Los instalamos, los conectamos a tu información y los operamos contigo. Leen, ordenan, redactan y hacen seguimiento. Lo que compromete plata, alcance o fechas, te lo preguntan.',
-    ctaPrincipal: 'Agenda un diagnóstico',
+    ctaPrincipal: 'Revisa si es para ti',
     ctaCatalogo: 'Pruébalos en el catálogo',
     whatsappTexto: 'Hola, vengo de villelab.com y quiero saber si un agente tiene sentido para mi equipo.',
     problemaKicker: 'El problema',
@@ -104,9 +104,8 @@ const COPY = {
       { n: '03', titulo: 'Mantenimiento', texto: `Desde ${uf(PRECIOS_AGENTES.mantenimientoUF)} al mes. Lo mantenemos, sumamos tareas nuevas y lo mejoramos todos los meses.` },
     ],
     pruebaKicker: 'Por qué creernos',
-    pruebaTitulo: 'Es el mismo sistema con el que operamos nuestros propios negocios.',
-    pruebaBajada:
-      'Ewaffle y Fidelidapp funcionan todos los días con estos agentes. No te vendemos una demo: te instalamos lo que ya usamos.',
+    pruebaTitulo: 'Es el mismo método con el que trabajo todos los días.',
+    pruebaBajada: 'En Ewaffle, en Fidelidapp y en los proyectos que dirijo. No te vendemos una demo: te instalamos lo que ya usamos.',
     agentes: [
       { icon: Inbox, texto: 'Ordenan el correo y dejan las respuestas escritas' },
       { icon: FileText, texto: 'Arman propuestas con la lista de precios' },
@@ -223,15 +222,21 @@ const MINI_CASOS: { nombre: string; logo?: string; lineas: string[] }[] = [
  * Tercer bloque de «Prueba» (24-nov-2026 18:00, Álvaro: «agregar un tercero, mi trabajo como PM en Toptal, y ahí metemos
  * los logos de los clientes»; con eso autoriza nombrar Toptal en la portada). Texto: solo lo que consta en
  * NARRATIVA-ALVARO.md (sección 9: 2021, freelance PM a través de Toptal). Sin cifras ni resultados.
- * TOPTAL_CLIENTES: por ahora solo PepsiCo, el único que el sitio ya atribuía a Toptal. Se amplía aquí cuando Álvaro confirme
- * cuáles más fueron por Toptal, usando los logos que ya están en /logos. NUNCA van aquí Kimberly-Clark ni ACHS; LATAM
- * Airlines fue empleo directo, tampoco va. El muro de logos de más abajo no se toca.
+ * TOPTAL_CLIENTES: los que Álvaro listó (WhatsApp 24-nov-2026 18:03: «Logos de Toptal: Pepsi, Kimberly Clark, Harper
+ * Collins»), con los archivos del muro de logos y el mismo tratamiento. Kimberly-Clark va por decisión explícita suya.
+ * Solo el logo: ningún texto sobre qué se hizo para cada uno, y no se dice que esas compañías usen estos asistentes.
+ * ACHS y LATAM Airlines NO van en este bloque (ACHS es de Ewaffle; LATAM fue empleo directo). El muro de logos no se toca.
+ * Título y bajada de la sección (18:04, aprobados por Álvaro): cubren los tres bloques sin afirmar de más.
  */
 const TOPTAL = {
   nombre: 'Toptal, mi trabajo como jefe de proyectos',
   lineas: ['Desde 2021 dirijo proyectos de tecnología para grandes compañías a través de Toptal.'],
 };
-const TOPTAL_CLIENTES: Cliente[] = [{ nombre: 'PepsiCo', logo: '/logos/pepsico.svg' }];
+const TOPTAL_CLIENTES: Cliente[] = [
+  { nombre: 'PepsiCo', logo: '/logos/pepsico.svg' },
+  { nombre: 'Kimberly-Clark', logo: '/logos/kimberly-clark.svg' },
+  { nombre: 'HarperCollins', logo: '/logos/harpercollins.png' },
+];
 
 const MINI_CASOS_CIERRE = [
   'En Ewaffle y Fidelidapp, mis dos negocios, trabajo así cada día hábil. Es el mismo método que uso cuando lo armamos contigo.',
@@ -258,7 +263,7 @@ const CAMINOS: { estado: string; titulo: string; texto: string; cta: string; hre
     estado: 'Lo uso a diario en mis dos negocios',
     titulo: 'Que lo armemos contigo',
     texto: 'Un asistente a medida para tu equipo, conectado a tus herramientas.',
-    cta: 'Agenda un diagnóstico',
+    cta: 'Revisa si es para ti',
     href: '/diagnostic',
   },
 ];
@@ -464,6 +469,35 @@ function Kicker({ children }: { children: React.ReactNode }) {
   return <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">{children}</p>;
 }
 
+/*
+ * Botones del hero en español (24-nov-2026 18:03, Álvaro): el destacado es «Pruébalo en vivo» y abre un chat de WhatsApp
+ * con el asistente; el otro, «Revisa si esto es para ti», lleva al flujo de 3 preguntas (/diagnostic → /agendar). La
+ * palabra «diagnóstico» ya no se usa en los llamados de la portada. Medición: ConversionClickTracker registra el clic de
+ * WhatsApp con el origen `hero-pruebalo` (data-track-location).
+ */
+const PRUEBALO_TEXTO = 'Hola, vengo de villelab.com y quiero probar el asistente en vivo.';
+function CtasHero() {
+  return (
+    <>
+      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap md:mt-[clamp(.75rem,2.4vh,2rem)]">
+        <a
+          href={`${WHATSAPP}?text=${encodeURIComponent(PRUEBALO_TEXTO)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-track-location="hero-pruebalo"
+          className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-rosa px-6 text-lg font-bold text-[#0f172a] hover:bg-[#ff5c9f]"
+        >
+          <MessageCircle className="h-5 w-5" aria-hidden /> Pruébalo en vivo
+        </a>
+        <Link href="/diagnostic" className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/25 px-6 text-base text-slate-100 hover:border-white/50 sm:min-h-[52px]">
+          Revisa si esto es para ti <ArrowRight className="h-4 w-4" aria-hidden />
+        </Link>
+      </div>
+      <p className="mt-3 text-base leading-snug text-slate-300">Te responde el asistente de Álvaro por WhatsApp.</p>
+    </>
+  );
+}
+
 function Ctas({ c, catalogo = true, hero = false }: { c: (typeof COPY)['es']; catalogo?: boolean; hero?: boolean }) {
   return (
     <div className={hero ? 'mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap md:mt-[clamp(.75rem,2.4vh,2rem)]' : 'mt-5 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap'}>
@@ -554,7 +588,7 @@ export default function HomeContent() {
             <Kicker>{c.kicker}</Kicker>
             <h1 className="pt-h1 max-w-4xl font-serif text-white">{c.titulo}</h1>
             <p className="pt-bajada max-w-2xl text-slate-300">{c.bajada}</p>
-            <Ctas c={c} catalogo={false} hero />
+            {es ? <CtasHero /> : <Ctas c={c} catalogo={false} hero />}
           </div>
           {/* Panel "agente trabajando": a la derecha en escritorio. En celular (es) no va, para que entren las cifras. */}
           <div className={`min-w-0 justify-center lg:justify-end ${es ? 'hidden lg:flex' : 'flex'}`}>
