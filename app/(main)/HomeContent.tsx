@@ -287,32 +287,33 @@ const QUIEN = {
  */
 const PORTADA_CSS = `
 .pt-pantalla{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:4.5rem;padding-bottom:1.5rem}
-.pt-hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding-top:4rem}
-.pt-hero-main{flex:1 1 auto;padding-block:clamp(.5rem,2.2vh,2.5rem)}
-.pt-h1{font-size:1.5rem;line-height:1.15;margin-top:.375rem}
-.pt-bajada{font-size:.875rem;line-height:1.35;margin-top:.5rem}
-.pt-franja{margin-bottom:.5rem;font-size:.8125rem}
-.pt-chibi-m{position:absolute;right:0;top:-.125rem;width:44px;transform:scaleX(-1)}
-.pt-cifras{padding-block:.375rem .5rem}
-.pt-cifra dt{font-size:1.25rem;line-height:1.1}
-.pt-cifra dd{font-size:.875rem;line-height:1.25;margin-top:.0625rem}
-.pt-cifra{padding-block:.25rem}
-.pt-nota{font-size:.8125rem;line-height:1.25;margin-top:.125rem}
-@media (min-width:400px) and (min-height:800px){.pt-h1{font-size:1.875rem}.pt-bajada{font-size:1rem}.pt-cifra dd{font-size:.9375rem}}
+.pt-hero{padding-top:4rem}
+.pt-hero-main{min-height:calc(100vh - 4rem);min-height:calc(100svh - 4rem);padding-block:1.5rem}
+.pt-h1{font-size:2rem;line-height:1.15;margin-top:.75rem}
+.pt-bajada{font-size:1.0625rem;line-height:1.45;margin-top:1rem}
+.pt-franja{margin-bottom:1.25rem;font-size:1rem}
+.pt-cifras-caja{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+.pt-cifras{padding-block:4.25rem 1rem}
+.pt-cifra{padding-block:.625rem}
+.pt-cifra dt{font-size:2rem;line-height:1.1}
+.pt-cifra dd{font-size:1rem;line-height:1.35;margin-top:.25rem}
+.pt-nota{font-size:1rem;line-height:1.35;margin-top:.5rem}
+.pt-chibi-m{width:96px;flex:none}
 @media (min-width:768px){
   .pt-pantalla{padding-top:5.5rem}
-  .pt-hero{padding-top:5rem}
+  .pt-hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding-top:5rem}
+  .pt-hero-main{flex:1 1 auto;min-height:0;padding-block:clamp(.5rem,2.2vh,2.5rem)}
+  .pt-cifras-caja{min-height:0;display:block}
   .pt-h1{font-size:clamp(2rem,5.8vh,3.4rem);margin-top:clamp(.5rem,1.6vh,1.25rem)}
   .pt-bajada{font-size:clamp(1rem,2.2vh,1.125rem);line-height:1.5;margin-top:clamp(.625rem,2vh,1.5rem)}
   .pt-franja{margin-bottom:clamp(.625rem,2vh,1.5rem);font-size:.875rem}
   .pt-chibi-m{display:none}
   .pt-chibi-d{margin-bottom:calc(-1 * clamp(.625rem,1.8vh,1.25rem))}
   .pt-cifras{padding-block:clamp(.625rem,1.8vh,1.25rem)}
-  .pt-cifra dd{line-height:1.3}
   .pt-cifra{padding-block:0}
   .pt-cifra dt{font-size:clamp(1.5rem,3.4vh,2rem)}
-  .pt-cifra dd{font-size:.9375rem;margin-top:.25rem}
-  .pt-nota{font-size:.875rem;margin-top:clamp(.375rem,1.2vh,.75rem)}
+  .pt-cifra dd{font-size:.9375rem;line-height:1.3;margin-top:.25rem}
+  .pt-nota{font-size:.875rem;line-height:1.3;margin-top:clamp(.375rem,1.2vh,.75rem)}
 }
 @media (min-width:1024px){.pt-cifras{padding-right:max(1.5rem,calc(190px - (100vw - 1152px) / 2))}}
 @media (min-width:1024px) and (max-height:840px){.pt-panel{zoom:.8}}
@@ -323,48 +324,72 @@ const PORTADA_CSS = `
  * 24-nov-2026 · recomendaciones públicas del perfil de LinkedIn de Álvaro (2019; captura que mandó él por WhatsApp).
  * Solo extractos textuales (se corrigieron tildes y una errata; los cortes van con «…»). Son de colegas y socios: no se
  * les llama clientes ni se relacionan con los asistentes. Sin empresas de terceros, sin fotos (iniciales).
+ * 17:04 (Álvaro: «les falta color y realidad»): color por persona, la relación y fecha que muestra LinkedIn, y enlace al perfil.
  */
-const RECOMENDACIONES: { nombre: string; cargo: string; cita: string }[] = [
+const LINKEDIN_RECOMENDACIONES = 'https://www.linkedin.com/in/alvarovillena/details/recommendations/';
+// `relacion`: la que muestra LinkedIn junto a cada recomendación, traducida tal cual. `color`: solo para dar vida (paleta del sitio).
+type Recomendacion = { nombre: string; cargo: string; cita: string; relacion: string; color: string };
+const MISMO_EQUIPO = 'Trabajó con Álvaro en el mismo equipo';
+const CARGO_SUPERIOR = 'Con un cargo superior al de Álvaro, sin ser su jefe directo';
+const RECOMENDACIONES: Recomendacion[] = [
   {
     nombre: 'Johana Tapia',
     cargo: 'Cofundadora de Ewaffle',
     cita: '…jamás se le pasa un seguimiento, una minuta o una tarea a la que se haya comprometido… Siempre colocará a las personas antes que a los procesos y por ende, la tecnología.',
+    relacion: `${MISMO_EQUIPO} · julio 2019`,
+    color: '#ff8fbd',
   },
   {
     nombre: 'Claudio Aliaga',
     cargo: 'Senior Software Engineer',
     cita: 'Tiene un muy buen trato con el equipo y da espacios para la colaboración y la mejora continua de sus integrantes.',
+    relacion: `${CARGO_SUPERIOR} · agosto 2019`,
+    color: '#5fb2dd',
   },
   {
     nombre: 'Andrés Felipe García Muñoz',
     cargo: 'Head of Digital Transformation',
     cita: 'Álvaro es un profesional que gracias a sus habilidades de gestión y calidad humana le permitieron liderar varios tracks de proyectos de tecnología del área comercial.',
+    relacion: `${CARGO_SUPERIOR} · agosto 2019`,
+    color: '#6ee7b7',
   },
   {
     nombre: 'Diego Orrego',
     cargo: 'Emprendedor, ingeniero',
     cita: 'Es un profesional altamente analítico, con un fuerte componente de trabajo en equipo y muy humano en su actuar…',
+    relacion: `${MISMO_EQUIPO} · julio 2019`,
+    color: '#fcd34d',
   },
   {
     nombre: 'Felipe Luna Guzmán',
     cargo: 'Agile Coach',
     cita: 'Como Project Manager es un profesional responsable, ejecutivo y que retira impedimentos con el fin de entregar las mejores soluciones y respuestas a los clientes.',
+    relacion: `${MISMO_EQUIPO} · julio 2019`,
+    color: '#c4b5fd',
   },
 ];
+/*
+ * Segundo grupo, «Clientes»: logo + cita. HOY VA VACÍO Y NO SE PINTA NADA. Se llena solo cuando cada cliente confirme por
+ * escrito su cita y el uso de su logo. No poner logos junto a las recomendaciones de arriba: no sabemos en qué empresa
+ * estaba cada persona al escribirla y un logo daría a entender que la empresa la respalda.
+ */
+const RECOMENDACIONES_CLIENTES: { empresa: string; logo: string; cita: string; nombre: string; cargo: string }[] = [];
+
 const iniciales = (n: string) => {
   const p = n.split(' ');
   return (p[0][0] + (p.length > 2 ? p[p.length - 2][0] : p[p.length - 1][0])).toUpperCase();
 };
 
-function Firma({ nombre, cargo }: { nombre: string; cargo: string }) {
+function Firma({ r }: { r: Recomendacion }) {
   return (
-    <figcaption className="mt-3 flex items-center gap-3">
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#5fb2dd]/50 bg-[#5fb2dd]/10 text-sm font-semibold text-[#5fb2dd]" aria-hidden>
-        {iniciales(nombre)}
+    <figcaption className="mt-3 flex items-start gap-3">
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-sm font-bold text-[#0f172a]" style={{ background: r.color }} aria-hidden>
+        {iniciales(r.nombre)}
       </span>
       <span className="min-w-0 text-base leading-tight text-white">
-        {nombre}
-        <span className="block text-sm text-slate-400">{cargo}</span>
+        {r.nombre}
+        <span className="mt-0.5 block text-sm leading-snug text-slate-300">{r.cargo}</span>
+        <span className="mt-0.5 block text-sm leading-snug text-slate-400">{r.relacion}</span>
       </span>
     </figcaption>
   );
@@ -406,9 +431,9 @@ function Kicker({ children }: { children: React.ReactNode }) {
 
 function Ctas({ c, catalogo = true, hero = false }: { c: (typeof COPY)['es']; catalogo?: boolean; hero?: boolean }) {
   return (
-    <div className={hero ? 'mt-3 flex flex-row gap-2 sm:gap-3 md:mt-[clamp(.75rem,2.4vh,2rem)]' : 'mt-5 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap'}>
-      <Link href="/diagnostic" className={`inline-flex items-center justify-center gap-2 rounded-full bg-rosa font-bold text-[#0f172a] hover:bg-[#ff5c9f] ${hero ? 'min-h-[48px] flex-1 whitespace-nowrap px-3 text-[15px] sm:min-h-[52px] sm:flex-none sm:px-6 sm:text-lg' : 'min-h-[52px] px-6 text-lg'}`}>
-        {c.ctaPrincipal} <ArrowRight className={hero ? 'hidden h-5 w-5 sm:block' : 'h-5 w-5'} />
+    <div className={hero ? 'mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap md:mt-[clamp(.75rem,2.4vh,2rem)]' : 'mt-5 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap'}>
+      <Link href="/diagnostic" className={`inline-flex items-center justify-center gap-2 rounded-full bg-rosa font-bold text-[#0f172a] hover:bg-[#ff5c9f] min-h-[52px] px-6 text-lg`}>
+        {c.ctaPrincipal} <ArrowRight className="h-5 w-5" />
       </Link>
       {catalogo && (
         <Link href="/catalogo" className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/15 px-6 text-sm text-slate-200 hover:border-white/30">
@@ -419,7 +444,7 @@ function Ctas({ c, catalogo = true, hero = false }: { c: (typeof COPY)['es']; ca
         href={`${WHATSAPP}?text=${encodeURIComponent(c.whatsappTexto)}`}
         target="_blank"
         rel="noopener noreferrer"
-        className={`inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-green-500/30 text-sm text-green-300 hover:border-green-500/60 ${hero ? 'px-3.5 sm:px-6' : 'px-6'}`}
+        className={`inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-green-500/30 text-sm text-green-300 hover:border-green-500/60 px-6`}
       >
         <MessageCircle className="h-4 w-4" /> WhatsApp
       </a>
@@ -491,7 +516,7 @@ export default function HomeContent() {
                 <ArrowRight className="h-4 w-4 shrink-0 text-[#5fb2dd]" aria-hidden />
               </Link>
             )}
-            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-accent sm:text-xs sm:tracking-[0.2em]">{c.kicker}</p>
+            <Kicker>{c.kicker}</Kicker>
             <h1 className="pt-h1 max-w-4xl font-serif text-white">{c.titulo}</h1>
             <p className="pt-bajada max-w-2xl text-slate-300">{c.bajada}</p>
             <Ctas c={c} catalogo={false} hero />
@@ -503,9 +528,9 @@ export default function HomeContent() {
             </div>
           </div>
         </div>
-        {/* Cifras propias: franja inferior del hero, dentro del primer pantallazo. Las presenta el dibujo de Álvaro. */}
+        {/* Cifras propias: en escritorio y tablet, franja inferior del hero dentro del primer pantallazo; en celular (17:03, Álvaro: «muy sobrecargado»), su propia pantalla justo debajo. Las presenta el dibujo de Álvaro. */}
         {es && (
-          <section id="cifras" aria-labelledby="cifras-titulo" className="border-t border-white/10 bg-slate-950/75">
+          <section id="cifras" aria-labelledby="cifras-titulo" className="pt-cifras-caja border-t border-white/10 bg-slate-950/75">
             <div className="pt-cifras mx-auto flex w-full max-w-6xl items-center gap-6 px-4 sm:px-6">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -516,11 +541,13 @@ export default function HomeContent() {
                 decoding="async"
                 className="pt-chibi-d hidden h-auto w-[104px] shrink-0 self-end [filter:drop-shadow(0_0_1.5px_rgba(255,255,255,0.65))] md:block lg:w-[120px]"
               />
-              <div className="relative min-w-0 flex-1">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/portada/alvaro-chibi.webp" alt="Álvaro" width={290} height={346} decoding="async" className="pt-chibi-m h-auto [filter:drop-shadow(0_0_1px_rgba(255,255,255,0.65))]" />
-                <h2 id="cifras-titulo" className="text-[15px] font-semibold leading-tight text-[#5fb2dd] md:text-base">Lo que pasa en mis negocios</h2>
-                <dl className="mt-1 grid divide-y divide-white/10 md:mt-2 md:grid-cols-3 md:gap-x-8 md:divide-y-0">
+              <div className="min-w-0 flex-1">
+                <div className="flex items-end gap-4">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/portada/alvaro-chibi.webp" alt="Álvaro" width={290} height={346} loading="lazy" decoding="async" className="pt-chibi-m h-auto [filter:drop-shadow(0_0_1.5px_rgba(255,255,255,0.65))]" />
+                  <h2 id="cifras-titulo" className="pb-2 font-serif text-2xl leading-tight text-white md:pb-0 md:font-sans md:text-base md:font-semibold md:text-[#5fb2dd]">Lo que pasa en mis negocios</h2>
+                </div>
+                <dl className="mt-3 grid divide-y divide-white/10 md:mt-2 md:grid-cols-3 md:gap-x-8 md:divide-y-0">
                   {CIFRAS.map((x) => (
                     <div key={x.cifra} className="pt-cifra">
                       <dt className="font-serif text-white">{x.cifra}</dt>
@@ -727,21 +754,54 @@ export default function HomeContent() {
         <section id="recomendaciones" aria-labelledby="recomendaciones-titulo" className="pt-pantalla mx-auto w-full max-w-6xl px-4 sm:px-6">
           <h2 id="recomendaciones-titulo" className="max-w-3xl font-serif text-3xl text-white sm:text-4xl">Lo que dicen quienes han trabajado conmigo</h2>
           <p className="mt-2 text-base text-slate-400">Recomendaciones públicas en mi perfil de LinkedIn (2019).</p>
-          <figure className="mt-6 max-w-4xl">
-            <Quote className="h-7 w-7 text-rosa" aria-hidden />
-            <blockquote className="mt-3 font-serif text-2xl leading-snug text-white">«{RECOMENDACIONES[0].cita}»</blockquote>
-            <Firma nombre={RECOMENDACIONES[0].nombre} cargo={RECOMENDACIONES[0].cargo} />
-          </figure>
-          <ul className="mt-8 grid gap-x-12 gap-y-6 md:grid-cols-2">
-            {RECOMENDACIONES.slice(1).map((r) => (
-              <li key={r.nombre}>
-                <figure className="border-l-2 border-[#5fb2dd]/60 pl-5">
-                  <blockquote className="text-lg leading-snug text-slate-200">«{r.cita}»</blockquote>
-                  <Firma nombre={r.nombre} cargo={r.cargo} />
-                </figure>
-              </li>
-            ))}
-          </ul>
+          <div className="mt-6 grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-start lg:gap-10">
+            <div className="min-w-0">
+              <figure className="rounded-3xl border border-rosa/40 bg-rosa/[0.08] p-6">
+                <Quote className="h-9 w-9 text-rosa" aria-hidden />
+                <blockquote className="mt-3 font-serif text-2xl leading-snug text-white">«{RECOMENDACIONES[0].cita}»</blockquote>
+                <Firma r={RECOMENDACIONES[0]} />
+              </figure>
+              <a
+                href={LINKEDIN_RECOMENDACIONES}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-flex min-h-[48px] items-center gap-2 text-base font-semibold text-[#5fb2dd] underline underline-offset-4 hover:text-white"
+              >
+                Ver las recomendaciones en LinkedIn <ArrowRight className="h-5 w-5" aria-hidden />
+              </a>
+            </div>
+            <ul className="grid gap-x-8 gap-y-7 sm:grid-cols-2">
+              {RECOMENDACIONES.slice(1).map((r) => (
+                <li key={r.nombre}>
+                  <figure className="border-l-[3px] pl-4" style={{ borderColor: r.color }}>
+                    <Quote className="h-5 w-5" style={{ color: r.color }} aria-hidden />
+                    <blockquote className="mt-2 text-base leading-snug text-slate-100 sm:text-[1.0625rem]">«{r.cita}»</blockquote>
+                    <Firma r={r} />
+                  </figure>
+                </li>
+              ))}
+            </ul>
+          </div>
+          {/* Grupo «Clientes» (logo + cita): preparado y oculto mientras la lista esté vacía. */}
+          {RECOMENDACIONES_CLIENTES.length > 0 && (
+            <div className="mt-10 border-t border-white/10 pt-8">
+              <h3 className="text-sm uppercase tracking-wider text-slate-400">Clientes</h3>
+              <ul className="mt-4 grid gap-6 md:grid-cols-2">
+                {RECOMENDACIONES_CLIENTES.map((x) => (
+                  <li key={x.empresa} className="flex items-start gap-4">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={x.logo} alt={x.empresa} loading="lazy" className="h-10 w-24 shrink-0 object-contain" />
+                    <figure className="min-w-0">
+                      <blockquote className="text-lg leading-snug text-slate-100">«{x.cita}»</blockquote>
+                      <figcaption className="mt-2 text-sm text-slate-300">
+                        {x.nombre} · {x.cargo}
+                      </figcaption>
+                    </figure>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </section>
       )}
 
