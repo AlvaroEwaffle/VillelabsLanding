@@ -317,7 +317,8 @@ const PORTADA_CSS = `
 }
 @media (min-width:1024px){.pt-cifras{padding-right:max(1.5rem,calc(190px - (100vw - 1152px) / 2))}}
 @media (min-width:1024px) and (max-height:840px){.pt-panel{zoom:.8}}
-@media (min-width:1024px) and (max-height:680px){.pt-panel{zoom:.68}}
+@media (min-width:1024px) and (max-height:760px){.pt-panel{zoom:.72}}
+@media (min-width:1024px) and (max-height:680px){.pt-panel{zoom:.66}}
 `;
 
 /*
@@ -363,9 +364,11 @@ function FranjaTestimonios({ desde, enlace = false }: { desde: number; enlace?: 
       <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
         <ul className="grid gap-5 md:grid-cols-2">
           {TESTIMONIOS.slice(desde, desde + 2).map((x) => (
-            <li key={x.nombre}>
-              <figure className="flex h-full flex-col rounded-3xl border-l-4 bg-slate-950/70 p-6" style={{ borderColor: x.color }}>
-                <Quote className="h-7 w-7" style={{ color: x.color }} aria-hidden />
+            // Borde dorado igual en las ocho (17:46, Álvaro: «un dorado que combine con los colores de la marca»):
+            // degradado fino #E8C36A → #B8892E de 1,5 px con un brillo muy suave. El color propio queda solo en las iniciales.
+            <li key={x.nombre} className="rounded-3xl bg-[linear-gradient(135deg,#E8C36A_0%,#B8892E_50%,#E8C36A_100%)] p-[1.5px] shadow-[0_0_28px_-14px_rgba(232,195,106,0.6)]">
+              <figure className="flex h-full flex-col rounded-[calc(1.5rem-1.5px)] bg-[#070b18] p-6">
+                <Quote className="h-7 w-7 text-[#E8C36A]" aria-hidden />
                 <blockquote className="mt-3 flex-1 text-lg leading-snug text-slate-100">«{x.cita}»</blockquote>
                 <figcaption className="mt-5 flex items-center gap-3">
                   {x.tipo === 'cliente' ? (
@@ -717,46 +720,42 @@ export default function HomeContent() {
       </section>
       )}
 
-      {/* Prueba: lámina y freno a la izquierda, los tres casos en lista a la derecha (sin cajas) */}
+      {/* Prueba: encabezado centrado y dos columnas parejas (lámina + freno | Ewaffle y Fidelidapp), centradas en alto.
+          17:46, Álvaro: «un poco desordenado, quizás alinear al centro»; «Lo que me costó aprender» pasa a su sección. */}
       <section className="pt-pantalla mx-auto w-full max-w-6xl px-4 sm:px-6">
-        <Kicker>{c.pruebaKicker}</Kicker>
-        <h2 className="mt-3 max-w-3xl font-serif text-3xl text-white sm:text-4xl">{c.pruebaTitulo}</h2>
-        <p className="mt-4 max-w-2xl text-lg leading-snug text-slate-300">{c.pruebaBajada}</p>
-        <div className="mt-10 grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
-          <div className="min-w-0 lg:sticky lg:top-28 lg:self-start">
-            <Lamina src="/blog/niveles/avanzado.webp" alt={es ? 'Álvaro revisa con lápiz un borrador que le dejó su ayudante' : 'Álvaro reviews a draft his helper left for him'} className="mx-auto max-w-md lg:max-w-none" />
-            <p className="mt-5 flex items-start gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-500/[0.06] p-4 text-base leading-snug text-emerald-200">
+        <div className="text-center">
+          <Kicker>{c.pruebaKicker}</Kicker>
+          <h2 className="mx-auto mt-3 font-serif text-3xl text-white sm:text-4xl">{c.pruebaTitulo}</h2>
+          <p className="mx-auto mt-3 max-w-3xl text-lg leading-snug text-slate-300">{c.pruebaBajada}</p>
+        </div>
+        <div className="mx-auto mt-8 grid w-full max-w-5xl items-center gap-8 lg:grid-cols-2 lg:gap-14">
+          <div className="mx-auto w-full min-w-0 max-w-md lg:max-w-[min(100%,46vh)]">
+            <Lamina src="/blog/niveles/avanzado.webp" alt={es ? 'Álvaro revisa con lápiz un borrador que le dejó su ayudante' : 'Álvaro reviews a draft his helper left for him'} />
+            <p className="mt-4 flex items-start gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-500/[0.06] p-4 text-base leading-snug text-emerald-200">
               <Shield className="mt-0.5 h-5 w-5 shrink-0" /> {c.freno}
             </p>
           </div>
           {es ? (
-            <div id="mini-casos" className="min-w-0">
-              <ul className="divide-y divide-white/10 border-y border-white/10">
-                {MINI_CASOS.map((m) => (
-                  <li key={m.nombre} className="py-6">
-                    <h3 className="flex min-h-[28px] items-center gap-3 text-xl font-semibold text-white">
-                      {m.logo ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img src={m.logo} alt="" loading="lazy" className="h-6 w-auto max-w-[96px] object-contain opacity-90 brightness-0 invert" />
-                      ) : null}
-                      {m.nombre}
-                    </h3>
-                    <ul className="mt-3 space-y-2">
-                      {m.lineas.map((l) => (
-                        <li key={l} className="text-lg leading-snug text-slate-200">
-                          {l}
-                        </li>
-                      ))}
-                    </ul>
-                  </li>
-                ))}
-              </ul>
-              {MINI_CASOS_CIERRE.map((l) => (
-                <p key={l} className="mt-4 max-w-3xl text-lg leading-snug text-slate-200">
-                  {l}
-                </p>
+            <ul id="mini-casos" className="min-w-0 divide-y divide-white/10 border-y border-white/10">
+              {MINI_CASOS.slice(0, 2).map((m) => (
+                <li key={m.nombre} className="py-5">
+                  <h3 className="flex min-h-[28px] items-center gap-3 text-xl font-semibold text-white">
+                    {m.logo ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={m.logo} alt="" loading="lazy" className="h-6 w-auto max-w-[96px] object-contain opacity-90 brightness-0 invert" />
+                    ) : null}
+                    {m.nombre}
+                  </h3>
+                  <ul className="mt-2 space-y-1.5">
+                    {m.lineas.map((l) => (
+                      <li key={l} className="text-[1.0625rem] leading-snug text-slate-200">
+                        {l}
+                      </li>
+                    ))}
+                  </ul>
+                </li>
               ))}
-            </div>
+            </ul>
           ) : (
             <ul className="min-w-0 space-y-4">
               {c.agentes.map((a) => {
@@ -770,8 +769,32 @@ export default function HomeContent() {
             </ul>
           )}
         </div>
-        <p className="mt-8 text-sm text-slate-400">{c.autor}</p>
+        <p className="mt-6 text-center text-base text-slate-400 lg:text-sm">{c.autor}</p>
       </section>
+
+      {/* Lo que me costó aprender: tres momentos en fila y el cierre como remate a todo el ancho (mismos textos) */}
+      {es && (
+        <section id="lo-que-me-costo" aria-labelledby="costo-titulo" className="pt-pantalla mx-auto w-full max-w-6xl px-4 sm:px-6">
+          <h2 id="costo-titulo" className="font-serif text-3xl text-white sm:text-4xl">{MINI_CASOS[2].nombre}</h2>
+          <ol className="mt-8 grid gap-6 md:grid-cols-3 md:gap-8">
+            {MINI_CASOS[2].lineas.map((l, i) => (
+              <li key={l} className="border-t-2 pt-4" style={{ borderColor: ['#cbd5e1', '#5fb2dd', '#ff8fbd'][i] }}>
+                <span className="block font-serif text-4xl leading-none" style={{ color: ['#cbd5e1', '#5fb2dd', '#ff8fbd'][i] }} aria-hidden>
+                  {i + 1}
+                </span>
+                <p className="mt-3 text-lg leading-snug text-slate-100">{l}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-10 rounded-3xl border border-white/10 bg-white/[0.04] p-6 sm:p-8">
+            {MINI_CASOS_CIERRE.map((l, i) => (
+              <p key={l} className={`font-serif text-xl leading-snug text-white sm:text-2xl ${i ? 'mt-3' : ''}`}>
+                {l}
+              </p>
+            ))}
+          </div>
+        </section>
+      )}
 
       {es && <FranjaTestimonios desde={6} enlace />}
 
