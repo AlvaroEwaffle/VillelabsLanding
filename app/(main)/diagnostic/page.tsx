@@ -6,7 +6,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://villelab.com';
 export const metadata: Metadata = {
   title: 'Descubre como te podemos ayudar | Diagnostico',
   description:
-    'Responde 10 preguntas y recibe un diagnostico personalizado con recomendaciones concretas para tu negocio.',
+    'Responde 3 preguntas y recibe un diagnostico personalizado con recomendaciones concretas para tu negocio.',
   alternates: { canonical: `${siteUrl}/diagnostic` },
   robots: { index: true, follow: true },
 };

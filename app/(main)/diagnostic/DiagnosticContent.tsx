@@ -26,7 +26,6 @@ import {
   Phone,
 } from 'lucide-react';
 import { useTranslation } from '@/lib/i18n';
-import { DISCOVERY_CALL_URL } from '@/lib/scheduling';
 
 /* ------------------------------------------------------------------ */
 /*  Types                                                              */
@@ -39,6 +38,14 @@ type Category = 'ai_agents' | 'custom_software' | 'loyalty_program' | 'website' 
 /* ------------------------------------------------------------------ */
 
 const EASE_SMOOTH = [0.6, -0.05, 0.01, 0.99] as const;
+
+/*
+ * 24-nov-2026 (Álvaro: «son 10 preguntas, deben ser máx 3»): el diagnóstico pregunta solo estas tres, en este orden:
+ * tipo de negocio, mayor dolor y tamaño del equipo. Los números son la posición de cada una en la lista original de 10
+ * (t.pages.diagnostic.questions y SCORING_MAP), que queda intacta por si se quiere volver a sumar alguna.
+ * El cierre lleva a /agendar?ref=diagnostico (agendador embebido), ya no sale a Capu.
+ */
+const PREGUNTAS = [1, 0, 2];
 
 const QUESTION_ICONS = [
   Briefcase,     // Q1: mayor dolor
@@ -180,12 +187,10 @@ export default function DiagnosticContent() {
 
   const questions = useMemo(
     () =>
-      t.pages.diagnostic.questions.map((q, i) => ({
-        id: i + 1,
-        text: q.text,
-        icon: QUESTION_ICONS[i],
-        answers: q.answers,
-      })),
+      PREGUNTAS.map((orig, i) => {
+        const q = t.pages.diagnostic.questions[orig];
+        return { id: i + 1, orig, text: q.text, icon: QUESTION_ICONS[orig], answers: q.answers };
+      }),
     [t],
   );
 
@@ -219,7 +224,7 @@ export default function DiagnosticContent() {
 
     selectedAnswers.forEach((answerIdx, questionIdx) => {
       if (answerIdx === null) return;
-      const weights = SCORING_MAP[questionIdx]?.[answerIdx];
+      const weights = SCORING_MAP[PREGUNTAS[questionIdx]]?.[answerIdx];
       if (!weights) return;
       for (const [cat, weight] of Object.entries(weights)) {
         scores[cat as Category] += weight;
@@ -309,12 +314,14 @@ export default function DiagnosticContent() {
         lead_email: leadEmail.trim(),
         lead_phone: leadPhone.trim(),
         diagnostic_top_categories: topCategories.join(','),
+        // posición original de cada pregunta = alternativa elegida (0-3)
+        diagnostic_answers: PREGUNTAS.map((orig, i) => `${orig + 1}:${selectedAnswers[i] ?? ''}`).join(','),
       });
 
       setShowLeadModal(false);
       setShowResults(true);
     },
-    [leadName, leadEmail, leadPhone, topCategories, isLeadFormValid],
+    [leadName, leadEmail, leadPhone, topCategories, selectedAnswers, isLeadFormValid],
   );
 
   const handleLeadSkip = useCallback(() => {
@@ -541,9 +548,8 @@ export default function DiagnosticContent() {
                   className="flex flex-col sm:flex-row gap-3 mb-10"
                 >
                   <a
-                    href={DISCOVERY_CALL_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href="/agendar?ref=diagnostico"
+                    data-track-location="diagnostico_resultado"
                     className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-rosa text-white font-semibold text-base hover:bg-[#ff5c9f] transition-all duration-300 shadow-rosa"
                   >
                     <Calendar className="w-4 h-4" />
