@@ -365,11 +365,42 @@ const RECOMENDACIONES: Recomendacion[] = [
   },
 ];
 /*
- * Segundo grupo, «Clientes»: logo + cita. HOY VA VACÍO Y NO SE PINTA NADA. Se llena solo cuando cada cliente confirme por
- * escrito su cita y el uso de su logo. No poner logos junto a las recomendaciones de arriba: no sabemos en qué empresa
- * estaba cada persona al escribirla y un logo daría a entender que la empresa la respalda.
+ * Grupo «Clientes de Fidelidapp y Villelab»: va primero en la sección; con la lista vacía no se pinta nada.
+ * Los textos los propusimos nosotros (~/.claude/marca-alvaro/planes/testimonios-borradores-2026-11-24.md) y Álvaro los
+ * validó con cada cliente: WhatsApp 24-nov-2026 17:20 «ya tengo el OK de los clientes» y 17:23 «me dijeron que estaba bien
+ * así». Van tal cual, solo con el nombre del negocio; si un cliente pide un cambio o salir sin nombre, se edita aquí.
+ * Logos: los de sus sitios (pedido de Álvaro, 17:23) y el de LPEM que mandó él, sin recolorear, dentro de una pastilla
+ * blanca; sin `logo`, la pastilla muestra el nombre en tipografía. Sin cifras, estrellas ni «verificado».
+ * No poner logos junto a las recomendaciones de LinkedIn: no sabemos en qué empresa estaba cada persona al escribirla.
  */
-const RECOMENDACIONES_CLIENTES: { empresa: string; logo: string; cita: string; nombre: string; cargo: string }[] = [];
+type CitaCliente = { negocio: string; cita: string; color: string; logo?: { src: string; w: number; h: number } };
+const RECOMENDACIONES_CLIENTES: CitaCliente[] = [
+  {
+    negocio: 'Dra. Oyarzún',
+    color: '#ff8fbd',
+    logo: { src: '/portada/clientes/oyarzun.webp', w: 238, h: 240 },
+    cita: 'Antes respondía yo misma los mensajes de los pacientes, a la hora que fuera. Hoy las preguntas de siempre quedan contestadas y yo reviso lo que de verdad necesita mi criterio. Recuperé tiempo para atender.',
+  },
+  {
+    negocio: 'SAT Car Wash',
+    color: '#5fb2dd',
+    logo: { src: '/portada/clientes/satcarwash.webp', w: 301, h: 240 },
+    cita: 'Nos ordenaron la comunicación con los clientes: las promociones salen a tiempo y la gente vuelve. Lo que más valoro es que nos acompañan; no nos dejaron solos con una herramienta.',
+  },
+  {
+    negocio: 'Coppelia',
+    color: '#fcd34d',
+    logo: { src: '/portada/clientes/coppelia.webp', w: 547, h: 163 },
+    cita: 'Teníamos clientes fieles pero no sabíamos quiénes eran. Ahora los conocemos, les escribimos y vuelven. El equipo responde rápido cuando necesitamos algo.',
+  },
+  {
+    negocio: 'LPEM Producciones',
+    color: '#6ee7b7',
+    logo: { src: '/portada/clientes/lpem.webp', w: 318, h: 112 },
+    cita: 'Trabajar con Álvaro es tener a alguien que entiende el negocio antes de proponer tecnología. Nos ayudó a ordenar lo repetitivo para dedicarnos a producir.',
+  },
+];
+const HAY_CLIENTES = RECOMENDACIONES_CLIENTES.length > 0;
 
 const iniciales = (n: string) => {
   const p = n.split(' ');
@@ -745,18 +776,46 @@ export default function HomeContent() {
         <p className="mt-8 text-sm text-slate-400">{c.autor}</p>
       </section>
 
-      {/* Recomendaciones de LinkedIn: una cita destacada y tres en lista con filete (sin cajas) */}
+      {/* Recomendaciones: clientes (si hay citas confirmadas) y colegas de LinkedIn; sin clientes, una destacada y tres en lista */}
       {es && (
         <section id="recomendaciones" aria-labelledby="recomendaciones-titulo" className="pt-pantalla mx-auto w-full max-w-6xl px-4 sm:px-6">
           <h2 id="recomendaciones-titulo" className="max-w-3xl font-serif text-3xl text-white sm:text-4xl">Lo que dicen quienes han trabajado conmigo</h2>
-          <p className="mt-2 text-base text-slate-400">Recomendaciones públicas en mi perfil de LinkedIn (2019).</p>
-          <div className="mt-6 grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-start lg:gap-10">
-            <div className="min-w-0">
-              <figure className="rounded-3xl border border-rosa/40 bg-rosa/[0.08] p-6">
-                <Quote className="h-9 w-9 text-rosa" aria-hidden />
-                <blockquote className="mt-3 font-serif text-2xl leading-snug text-white">«{RECOMENDACIONES[0].cita}»</blockquote>
-                <Firma r={RECOMENDACIONES[0]} />
-              </figure>
+          {HAY_CLIENTES ? (
+            <>
+              {/* Clientes primero, en 2×2; colegas debajo, en lista compacta. La sección crece. */}
+              <h3 className="mt-6 text-sm uppercase tracking-wider text-slate-300">Clientes de Fidelidapp y Villelab</h3>
+              <ul className="mt-4 grid gap-5 md:grid-cols-2">
+                {RECOMENDACIONES_CLIENTES.map((x) => (
+                  <li key={x.negocio}>
+                    <figure className="flex h-full flex-col rounded-3xl border-t-4 bg-white/[0.04] p-6" style={{ borderColor: x.color }}>
+                      {/* Pastilla clara del mismo tamaño para todos: los logos van con sus colores, sin retocar. */}
+                      <div className="flex h-24 w-48 items-center justify-center rounded-2xl bg-white p-2.5">
+                        {x.logo ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={x.logo.src} alt={`Logo de ${x.negocio}`} width={x.logo.w} height={x.logo.h} loading="lazy" decoding="async" className="max-h-full w-auto max-w-full object-contain" />
+                        ) : (
+                          <span className="text-center font-serif text-lg font-semibold leading-tight text-[#0f172a]">{x.negocio}</span>
+                        )}
+                      </div>
+                      <blockquote className="mt-4 flex-1 text-lg leading-snug text-slate-100">«{x.cita}»</blockquote>
+                      <figcaption className="mt-3 text-base font-semibold" style={{ color: x.color }}>
+                        {x.negocio}
+                      </figcaption>
+                    </figure>
+                  </li>
+                ))}
+              </ul>
+              <h3 className="mt-10 text-sm uppercase tracking-wider text-slate-300">Colegas (LinkedIn, 2019)</h3>
+              <ul className="mt-4 grid gap-x-10 gap-y-6 md:grid-cols-2">
+                {RECOMENDACIONES.map((r) => (
+                  <li key={r.nombre}>
+                    <figure className="border-l-[3px] pl-4" style={{ borderColor: r.color }}>
+                      <blockquote className="text-base leading-snug text-slate-100">«{r.cita}»</blockquote>
+                      <Firma r={r} />
+                    </figure>
+                  </li>
+                ))}
+              </ul>
               <a
                 href={LINKEDIN_RECOMENDACIONES}
                 target="_blank"
@@ -765,38 +824,39 @@ export default function HomeContent() {
               >
                 Ver las recomendaciones en LinkedIn <ArrowRight className="h-5 w-5" aria-hidden />
               </a>
-            </div>
-            <ul className="grid gap-y-7">
-              {RECOMENDACIONES.slice(1).map((r) => (
-                <li key={r.nombre}>
-                  <figure className="border-l-[3px] pl-4" style={{ borderColor: r.color }}>
-                    <Quote className="h-5 w-5" style={{ color: r.color }} aria-hidden />
-                    <blockquote className="mt-2 text-base leading-snug text-slate-100 sm:text-[1.0625rem]">«{r.cita}»</blockquote>
-                    <Firma r={r} />
+            </>
+          ) : (
+            <>
+              <p className="mt-2 text-base text-slate-400">Recomendaciones públicas en mi perfil de LinkedIn (2019).</p>
+              <div className="mt-6 grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-start lg:gap-10">
+                <div className="min-w-0">
+                  <figure className="rounded-3xl border border-rosa/40 bg-rosa/[0.08] p-6">
+                    <Quote className="h-9 w-9 text-rosa" aria-hidden />
+                    <blockquote className="mt-3 font-serif text-2xl leading-snug text-white">«{RECOMENDACIONES[0].cita}»</blockquote>
+                    <Firma r={RECOMENDACIONES[0]} />
                   </figure>
-                </li>
-              ))}
-            </ul>
-          </div>
-          {/* Grupo «Clientes» (logo + cita): preparado y oculto mientras la lista esté vacía. */}
-          {RECOMENDACIONES_CLIENTES.length > 0 && (
-            <div className="mt-10 border-t border-white/10 pt-8">
-              <h3 className="text-sm uppercase tracking-wider text-slate-400">Clientes</h3>
-              <ul className="mt-4 grid gap-6 md:grid-cols-2">
-                {RECOMENDACIONES_CLIENTES.map((x) => (
-                  <li key={x.empresa} className="flex items-start gap-4">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={x.logo} alt={x.empresa} loading="lazy" className="h-10 w-24 shrink-0 object-contain" />
-                    <figure className="min-w-0">
-                      <blockquote className="text-lg leading-snug text-slate-100">«{x.cita}»</blockquote>
-                      <figcaption className="mt-2 text-sm text-slate-300">
-                        {x.nombre} · {x.cargo}
-                      </figcaption>
-                    </figure>
-                  </li>
-                ))}
-              </ul>
-            </div>
+                  <a
+                href={LINKEDIN_RECOMENDACIONES}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-flex min-h-[48px] items-center gap-2 text-base font-semibold text-[#5fb2dd] underline underline-offset-4 hover:text-white"
+              >
+                Ver las recomendaciones en LinkedIn <ArrowRight className="h-5 w-5" aria-hidden />
+              </a>
+                </div>
+                <ul className="grid gap-y-7">
+                  {RECOMENDACIONES.slice(1).map((r) => (
+                    <li key={r.nombre}>
+                      <figure className="border-l-[3px] pl-4" style={{ borderColor: r.color }}>
+                        <Quote className="h-5 w-5" style={{ color: r.color }} aria-hidden />
+                        <blockquote className="mt-2 text-base leading-snug text-slate-100 sm:text-[1.0625rem]">«{r.cita}»</blockquote>
+                        <Firma r={r} />
+                      </figure>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </>
           )}
         </section>
       )}
