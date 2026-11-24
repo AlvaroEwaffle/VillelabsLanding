@@ -18,7 +18,7 @@ type Lang = 'es' | 'en';
 
 const COPY = {
   es: {
-    cabecera: 'Agente · tu bandeja',
+    cabecera: 'Asistente · tu bandeja',
     estado: { trabajando: 'Trabajando', esperando: 'Esperando tu OK', alDia: 'Al día' },
     tareas: [
       { titulo: 'Correo de un cliente', nota: 'Pregunta por plazos' },
@@ -30,8 +30,10 @@ const COPY = {
     enEspera: 'En espera',
     enviada: 'Enviada',
     freno: { kicker: 'Freno', pregunta: '¿Envío la propuesta?', razon: 'Compromete plata → te pregunto.', aprobar: 'Aprobar', revisar: 'Revisar', ok: 'Aprobaste → la envío.' },
-    sinFreno: 'Sin preguntas pendientes. Lo que compromete plata, alcance o fechas, te lo pregunta antes.',
-    pie: (n: number) => `${n} de 4 tareas listas · 1 pregunta para ti`,
+    // 24-nov-2026 (lectura de «Rodrigo»): el panel decía a la vez «Sin preguntas pendientes» y «1 pregunta para ti».
+    // Ahora el pie cuenta la pregunta solo mientras el freno está esperando respuesta.
+    sinFreno: 'Lo que compromete plata, lo prometido o una fecha, te lo pregunta antes.',
+    pie: (n: number, pregunta: boolean) => `${n} de 4 tareas listas · ${pregunta ? '1 pregunta para ti' : 'sin preguntas pendientes'}`,
   },
   en: {
     cabecera: 'Agent · your inbox',
@@ -47,7 +49,7 @@ const COPY = {
     enviada: 'Sent',
     freno: { kicker: 'Brake', pregunta: 'Send the proposal?', razon: 'It commits money → I ask you first.', aprobar: 'Approve', revisar: 'Review', ok: 'You approved → sending it.' },
     sinFreno: 'No questions pending. Anything that commits money, scope or dates gets asked first.',
-    pie: (n: number) => `${n} of 4 tasks done · 1 question for you`,
+    pie: (n: number, pregunta: boolean) => `${n} of 4 tasks done · ${pregunta ? '1 question for you' : 'no questions pending'}`,
   },
 };
 
@@ -204,7 +206,7 @@ export default function AgenteTrabajando({ lang = 'es', compacto = false }: { la
 
       {/* Pie */}
       <div className="mt-2 flex items-center justify-between gap-3 border-t border-white/5 pt-3">
-        <p className="font-mono text-[10px] uppercase tracking-wider text-slate-500">{c.pie(listas)}</p>
+        <p className="font-mono text-[10px] uppercase tracking-wider text-slate-500">{c.pie(listas, esperando)}</p>
         <div className="flex gap-1" aria-hidden="true">
           {c.tareas.map((_, i) => (
             <span key={i} className={`h-1 w-5 rounded-full transition-colors duration-300 ${i < listas ? 'bg-emerald-400' : i === q.activa ? 'bg-accent' : 'bg-white/10'}`} />

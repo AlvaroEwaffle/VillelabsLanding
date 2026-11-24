@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowRight, Calendar, Compass, FileText, Inbox, Megaphone, MessageCircle, Search, Shield, Users, ChevronDown, Quote } from 'lucide-react';
+import { ArrowRight, BarChart3, Calendar, Clock, Compass, FileText, Inbox, Megaphone, MessageCircle, Search, Shield, Users, ChevronDown, Quote } from 'lucide-react';
 import { useTranslation } from '@/lib/i18n';
 import { NOTA_IVA, PRECIOS_AGENTES, PRECIO_CTO_USD, TEXTO_PRECIO_AGENTES, uf, usd } from '@/lib/precios';
 import HeroFondo from '@/components/HeroFondo';
@@ -50,83 +50,8 @@ const PROPIOS: Cliente[] = [
   { nombre: 'Fidelidapp', logo: '/logos/fidelidapp.png' },
 ];
 
+// Textos de la versión en inglés. La portada en español vive en PortadaEs (constante ES), más abajo.
 const COPY = {
-  es: {
-    kicker: 'Ordeno ventas y atención de empresas',
-    titulo: 'Agentes de IA que hacen el trabajo repetitivo de tu equipo.',
-    bajada:
-      'Los instalamos, los conectamos a tu información y los operamos contigo. Leen, ordenan, redactan y hacen seguimiento. Lo que compromete plata, alcance o fechas, te lo preguntan.',
-    ctaPrincipal: 'Revisa si es para ti',
-    ctaCatalogo: 'Pruébalos en el catálogo',
-    whatsappTexto: 'Hola, vengo de villelab.com y quiero saber si un agente tiene sentido para mi equipo.',
-    problemaKicker: 'El problema',
-    problemaTitulo: 'Tu equipo pierde horas en tareas que se repiten.',
-    problemas: [
-      'Correos que hay que leer, separar y responder, todos los días.',
-      'Propuestas, seguimientos y reportes que se arman a mano, uno por uno.',
-      'Ya probaron ChatGPT, pero conversa: no hace el trabajo ni conoce tu negocio.',
-    ],
-    ofertasKicker: 'Qué hacemos',
-    ofertasTitulo: 'Tres formas de trabajar juntos.',
-    ofertas: [
-      {
-        icon: Compass,
-        tag: 'Para partir',
-        titulo: 'Reunión de descubrimiento',
-        texto: 'Te cuento en qué se va el tiempo de tu equipo y con qué agente partiría yo.',
-        precio: 'gratis · 30 minutos',
-        href: '/agentes',
-      },
-      {
-        icon: Users,
-        tag: 'Servicio mensual',
-        titulo: 'Agentes como servicio',
-        texto: 'Un agente que conoce el negocio, sus herramientas y sus límites. Lo implementamos y lo mantenemos funcionando cada mes.',
-        precio: TEXTO_PRECIO_AGENTES.es,
-        nota: `Mantenimiento ${uf(PRECIOS_AGENTES.mantenimientoUF)} al mes con tu licencia de Claude, o ${uf(PRECIOS_AGENTES.mantenimientoConLicenciaUF)} con la licencia incluida.`,
-        href: '/agentes',
-        destacado: true,
-      },
-      {
-        icon: Search,
-        tag: 'Dirección técnica',
-        titulo: 'CTO fraccional',
-        texto: 'Si lo que necesitas es alguien que dirija la parte técnica de un proyecto propio.',
-        precio: `desde ${usd(PRECIO_CTO_USD)}/mes`,
-        href: '/catalogo#formato-07',
-      },
-    ],
-    verEnCatalogo: 'Ver detalle',
-    pasosKicker: 'Cómo trabajamos',
-    pasosTitulo: 'De la primera llamada a agentes trabajando.',
-    pasos: [
-      { n: '01', titulo: 'Reunión de descubrimiento', texto: 'Sin costo, 30 minutos. Vemos qué tareas se repiten en tu equipo y con qué agente partir.' },
-      { n: '02', titulo: 'Implementación', texto: `Desde ${uf(PRECIOS_AGENTES.implementacionUF)}. Lo conectamos a tus herramientas, con permisos por persona. Cada uno sale usándolo en una tarea real.` },
-      { n: '03', titulo: 'Mantenimiento', texto: `Desde ${uf(PRECIOS_AGENTES.mantenimientoUF)} al mes. Lo mantenemos, sumamos tareas nuevas y lo mejoramos todos los meses.` },
-    ],
-    pruebaKicker: 'Por qué creernos',
-    pruebaTitulo: 'Es el mismo método con el que trabajo todos los días.',
-    pruebaBajada: 'En Ewaffle, en Fidelidapp y en los proyectos que dirijo. No te vendemos una demo: te instalamos lo que ya usamos.',
-    agentes: [
-      { icon: Inbox, texto: 'Ordenan el correo y dejan las respuestas escritas' },
-      { icon: FileText, texto: 'Arman propuestas con la lista de precios' },
-      { icon: Calendar, texto: 'Sincronizan calendarios para que nadie te agende encima' },
-      { icon: Megaphone, texto: 'Producen y publican contenido' },
-    ],
-    freno: 'El freno: nada que comprometa plata, alcance o una fecha de entrega sale sin el sí de una persona.',
-    autor: 'Lo dirige Álvaro Villena · 10 años en proyectos de desarrollo tecnológico.',
-    clientesKicker: 'Con quién he trabajado',
-    clientesTitulo: 'Experiencia con grandes corporaciones y empresas medianas.',
-    grupoCorporaciones: 'Grandes corporaciones',
-    viaEwaffle: 'Con Ewaffle, mi empresa de formación digital',
-    grupoMedianas: 'Empresas medianas y startups',
-    propios: 'Mis propios negocios, operados con agentes',
-    faqKicker: 'Preguntas',
-    faqTitulo: 'Lo que suelen preguntarnos.',
-    faq: FAQ_HOME.es,
-    finalTitulo: 'Partimos por entender tu operación, no por vender un agente.',
-    finalBajada: 'En 30 minutos vemos qué tareas se repiten en tu equipo y si un agente tiene sentido.',
-  },
   en: {
     kicker: 'Applied AI for work · Agents and workflows',
     titulo: 'AI agents that do your team’s repetitive work.',
@@ -197,11 +122,11 @@ const CIFRAS = [
   { cifra: 'Cerca de 6 de cada 100', resto: 'chats terminan en reserva' },
 ];
 const CIFRAS_NOTA =
-  'Proyectos: Ewaffle, mi agencia, de 2025 a 2026, mientras empezaba a trabajar con asistentes a diario. Mensajes de noche: de 21:00 a 9:00, en uno de los negocios que acompañamos con Fidelidapp. Reservas: conversaciones por WhatsApp en 5 negocios que usan Fidelidapp con nuestro acompañamiento. Los dos últimos: 30 días al 17 de noviembre. Sin nombres. No son una promesa de lo que vas a obtener.';
+  'Proyectos: Ewaffle, mi empresa de cursos en línea para empresas, de 2025 a 2026, mientras empezaba a trabajar con asistentes a diario. Mensajes de noche: de 21:00 a 9:00, en uno de los negocios que acompañamos con Fidelidapp. Reservas: conversaciones por WhatsApp en 5 negocios que usan Fidelidapp con nuestro acompañamiento. Los dos últimos: 30 días al 17 de noviembre. Sin nombres. No son una promesa de lo que vas a obtener.';
 
 const MINI_CASOS: { nombre: string; logo?: string; lineas: string[] }[] = [
   {
-    nombre: 'Ewaffle, mi agencia',
+    nombre: 'Ewaffle, mi empresa de cursos en línea para empresas',
     logo: '/logos/ewaffle.png',
     lineas: ['Casi el triple de proyectos de 2025 a 2026.', 'En ese tiempo empecé a trabajar con asistentes a diario.', 'Me dejan el estado del día: yo leo y decido.'],
   },
@@ -248,31 +173,6 @@ const MINI_CASOS_CIERRE = [
   'Por eso parto siempre igual: primero escribimos lo que puede y no puede hacer, y después se enciende.',
 ];
 
-const CAMINOS: { estado: string; titulo: string; texto: string; cta: string; href: string; externo?: boolean }[] = [
-  {
-    estado: 'En vivo el mié 2 de diciembre',
-    titulo: 'Aprende a armarlo tú',
-    texto: 'Taller en vivo: armas tu asistente y lo conectas a un número de prueba, en 90 minutos. Mié 2 de diciembre, 17:00 de Chile. Inscripciones desde el jueves 26.',
-    cta: 'Únete a la lista',
-    href: '/lista?src=portada',
-  },
-  {
-    estado: 'En 5 negocios (30 días al 17 de noviembre)',
-    titulo: 'Úsalo listo',
-    texto: 'Fidelidapp, con agenda: te lo dejamos funcionando.',
-    cta: 'Conoce Fidelidapp',
-    href: 'https://fidelidapp.cl/?utm_source=villelab.com&utm_medium=home&utm_campaign=por-donde-partir',
-    externo: true,
-  },
-  {
-    estado: 'Lo uso a diario en mis dos negocios',
-    titulo: 'Que lo armemos contigo',
-    texto: 'Un asistente a medida para tu equipo, conectado a tus herramientas.',
-    cta: 'Revisa si es para ti',
-    href: '/diagnostic',
-  },
-];
-
 const NOTAS_BLOG = [
   {
     titulo: 'Le pedí a una IA que revisara su propia respuesta.',
@@ -281,27 +181,10 @@ const NOTAS_BLOG = [
   },
   {
     titulo: 'Qué puede hacer tu asistente sin preguntarte.',
-    texto: 'Lo que se deshace, lo hace solo. Lo que compromete plata, alcance o una fecha, me lo pregunta.',
+    texto: 'Lo que se deshace, lo hace solo. Lo que compromete plata, lo prometido o una fecha, me lo pregunta.',
     href: '/blog/agente-decide-solo-o-pregunta',
   },
 ];
-
-/*
- * 24-nov-2026 (tarde) · pedido de Álvaro: «está muy plano», falta su ayudante y una foto suya; y «todas las secciones son
- * cards, ir variando, poner imágenes de apoyo». Cada sección cambia de molde: hero con franja de cifras, historia con foto, texto +
- * lámina, filas, tarjetas (solo las tres ofertas, que sí se comparan), pasos en línea, lámina + lista, muro de logos, lista.
- * El ayudante aparece dos veces, en las láminas (problema y prueba); junto a las cifras va el dibujo de Álvaro solo. Textos de «Quién está detrás»: solo hechos
- * de ~/.claude/marca-alvaro/NARRATIVA-ALVARO.md (secciones 1 y 11). Imágenes propias: public/portada y public/blog/niveles.
- */
-const QUIEN = {
-  titulo: 'Quién está detrás',
-  lineas: [
-    'Soy Álvaro Villena, consultor de productos tecnológicos. Tengo un máster en innovación y emprendimiento y llevo 10 años en proyectos de desarrollo tecnológico.',
-    'Hago esto porque vi con un amigo cómo armar su propio ayudante le facilitó tremendamente la vida: se sacó de encima cosas que lo tenían agobiado, como responder Instagram y WhatsApp todo el rato.',
-    'Hoy uso la IA para el trabajo repetitivo de mis negocios, y te enseño cómo hacerlo.',
-  ],
-  cta: 'Conoce mi historia',
-};
 
 /*
  * 24-nov-2026 (16:42, Álvaro): «los heros y todas las secciones deben usar 100 vh […] el hero debe tener abajo los
@@ -309,12 +192,12 @@ const QUIEN = {
  * contenido; el hero incluye las cifras como franja inferior y achica letra y espacios en pantallas bajas antes que cortar.
  * La barra de navegación es fija (64 px, 80 px desde 768): el hero la descuenta con padding-top.
  */
-const CINTA = ['¿Respondes a mano lo mismo por WhatsApp?', 'Taller en vivo', 'miércoles 2 de diciembre', 'Anótate en la lista'];
-
 const PORTADA_CSS = `
 .pt-pantalla{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:4.5rem;padding-bottom:1.5rem}
-.pt-hero{padding-top:4rem}
-.pt-hero-main{min-height:calc(100vh - 4rem - var(--cinta,0px));min-height:calc(100svh - 4rem - var(--cinta,0px));padding-block:1.5rem}
+.pt-hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding-top:4rem}
+.pt-hero-main{flex:1 1 auto;padding-block:1.5rem}
+.pt-h1{font-size:2.375rem;line-height:1.12;margin-top:1rem}
+.pt-bajada{font-size:1.0625rem;line-height:1.45;margin-top:1rem}
 .pt-cinta{position:relative;z-index:1;display:block;flex:none;height:2.75rem;overflow:hidden;border-block:1px solid rgba(95,178,221,.35);background:rgba(18,52,78,.92);color:#fff;font-size:1rem;line-height:2.75rem;white-space:nowrap}
 .pt-cinta-pista{display:inline-flex;animation:pt-cinta 80s linear infinite;will-change:transform}
 .pt-cinta:hover .pt-cinta-pista,.pt-cinta:focus-visible .pt-cinta-pista{animation-play-state:paused}
@@ -332,34 +215,14 @@ const PORTADA_CSS = `
   .pt-cinta-item i{margin-inline:.5rem}
   .pt-cinta-item i:last-child{display:none}
 }
-.pt-h1{font-size:2.375rem;line-height:1.12;margin-top:1rem}
-.pt-bajada{font-size:1.0625rem;line-height:1.45;margin-top:1rem}
-.pt-cifras-caja{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
-.pt-cifras{padding-block:4.25rem 1rem}
-.pt-cifra{padding-block:.625rem}
-.pt-cifra strong{font-size:2rem;line-height:1.05}
-.pt-cifra span{font-size:1.25rem;line-height:1.25;margin-top:.25rem}
-.pt-nota{font-size:1rem;line-height:1.3;margin-top:.5rem}
-.pt-chibi-m{width:88px;flex:none}
 @media (min-width:768px){
   .pt-pantalla{padding-top:5.5rem}
-  .pt-hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding-top:5rem}
-  .pt-hero-main{flex:1 1 auto;min-height:0;padding-block:clamp(.5rem,2.2vh,2.5rem)}
-  .pt-cifras-caja{min-height:0;display:block}
+  .pt-hero{padding-top:5rem}
+  .pt-hero-main{padding-block:clamp(.5rem,2.2vh,2.5rem)}
   .pt-h1{font-size:clamp(2.25rem,7vh,4.25rem);line-height:1.1;margin-top:clamp(.75rem,2.2vh,1.5rem)}
   .pt-bajada{font-size:clamp(1rem,2.2vh,1.125rem);line-height:1.5;margin-top:clamp(.625rem,2vh,1.5rem)}
-  .pt-chibi-m{display:none}
-  .pt-chibi-d{margin-bottom:calc(-1 * clamp(.625rem,1.8vh,1.25rem))}
-  .pt-cifras{padding-block:clamp(.625rem,1.8vh,1.25rem)}
-  .pt-cifra{padding-block:0}
-  .pt-cifra strong{font-size:clamp(1.625rem,3.8vh,2.25rem)}
-  .pt-cifra span{font-size:1.0625rem;margin-top:.125rem}
-  .pt-nota{font-size:.8125rem;line-height:1.35;margin-top:clamp(.5rem,1.4vh,.875rem)}
 }
-@media (min-width:1024px){.pt-cifras{padding-right:max(1.5rem,calc(190px - (100vw - 1152px) / 2))}}
-@media (min-width:1024px) and (max-height:840px){.pt-panel{zoom:.8}}
-@media (min-width:1024px) and (max-height:760px){.pt-panel{zoom:.72}}
-@media (min-width:1024px) and (max-height:680px){.pt-panel{zoom:.66}}
+@media (min-width:1024px) and (max-height:680px){.pt-panel{zoom:.8}}
 `;
 
 /*
@@ -398,65 +261,6 @@ const iniciales = (n: string) => {
   return (p[0][0] + (p.length > 2 ? p[p.length - 2][0] : p[p.length - 1][0])).toUpperCase();
 };
 
-// Franja angosta con dos testimonios (`desde` = índice del primero). Altura según contenido.
-function FranjaTestimonios({ desde, enlace = false }: { desde: number; enlace?: boolean }) {
-  return (
-    <section aria-label="Testimonios" className="border-y border-white/10 bg-white/[0.03]">
-      <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-        <ul className="grid gap-5 md:grid-cols-2">
-          {TESTIMONIOS.slice(desde, desde + 2).map((x) => (
-            // Borde dorado igual en las ocho (17:46, Álvaro: «un dorado que combine con los colores de la marca»):
-            // degradado fino #E8C36A → #B8892E de 1,5 px con un brillo muy suave. El color propio queda solo en las iniciales.
-            <li key={x.nombre} className="rounded-3xl bg-[linear-gradient(135deg,#E8C36A_0%,#B8892E_50%,#E8C36A_100%)] p-[1.5px] shadow-[0_0_28px_-14px_rgba(232,195,106,0.6)]">
-              <figure className="flex h-full flex-col rounded-[calc(1.5rem-1.5px)] bg-[#070b18] p-6">
-                <Quote className="h-7 w-7 text-[#E8C36A]" aria-hidden />
-                <blockquote className="mt-3 flex-1 text-lg leading-snug text-slate-100">«{x.cita}»</blockquote>
-                <figcaption className="mt-5 flex items-center gap-3">
-                  {x.tipo === 'cliente' ? (
-                    <>
-                      {/* Pastilla blanca del mismo tamaño para todos: los logos van con sus colores, sin retocar. */}
-                      <span className="flex h-14 w-28 shrink-0 items-center justify-center rounded-xl bg-white p-1.5">
-                        {x.logo ? (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img src={x.logo.src} alt={`Logo de ${x.nombre}`} width={x.logo.w} height={x.logo.h} loading="lazy" decoding="async" className="max-h-full w-auto max-w-full object-contain" />
-                        ) : (
-                          <span className="text-center text-xs font-semibold leading-tight text-[#0f172a]">{x.nombre}</span>
-                        )}
-                      </span>
-                      <span className="min-w-0 text-base font-semibold leading-tight text-white">{x.nombre}</span>
-                    </>
-                  ) : (
-                    <>
-                      <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full text-base font-bold text-[#0f172a]" style={{ background: x.color }} aria-hidden>
-                        {iniciales(x.nombre)}
-                      </span>
-                      <span className="min-w-0 text-base font-semibold leading-tight text-white">
-                        {x.nombre}
-                        <span className="mt-0.5 block text-sm font-normal leading-snug text-slate-300">{x.cargo}</span>
-                        <span className="mt-0.5 block text-sm font-normal leading-snug text-slate-400">Recomendación en LinkedIn, 2019</span>
-                      </span>
-                    </>
-                  )}
-                </figcaption>
-              </figure>
-            </li>
-          ))}
-        </ul>
-        {enlace ? (
-          <a
-            href={LINKEDIN_RECOMENDACIONES}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-4 inline-flex min-h-[48px] items-center gap-2 text-base font-semibold text-[#5fb2dd] underline underline-offset-4 hover:text-white"
-          >
-            Ver las recomendaciones en LinkedIn <ArrowRight className="h-5 w-5" aria-hidden />
-          </a>
-        ) : null}
-      </div>
-    </section>
-  );
-}
-
 // Lámina propia (dibujo de Álvaro y su ayudante), en marco claro como en el blog.
 function Lamina({ src, alt, className = '' }: { src: string; alt: string; className?: string }) {
   return (
@@ -491,34 +295,7 @@ function Kicker({ children }: { children: React.ReactNode }) {
   return <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">{children}</p>;
 }
 
-/*
- * Botones del hero en español (24-nov-2026 18:03–18:05, Álvaro): el destacado es «Pruébalo en vivo» y abre AHÍ MISMO el
- * chat del sitio («ni siquiera que abra un WhatsApp, que abra ahí mismo una ventana»): dispara EVENTO_ABRIR_CHAT y
- * components/productos/ChatChibi.tsx abre el panel con foco en el campo de texto. El otro, «Revisa si esto es para ti»,
- * lleva al flujo de 3 preguntas (/diagnostic → /agendar). La palabra «diagnóstico» ya no se usa en los llamados de la
- * portada. Medición: cta_click «pruebalo_en_vivo» con origen `hero-pruebalo` (la registra el chat al abrirse).
- */
-function CtasHero() {
-  return (
-    <>
-      <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap md:mt-[clamp(1rem,3.4vh,2.5rem)]">
-        <button
-          type="button"
-          onClick={() => window.dispatchEvent(new CustomEvent(EVENTO_ABRIR_CHAT, { detail: { origen: 'hero-pruebalo' } }))}
-          data-track-location="hero-pruebalo"
-          className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-rosa px-6 text-lg font-bold text-[#0f172a] hover:bg-[#ff5c9f]"
-        >
-          <MessageCircle className="h-5 w-5" aria-hidden /> Pruébalo en vivo
-        </button>
-        <Link href="/diagnostic" className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/25 px-6 text-base text-slate-100 hover:border-white/50 sm:min-h-[52px]">
-          Revisa si esto es para ti <ArrowRight className="h-4 w-4" aria-hidden />
-        </Link>
-      </div>
-    </>
-  );
-}
-
-function Ctas({ c, catalogo = true, hero = false }: { c: (typeof COPY)['es']; catalogo?: boolean; hero?: boolean }) {
+function Ctas({ c, catalogo = true, hero = false }: { c: (typeof COPY)['en']; catalogo?: boolean; hero?: boolean }) {
   return (
     <div className={hero ? 'mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap md:mt-[clamp(.75rem,2.4vh,2rem)]' : 'mt-5 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap'}>
       <Link href="/diagnostic" className={`inline-flex items-center justify-center gap-2 rounded-full bg-rosa font-bold text-[#0f172a] hover:bg-[#ff5c9f] min-h-[52px] px-6 text-lg`}>
@@ -578,121 +355,596 @@ function Pregunta({ q, a }: { q: string; a: string }) {
   );
 }
 
+/*
+ * ===== PORTADA EN ESPAÑOL (24-nov-2026, décima ronda) =====
+ * Álvaro (WhatsApp 18:15): «Aplica todas las sugerencias de Rodrigo». Informe:
+ * ~/.claude/marca-alvaro/planes/rodrigo-lee-portada-2026-11-24.md (Rodrigo = cliente ideal: dueño de oficina chica, 45–50 años,
+ * sin formación técnica, lee en el celular con lentes). Criterios:
+ *  - «asistente» o «ayudante», nunca «agente»; «tu oficina» o «tu negocio», nunca «tu equipo»; sin jerga (implementación,
+ *    licencia, demo, permisos por rol, alcance, operación).
+ *  - Mandan los pedidos más recientes de Álvaro: hero solo con título y los dos botones que él definió; cinta del taller;
+ *    Toptal con sus tres logos en «Prueba»; título de «Prueba» aprobado por él.
+ *  - Arriba va lo que da confianza: historia del amigo, testimonio de la Dra. Oyarzún y la regla del freno.
+ *  - Un solo bloque de caminos con precio. «CTO fraccional» sale de la portada (sigue en /catalogo y en el pie).
+ *  - Logos de empresas grandes y recomendaciones de LinkedIn (2019) bajan juntos al final, compactos.
+ *  - Sin cifras ni afirmaciones nuevas: todo sale de lo que la página y NARRATIVA-ALVARO.md ya decían.
+ * La versión en inglés (HomeContent, más abajo) no cambia.
+ */
+const ES = {
+  kicker: 'Ordeno la atención de clientes y los seguimientos de tu negocio',
+  titulo: '¿Respondes a mano lo mismo todos los días?',
+  cinta: ['Taller en vivo', 'miércoles 2 de diciembre', 'Arma tu asistente paso a paso', 'Anótate en la lista'],
+  quien: {
+    titulo: 'Hola, soy Álvaro. Esto partió con un amigo agobiado.',
+    lineas: [
+      'Vi con un amigo cómo armar su propio ayudante le facilitó tremendamente la vida: se sacó de encima cosas que lo tenían agobiado, como responder Instagram y WhatsApp todo el rato.',
+      'Hoy uso la IA para el trabajo repetitivo de mis negocios, y te enseño cómo hacerlo.',
+    ],
+    curriculum: 'Consultor de productos tecnológicos · máster en innovación y emprendimiento · 10 años en proyectos de desarrollo tecnológico.',
+    cta: 'Conoce mi historia',
+  },
+  freno: {
+    titulo: 'Tú mandas. El asistente pregunta antes.',
+    texto: 'Nada que comprometa plata, lo prometido o una fecha sale sin que una persona diga que sí.',
+  },
+  cifrasTitulo: 'Lo que pasa en mis negocios',
+  problema: {
+    titulo: '¿Te suena?',
+    lineas: [
+      'Respondes lo mismo por WhatsApp y por correo, todos los días.',
+      'Las propuestas y los seguimientos se arman a mano, uno por uno.',
+      'Probaste ChatGPT: conversa, pero no conoce tu negocio ni hace el trabajo.',
+    ],
+  },
+  dia: {
+    titulo: 'Así se ve un día con tu asistente',
+    bajada: 'Un ejemplo, con cuatro tareas de oficina.',
+    colListo: 'Te lo deja listo',
+    colTu: 'Tú',
+    // Las cuatro tareas son las del panel del hero. Solo lo que la página ya afirmaba: deja las respuestas escritas, arma
+    // propuestas con la lista de precios, hace seguimiento, prepara reportes; lo que compromete plata o una fecha, lo pregunta.
+    tareas: [
+      { icon: Inbox, tarea: 'Correo de un cliente', nota: 'Pregunta por plazos', listo: 'La respuesta escrita.', tu: 'La revisas y la envías: una fecha no sale sin tu sí.' },
+      { icon: FileText, tarea: 'Propuesta por armar', nota: 'De la reunión de ayer', listo: 'La propuesta armada con tu lista de precios.', tu: 'La apruebas antes de que salga, porque compromete plata.' },
+      { icon: Clock, tarea: 'Seguimiento pendiente', nota: 'Lleva días sin respuesta', listo: 'El aviso de a quién hay que volver a escribirle, con el mensaje escrito.', tu: 'Decides si sale.' },
+      { icon: BarChart3, tarea: 'Reporte semanal', nota: 'Para el lunes', listo: 'El reporte preparado.', tu: 'Lo lees y decides.' },
+    ],
+  },
+  caminos: {
+    titulo: 'Tres maneras de partir. Elige la tuya.',
+    paraQuien: 'Para oficinas y negocios chicos que responden lo mismo todos los días.',
+    pasosTitulo: 'Si te lo armamos nosotros, partimos así',
+    pasos: [
+      { n: '01', titulo: 'Conversamos 30 minutos', texto: 'Sin costo. Vemos qué se repite en tu oficina y con qué asistente partir.' },
+      { n: '02', titulo: 'Lo armamos contigo', texto: `Desde ${uf(PRECIOS_AGENTES.implementacionUF)}. Trabaja con lo que ya usas y cada persona ve solo lo que le corresponde. Cada uno termina usándolo en una tarea de verdad.` },
+      { n: '03', titulo: 'Te acompañamos todos los meses', texto: `Desde ${uf(PRECIOS_AGENTES.mantenimientoUF)} al mes. Lo mantenemos, le sumamos tareas y lo mejoramos.` },
+    ],
+  },
+  prueba: {
+    kicker: 'Por qué creernos',
+    titulo: 'Es el mismo método con el que trabajo todos los días.',
+    bajada: 'En Ewaffle, en Fidelidapp y en los proyectos que dirijo. No te vendemos una muestra: te armamos lo mismo que usamos nosotros.',
+    autor: 'Lo dirige Álvaro Villena · 10 años en proyectos de desarrollo tecnológico.',
+  },
+  respaldo: {
+    kicker: 'Con quién he trabajado',
+    titulo: 'También he dirigido proyectos para empresas grandes',
+    bajada: 'Y hoy lo aplico en negocios chicos como los de arriba.',
+    grupos: ['Grandes corporaciones', 'Con Ewaffle, mi empresa de cursos en línea para empresas', 'Empresas medianas y startups', 'Mis propios negocios'],
+    colegas: 'Lo que dicen colegas con los que trabajé',
+  },
+  faqKicker: 'Preguntas',
+  faqTitulo: 'Lo que todos preguntan',
+  final: {
+    titulo: 'Partamos por entender tu oficina, no por venderte nada.',
+    bajada: 'En 30 minutos vemos qué se repite y si un asistente tiene sentido. Si no lo tiene, te lo decimos.',
+  },
+};
+
+type Camino = { estado: string; titulo: string; texto: string; precio?: string; nota?: string; cta: string; href: string; externo?: boolean; destacado?: boolean };
+const CAMINOS: Camino[] = [
+  {
+    estado: 'En vivo el miércoles 2 de diciembre',
+    titulo: 'Aprende a armarlo tú',
+    texto: 'Taller en vivo: armas tu asistente y lo pruebas en un WhatsApp de ensayo, que no es el tuyo. Son 90 minutos, a las 17:00 de Chile.',
+    cta: 'Anótate en la lista',
+    href: '/lista?src=portada',
+  },
+  {
+    estado: 'En 5 negocios, medido en 30 días al 17 de noviembre',
+    titulo: 'Úsalo ya armado',
+    texto: 'Fidelidapp: un asistente ya armado que responde por WhatsApp con lo que tú le enseñas. Te lo dejamos funcionando.',
+    cta: 'Conoce Fidelidapp',
+    href: 'https://fidelidapp.cl/?utm_source=villelab.com&utm_medium=home&utm_campaign=por-donde-partir',
+    externo: true,
+  },
+  {
+    estado: 'Lo uso a diario en mis dos negocios',
+    titulo: 'Te lo armamos nosotros',
+    texto: 'Un asistente a medida para tu oficina, que trabaja con lo que ya usas.',
+    precio: `Armado desde ${uf(PRECIOS_AGENTES.implementacionUF)} + acompañamiento desde ${uf(PRECIOS_AGENTES.mantenimientoUF)} al mes`,
+    nota: `${uf(PRECIOS_AGENTES.mantenimientoUF)} al mes si ya pagas tu programa de IA (Claude), o ${uf(PRECIOS_AGENTES.mantenimientoConLicenciaUF)} al mes con el programa incluido. La primera conversación, de 30 minutos, no tiene costo.`,
+    cta: 'Revisa si es para ti',
+    href: '/diagnostic',
+    destacado: true,
+  },
+];
+
+const abrirChat = (origen: string) => window.dispatchEvent(new CustomEvent(EVENTO_ABRIR_CHAT, { detail: { origen } }));
+
+// Tarjeta única de testimonio: borde dorado fino (17:46, Álvaro: «un dorado que combine con los colores de la marca»),
+// cita y fila de identificación. Clientes: pastilla blanca con su logo, sin retocar. Colegas: iniciales + procedencia.
+function TarjetaTestimonio({ nombre, compacta = false }: { nombre: string; compacta?: boolean }) {
+  const x = TESTIMONIOS.find((t) => t.nombre === nombre);
+  if (!x) return null;
+  return (
+    <div className="h-full rounded-3xl bg-[linear-gradient(135deg,#E8C36A_0%,#B8892E_50%,#E8C36A_100%)] p-[1.5px] shadow-[0_0_28px_-14px_rgba(232,195,106,0.6)]">
+      <figure className={`flex h-full flex-col rounded-[calc(1.5rem-1.5px)] bg-[#070b18] ${compacta ? 'p-5' : 'p-6'}`}>
+        <Quote className={compacta ? 'h-5 w-5 text-[#E8C36A]' : 'h-7 w-7 text-[#E8C36A]'} aria-hidden />
+        <blockquote className={`flex-1 leading-snug text-slate-100 ${compacta ? 'mt-2 text-base' : 'mt-3 text-lg'}`}>«{x.cita}»</blockquote>
+        <figcaption className={`flex items-center gap-3 ${compacta ? 'mt-3' : 'mt-5'}`}>
+          {x.tipo === 'cliente' ? (
+            <>
+              <span className="flex h-14 w-28 shrink-0 items-center justify-center rounded-xl bg-white p-1.5">
+                {x.logo ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={x.logo.src} alt={`Logo de ${x.nombre}`} width={x.logo.w} height={x.logo.h} loading="lazy" decoding="async" className="max-h-full w-auto max-w-full object-contain" />
+                ) : (
+                  <span className="text-center text-sm font-semibold leading-tight text-[#0f172a]">{x.nombre}</span>
+                )}
+              </span>
+              <span className="min-w-0 text-base font-semibold leading-tight text-white">{x.nombre}</span>
+            </>
+          ) : (
+            <>
+              <span className={`flex shrink-0 items-center justify-center rounded-full font-bold text-[#0f172a] ${compacta ? 'h-12 w-12 text-base' : 'h-14 w-14 text-base'}`} style={{ background: x.color }} aria-hidden>
+                {iniciales(x.nombre)}
+              </span>
+              <span className="min-w-0 text-base font-semibold leading-tight text-white">
+                {x.nombre}
+                <span className="mt-0.5 block text-base font-normal leading-snug text-slate-300">{x.cargo}</span>
+                <span className="block text-base font-normal leading-snug text-slate-400">Recomendación en LinkedIn, 2019</span>
+              </span>
+            </>
+          )}
+        </figcaption>
+      </figure>
+    </div>
+  );
+}
+
+// Franja angosta con testimonios de clientes, entre secciones. Altura según contenido (exenta de la regla de una pantalla).
+function FranjaTestimonios({ nombres }: { nombres: string[] }) {
+  return (
+    <section aria-label="Testimonios" className="border-y border-white/10 bg-white/[0.03]">
+      <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+        <ul className="grid gap-5 md:grid-cols-2">
+          {nombres.map((n) => (
+            <li key={n}>
+              <TarjetaTestimonio nombre={n} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+// Botones del hero (24-nov-2026 18:03–18:13, Álvaro): el destacado, «Pruébalo en vivo», abre ahí mismo el chat del sitio
+// como modal (EVENTO_ABRIR_CHAT → components/productos/ChatChibi.tsx); el otro lleva al flujo de 3 preguntas
+// (/diagnostic → /agendar). Medición: cta_click «pruebalo_en_vivo» con origen `hero-pruebalo` (la registra el chat al abrirse).
+function CtasHero() {
+  return (
+    <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap md:mt-[clamp(1rem,3.4vh,2.5rem)]">
+      <button
+        type="button"
+        onClick={() => abrirChat('hero-pruebalo')}
+        data-track-location="hero-pruebalo"
+        className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-rosa px-6 text-lg font-bold text-[#0f172a] hover:bg-[#ff5c9f]"
+      >
+        <MessageCircle className="h-5 w-5" aria-hidden /> Pruébalo en vivo
+      </button>
+      <Link href="/diagnostic" className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/25 px-6 text-base text-slate-100 hover:border-white/50 sm:min-h-[52px]">
+        Revisa si esto es para ti <ArrowRight className="h-4 w-4" aria-hidden />
+      </Link>
+    </div>
+  );
+}
+
+// Etiqueta de sección en letra legible (la mono de 12 px casi no se lee con lentes).
+function Etiqueta({ children }: { children: React.ReactNode }) {
+  return <p className="text-base font-semibold text-[#5fb2dd]">{children}</p>;
+}
+
+function LogoChico({ c }: { c: Cliente }) {
+  return (
+    <li className="flex min-h-[3.5rem] items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] px-2 py-1 text-center" title={c.nombre}>
+      {c.logo ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={c.logo} alt={c.nombre} loading="lazy" className={`max-h-7 max-w-full object-contain ${c.color ? '' : 'opacity-80 brightness-0 invert'}`} />
+      ) : (
+        <span className="text-base font-medium leading-tight text-slate-200">{c.nombre}</span>
+      )}
+    </li>
+  );
+}
+
+function PortadaEs({ jooycar }: { jooycar?: { quote: string; name: string; company: string } }) {
+  const enlaceCamino = 'mt-5 inline-flex min-h-[48px] items-center gap-2 text-lg font-semibold text-white underline decoration-[#5fb2dd] underline-offset-4 hover:text-[#5fb2dd]';
+  return (
+    <main className="relative w-full overflow-x-hidden bg-slate-950" id="home" aria-label="Contenido principal">
+      <style dangerouslySetInnerHTML={{ __html: PORTADA_CSS }} />
+
+      {/* 1 · Hero: cinta del taller bajo el menú, una pregunta, dos botones y el panel. Mide una pantalla. */}
+      <section className="pt-hero relative isolate overflow-hidden" data-hero>
+        <HeroFondo />
+        {/* Cinta a todo el ancho (18:13, Álvaro: «un banner rotando abajo del menú»). Lenta, se detiene con el mouse o el
+            foco, y con prefers-reduced-motion queda fija y centrada. */}
+        <Link href="/lista?src=portada-cinta" aria-label={ES.cinta.join(' · ')} className="pt-cinta">
+          <span className="pt-cinta-pista" aria-hidden>
+            {[0, 1].map((g) => (
+              <span key={g} className="pt-cinta-grupo">
+                {[0, 1, 2].map((r) => (
+                  <span key={r} className="pt-cinta-item">
+                    <strong>{ES.cinta[0]}</strong>
+                    <i>·</i>
+                    {ES.cinta[1]}
+                    <i>·</i>
+                    {ES.cinta[2]}
+                    <i>·</i>
+                    <u>{ES.cinta[3]}</u> <ArrowRight className="inline h-4 w-4" />
+                    <i>·</i>
+                  </span>
+                ))}
+              </span>
+            ))}
+          </span>
+        </Link>
+        <div className="pt-hero-main mx-auto grid w-full max-w-6xl content-center gap-8 px-4 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-10">
+          <div className="min-w-0">
+            <p className="max-w-xl text-base font-medium leading-snug text-[#5fb2dd] sm:text-lg">{ES.kicker}</p>
+            <h1 className="pt-h1 max-w-4xl font-serif text-white">{ES.titulo}</h1>
+            <CtasHero />
+          </div>
+          <div className="hidden min-w-0 justify-end lg:flex">
+            <div className="pt-panel flex w-full min-w-0 justify-end">
+              <AgenteTrabajando lang="es" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2 · Lo que da confianza, en la segunda pantalla: la historia del amigo, una clienta y la regla del freno. */}
+      <section id="quien" aria-labelledby="quien-titulo" className="pt-pantalla mx-auto w-full max-w-6xl px-4 sm:px-6">
+        <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
+          <div className="min-w-0">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/portada/alvaro.webp" alt="Álvaro Villena" width={640} height={640} loading="lazy" decoding="async" className="h-24 w-24 shrink-0 rounded-2xl border border-white/10 object-cover sm:h-28 sm:w-28" />
+              <h2 id="quien-titulo" className="font-serif text-3xl leading-tight text-white sm:text-4xl">{ES.quien.titulo}</h2>
+            </div>
+            {ES.quien.lineas.map((l, i) => (
+              <p key={l} className={`max-w-2xl text-lg leading-snug ${i === 0 ? 'mt-5 text-white' : 'mt-3 text-slate-200'}`}>
+                {l}
+              </p>
+            ))}
+            <p className="mt-4 max-w-2xl text-base leading-snug text-slate-400">{ES.quien.curriculum}</p>
+            <Link href="/sobre-mi" className="mt-1 inline-flex min-h-[48px] items-center gap-2 text-lg font-semibold text-[#5fb2dd] underline underline-offset-4 hover:text-white">
+              {ES.quien.cta} <ArrowRight className="h-5 w-5" aria-hidden />
+            </Link>
+          </div>
+          <div className="grid min-w-0 gap-5">
+            <TarjetaTestimonio nombre="Dra. Oyarzún" />
+            <div className="flex items-start gap-4 rounded-3xl border border-emerald-500/40 bg-emerald-500/[0.08] p-5 sm:p-6">
+              <Shield className="mt-1 h-7 w-7 shrink-0 text-emerald-300" aria-hidden />
+              <div className="min-w-0">
+                <h3 className="text-xl font-semibold leading-snug text-white">{ES.freno.titulo}</h3>
+                <p className="mt-2 text-lg leading-snug text-emerald-100">{ES.freno.texto}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3 · Cifras propias: tres títulos cortos y todos sus límites en la nota. Las presenta el dibujo de Álvaro. */}
+      <section id="cifras" aria-labelledby="cifras-titulo" className="pt-pantalla mx-auto w-full max-w-6xl px-4 sm:px-6">
+        <div className="flex items-end gap-4">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/portada/alvaro-chibi.webp" alt="Álvaro" width={290} height={346} loading="lazy" decoding="async" className="h-auto w-[72px] shrink-0 [filter:drop-shadow(0_0_1.5px_rgba(255,255,255,0.65))] sm:w-[112px]" />
+          <h2 id="cifras-titulo" className="pb-2 font-serif text-2xl leading-tight text-white sm:text-4xl">{ES.cifrasTitulo}</h2>
+        </div>
+        <ul className="mt-3 grid divide-y divide-white/10 border-y border-white/10 md:mt-8 md:grid-cols-3 md:divide-x md:divide-y-0">
+          {CIFRAS.map((x) => (
+            <li key={x.cifra} className="py-3 md:px-8 md:py-6 md:first:pl-0 md:last:pr-0">
+              <strong className="block font-serif text-[1.875rem] font-normal leading-[1.05] text-white md:text-[2.75rem]">{x.cifra}</strong>
+              <span className="mt-1 block text-xl font-semibold leading-tight text-slate-100 md:mt-2 md:text-2xl">{x.resto}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-3 max-w-4xl text-base leading-[1.3] text-slate-400 md:mt-6">{CIFRAS_NOTA}</p>
+      </section>
+
+      {/* 4 · El problema, en tres líneas y en segunda persona */}
+      <section className="pt-pantalla mx-auto w-full max-w-6xl px-4 sm:px-6">
+        <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
+          <div className="min-w-0">
+            <h2 className="font-serif text-4xl text-white sm:text-5xl">{ES.problema.titulo}</h2>
+            <ul className="mt-8 space-y-5 border-l-2 border-rosa/60 pl-5">
+              {ES.problema.lineas.map((p) => (
+                <li key={p} className="text-xl leading-snug text-slate-100">
+                  {p}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <Lamina src="/blog/niveles/cierre.webp" alt="Álvaro y su ayudante frente a una pregunta" className="mx-auto w-full max-w-md lg:max-w-none" />
+        </div>
+      </section>
+
+      <FranjaTestimonios nombres={['SAT Car Wash', 'Coppelia']} />
+
+      {/* 5 · Un día de oficina de ejemplo: las cuatro tareas del panel del hero */}
+      <section id="un-dia" aria-labelledby="dia-titulo" className="pt-pantalla mx-auto w-full max-w-6xl px-4 sm:px-6">
+        <h2 id="dia-titulo" className="font-serif text-3xl text-white sm:text-4xl">{ES.dia.titulo}</h2>
+        <p className="mt-2 text-lg text-slate-300">{ES.dia.bajada}</p>
+        <ul className="mt-6 divide-y divide-white/10 border-y border-white/10">
+          {ES.dia.tareas.map((x) => {
+            const Icon = x.icon;
+            return (
+              <li key={x.tarea} className="grid gap-x-8 gap-y-3 py-5 md:grid-cols-[16rem_1fr_1fr] md:items-start">
+                <div className="flex items-start gap-3">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/[0.06] text-[#5fb2dd]">
+                    <Icon className="h-5 w-5" aria-hidden />
+                  </span>
+                  <div className="min-w-0">
+                    <h3 className="text-xl font-semibold leading-tight text-white">{x.tarea}</h3>
+                    <p className="mt-0.5 text-base text-slate-400">{x.nota}</p>
+                  </div>
+                </div>
+                <p className="text-lg leading-snug text-slate-100">
+                  <span className="block text-base font-semibold text-[#5fb2dd]">{ES.dia.colListo}</span>
+                  {x.listo}
+                </p>
+                <p className="text-lg leading-snug text-slate-100">
+                  <span className="block text-base font-semibold text-emerald-300">{ES.dia.colTu}</span>
+                  {x.tu}
+                </p>
+              </li>
+            );
+          })}
+        </ul>
+        <div className="mt-6 max-w-3xl">
+          <TarjetaTestimonio nombre="LPEM Producciones" compacta />
+        </div>
+      </section>
+
+      {/* 6 · Un solo bloque de caminos, con precio donde lo hay. Tarjetas: aquí sí se comparan tres opciones parejas. */}
+      <section id="por-donde-partir" aria-labelledby="caminos-titulo" className="pt-pantalla mx-auto w-full max-w-6xl px-4 sm:px-6">
+        <h2 id="caminos-titulo" className="font-serif text-3xl text-white sm:text-4xl">{ES.caminos.titulo}</h2>
+        <p className="mt-2 text-lg text-slate-300">{ES.caminos.paraQuien}</p>
+        <div className="mt-5 grid gap-5 md:grid-cols-3">
+          {CAMINOS.map((x) => (
+            <article key={x.titulo} className={`flex flex-col rounded-3xl border p-6 ${x.destacado ? 'border-[#5fb2dd]/60 bg-[#5fb2dd]/[0.08]' : 'border-white/10 bg-white/[0.02]'}`}>
+              <p className="text-base font-semibold leading-snug text-[#5fb2dd]">{x.estado}</p>
+              <h3 className="mt-3 text-2xl text-white">{x.titulo}</h3>
+              <p className="mt-3 flex-1 text-lg leading-snug text-slate-200">{x.texto}</p>
+              {x.precio ? <p className="mt-4 text-lg font-semibold leading-snug text-white">{x.precio}</p> : null}
+              {x.nota ? <p className="mt-2 text-base leading-snug text-slate-300">{x.nota}</p> : null}
+              {x.externo ? (
+                <a href={x.href} target="_blank" rel="noopener noreferrer" className={enlaceCamino}>
+                  {x.cta} <ArrowRight className="h-5 w-5" aria-hidden />
+                </a>
+              ) : (
+                <Link href={x.href} className={enlaceCamino}>
+                  {x.cta} <ArrowRight className="h-5 w-5" aria-hidden />
+                </Link>
+              )}
+            </article>
+          ))}
+        </div>
+        <div className="mt-6 border-t border-white/10 pt-5">
+          <h3 className="text-xl text-white">{ES.caminos.pasosTitulo}</h3>
+          <Pasos pasos={ES.caminos.pasos} />
+        </div>
+        <p className="mt-3 text-base text-slate-400">{NOTA_IVA.es}</p>
+      </section>
+
+      {/* 7 · Prueba: lámina a un lado; Ewaffle, Fidelidapp y Toptal al otro */}
+      <section id="prueba" className="pt-pantalla mx-auto w-full max-w-6xl px-4 sm:px-6">
+        <div className="text-center">
+          <Etiqueta>{ES.prueba.kicker}</Etiqueta>
+          <h2 className="mx-auto mt-3 font-serif text-3xl text-white sm:text-4xl">{ES.prueba.titulo}</h2>
+          <p className="mx-auto mt-3 max-w-3xl text-lg leading-snug text-slate-300">{ES.prueba.bajada}</p>
+        </div>
+        <div className="mx-auto mt-8 grid w-full max-w-5xl items-center gap-8 lg:grid-cols-2 lg:gap-14">
+          <Lamina src="/blog/niveles/avanzado.webp" alt="Álvaro revisa con lápiz un borrador que le dejó su ayudante" className="mx-auto w-full max-w-md lg:max-w-[min(100%,52vh)]" />
+          <ul id="mini-casos" className="min-w-0 divide-y divide-white/10 border-y border-white/10">
+            {MINI_CASOS.slice(0, 2).map((m) => (
+              <li key={m.nombre} className="py-5">
+                <h3 className="flex min-h-[28px] items-center gap-3 text-xl font-semibold text-white">
+                  {m.logo ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={m.logo} alt="" loading="lazy" className="h-6 w-auto max-w-[96px] object-contain opacity-90 brightness-0 invert" />
+                  ) : null}
+                  {m.nombre}
+                </h3>
+                <ul className="mt-2 space-y-1.5">
+                  {m.lineas.map((l) => (
+                    <li key={l} className="text-[1.0625rem] leading-snug text-slate-200">
+                      {l}
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+            <li className="py-5">
+              <h3 className="flex min-h-[28px] items-center text-xl font-semibold text-white">{TOPTAL.nombre}</h3>
+              {TOPTAL.lineas.map((l) => (
+                <p key={l} className="mt-2 text-[1.0625rem] leading-snug text-slate-200">
+                  {l}
+                </p>
+              ))}
+              <ul className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2">
+                {TOPTAL_CLIENTES.map((x) => (
+                  <li key={x.nombre} className="flex h-8 items-center">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={x.logo} alt={x.nombre} loading="lazy" className="max-h-7 w-auto max-w-[120px] object-contain opacity-80 brightness-0 invert" />
+                  </li>
+                ))}
+              </ul>
+            </li>
+          </ul>
+        </div>
+        <p className="mt-6 text-center text-base text-slate-400 lg:text-sm">{ES.prueba.autor}</p>
+      </section>
+
+      {/* 8 · Lo que me costó aprender: tres momentos en fila y el cierre como remate */}
+      <section id="lo-que-me-costo" aria-labelledby="costo-titulo" className="pt-pantalla mx-auto w-full max-w-6xl px-4 sm:px-6">
+        <h2 id="costo-titulo" className="font-serif text-3xl text-white sm:text-4xl">{MINI_CASOS[2].nombre}</h2>
+        <ol className="mt-8 grid gap-6 md:grid-cols-3 md:gap-8">
+          {MINI_CASOS[2].lineas.map((l, i) => (
+            <li key={l} className="border-t-2 pt-4" style={{ borderColor: ['#cbd5e1', '#5fb2dd', '#ff8fbd'][i] }}>
+              <span className="block font-serif text-4xl leading-none" style={{ color: ['#cbd5e1', '#5fb2dd', '#ff8fbd'][i] }} aria-hidden>
+                {i + 1}
+              </span>
+              <p className="mt-3 text-lg leading-snug text-slate-100">{l}</p>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-10 rounded-3xl border border-white/10 bg-white/[0.04] p-6 sm:p-8">
+          {MINI_CASOS_CIERRE.map((l, i) => (
+            <p key={l} className={`font-serif text-xl leading-snug text-white sm:text-2xl ${i ? 'mt-3' : ''}`}>
+              {l}
+            </p>
+          ))}
+        </div>
+      </section>
+
+      {/* 9 · Cómo lo hago yo: dos notas del blog */}
+      <section id="como-lo-hago" className="pt-pantalla mx-auto w-full max-w-6xl px-4 sm:px-6">
+        <div className="grid gap-6 lg:grid-cols-[0.6fr_1.4fr] lg:gap-14">
+          <h2 className="font-serif text-3xl text-white sm:text-4xl">Cómo lo hago yo</h2>
+          <ul className="divide-y divide-white/10 border-y border-white/10">
+            {NOTAS_BLOG.map((n) => (
+              <li key={n.href}>
+                <Link href={n.href} className="group block py-6">
+                  <h3 className="text-2xl leading-snug text-white group-hover:text-[#5fb2dd]">{n.titulo}</h3>
+                  <p className="mt-2 max-w-2xl text-lg leading-snug text-slate-200">{n.texto}</p>
+                  <span className="mt-2 inline-flex min-h-[44px] items-center gap-2 text-lg font-semibold text-[#5fb2dd] group-hover:text-white">
+                    Leer la nota <ArrowRight className="h-5 w-5" aria-hidden />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* 10 · Respaldo, al final y compacto: empresas grandes y recomendaciones de colegas (LinkedIn, 2019) */}
+      <section id="respaldo" aria-labelledby="respaldo-titulo" className="pt-pantalla mx-auto w-full max-w-6xl px-4 sm:px-6">
+        <Etiqueta>{ES.respaldo.kicker}</Etiqueta>
+        <h2 id="respaldo-titulo" className="mt-3 max-w-3xl font-serif text-3xl text-white sm:text-4xl">{ES.respaldo.titulo}</h2>
+        <p className="mt-2 text-lg text-slate-300">{ES.respaldo.bajada}</p>
+        <div className="mt-6 grid gap-x-10 gap-y-5 lg:grid-cols-2">
+          {[CORPORACIONES, CORPORACIONES_EWAFFLE, MEDIANAS, PROPIOS].map((grupo, i) => (
+            <div key={ES.respaldo.grupos[i]} className="min-w-0">
+              <h3 className="text-base font-semibold text-slate-300">{ES.respaldo.grupos[i]}</h3>
+              <ul className="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-4">
+                {grupo.map((x) => (
+                  <LogoChico key={x.nombre} c={x} />
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <h3 className="mt-10 text-xl text-white">{ES.respaldo.colegas}</h3>
+        <ul className="mt-4 grid gap-4 md:grid-cols-2">
+          {TESTIMONIOS.filter((x) => x.tipo === 'colega').map((x) => (
+            <li key={x.nombre}>
+              <TarjetaTestimonio nombre={x.nombre} compacta />
+            </li>
+          ))}
+        </ul>
+        {jooycar ? (
+          <figure className="mt-4 rounded-3xl border border-white/10 bg-white/[0.02] p-5">
+            <blockquote className="text-base leading-snug text-slate-200">«{jooycar.quote}»</blockquote>
+            <figcaption className="mt-2 text-base text-slate-400">
+              {jooycar.name} · {jooycar.company}
+            </figcaption>
+          </figure>
+        ) : null}
+        <a
+          href={LINKEDIN_RECOMENDACIONES}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-3 inline-flex min-h-[48px] items-center gap-2 text-base font-semibold text-[#5fb2dd] underline underline-offset-4 hover:text-white"
+        >
+          Ver las recomendaciones en LinkedIn <ArrowRight className="h-5 w-5" aria-hidden />
+        </a>
+      </section>
+
+      {/* 11 · Preguntas (mismo texto que el JSON-LD: lib/faq.ts) */}
+      <section className="pt-pantalla mx-auto w-full max-w-3xl px-4 sm:px-6">
+        <Etiqueta>{ES.faqKicker}</Etiqueta>
+        <h2 className="mt-3 font-serif text-3xl text-white sm:text-4xl">{ES.faqTitulo}</h2>
+        <div className="mt-8 border-t border-white/10">
+          {FAQ_HOME.es.map((f) => (
+            <Pregunta key={f.q} q={f.q} a={f.a} />
+          ))}
+        </div>
+      </section>
+
+      {/* 12 · Cierre */}
+      <section className="pt-pantalla mx-auto w-full max-w-6xl px-4 sm:px-6">
+        <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-accent/20 via-slate-900 to-slate-950 p-6 sm:p-10">
+          <h2 className="max-w-2xl font-serif text-3xl text-white sm:text-4xl">{ES.final.titulo}</h2>
+          <p className="mt-4 max-w-2xl text-lg leading-snug text-slate-300">{ES.final.bajada}</p>
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <Link href="/diagnostic" className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-rosa px-6 text-lg font-bold text-[#0f172a] hover:bg-[#ff5c9f]">
+              Revisa si es para ti <ArrowRight className="h-5 w-5" aria-hidden />
+            </Link>
+            <button
+              type="button"
+              onClick={() => abrirChat('final-pruebalo')}
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/25 px-6 text-base text-slate-100 hover:border-white/50 sm:min-h-[52px]"
+            >
+              <MessageCircle className="h-4 w-4" aria-hidden /> Pruébalo en vivo
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}
+
 export default function HomeContent() {
   const { language, t } = useTranslation();
-  const c = COPY[language === 'en' ? 'en' : 'es'];
   const jooycar = t.trust.testimonials.find((x) => x.name === 'Jooycar');
-  const es = language !== 'en';
+  // La portada en español es otra página (PortadaEs); lo que sigue es la versión en inglés, que no cambió.
+  if (language !== 'en') return <PortadaEs jooycar={jooycar} />;
+  const c = COPY.en;
 
   return (
     <main className="relative w-full overflow-x-hidden bg-slate-950" id="home" aria-label="Main content">
       <style dangerouslySetInnerHTML={{ __html: PORTADA_CSS }} />
       {/* Promesa (fondo animado detrás, ver components/HeroFondo.tsx). Mide una pantalla: promesa + panel arriba, cifras abajo. */}
-      <section className="pt-hero relative isolate overflow-hidden" data-hero style={es ? ({ '--cinta': '2.75rem' } as React.CSSProperties) : undefined}>
+      <section className="pt-hero relative isolate overflow-hidden" data-hero>
         <HeroFondo />
-        {/* Aviso del taller: cinta a todo el ancho bajo el menú (18:13, Álvaro: «un banner rotando abajo del menú»). Lenta,
-            se detiene con el mouse o el foco, y con prefers-reduced-motion queda fija y centrada. Su alto se descuenta del hero. */}
-        {es && (
-          <Link href="/lista?src=portada-cinta" aria-label={`${CINTA.join(' · ')}`} className="pt-cinta">
-            <span className="pt-cinta-pista" aria-hidden>
-              {[0, 1].map((g) => (
-                <span key={g} className="pt-cinta-grupo">
-                  {[0, 1, 2].map((r) => (
-                    <span key={r} className="pt-cinta-item">
-                      <strong>{CINTA[0]}</strong>
-                      <i>·</i>
-                      {CINTA[1]}
-                      <i>·</i>
-                      {CINTA[2]}
-                      <i>·</i>
-                      <u>{CINTA[3]}</u> <ArrowRight className="inline h-4 w-4" />
-                      <i>·</i>
-                    </span>
-                  ))}
-                </span>
-              ))}
-            </span>
-          </Link>
-        )}
         <div className="pt-hero-main mx-auto grid w-full max-w-6xl content-center gap-8 px-4 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-10">
           <div className="min-w-0">
             <Kicker>{c.kicker}</Kicker>
             <h1 className="pt-h1 max-w-4xl font-serif text-white">{c.titulo}</h1>
-            {/* 18:13 (Álvaro): en español el hero va solo con el título, sin bajada. */}
-            {es ? null : <p className="pt-bajada max-w-2xl text-slate-300">{c.bajada}</p>}
-            {es ? <CtasHero /> : <Ctas c={c} catalogo={false} hero />}
+            <p className="pt-bajada max-w-2xl text-slate-300">{c.bajada}</p>
+            <Ctas c={c} catalogo={false} hero />
           </div>
           {/* Panel "agente trabajando": a la derecha en escritorio. En celular (es) no va, para que entren las cifras. */}
-          <div className={`min-w-0 justify-center lg:justify-end ${es ? 'hidden lg:flex' : 'flex'}`}>
+          <div className="flex min-w-0 justify-center lg:justify-end">
             <div className="pt-panel flex w-full min-w-0 justify-center lg:justify-end">
-              <AgenteTrabajando lang={language === 'en' ? 'en' : 'es'} />
+              <AgenteTrabajando lang="en" />
             </div>
           </div>
         </div>
-        {/* Cifras propias: en escritorio y tablet, franja inferior del hero dentro del primer pantallazo; en celular (17:03, Álvaro: «muy sobrecargado»), su propia pantalla justo debajo. Las presenta el dibujo de Álvaro. */}
-        {es && (
-          <section id="cifras" aria-labelledby="cifras-titulo" className="pt-cifras-caja border-t border-white/10 bg-slate-950/75">
-            <div className="pt-cifras mx-auto flex w-full max-w-6xl items-center gap-6 px-4 sm:px-6">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/portada/alvaro-chibi.webp"
-                alt="Álvaro"
-                width={290}
-                height={346}
-                decoding="async"
-                className="pt-chibi-d hidden h-auto w-[104px] shrink-0 self-end [filter:drop-shadow(0_0_1.5px_rgba(255,255,255,0.65))] md:block lg:w-[120px]"
-              />
-              <div className="min-w-0 flex-1">
-                <div className="flex items-end gap-4">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/portada/alvaro-chibi.webp" alt="Álvaro" width={290} height={346} loading="lazy" decoding="async" className="pt-chibi-m h-auto [filter:drop-shadow(0_0_1.5px_rgba(255,255,255,0.65))]" />
-                  <h2 id="cifras-titulo" className="pb-2 font-serif text-2xl leading-tight text-white md:pb-0 md:font-sans md:text-base md:font-semibold md:text-[#5fb2dd]">Lo que pasa en mis negocios</h2>
-                </div>
-                <ul className="mt-3 grid divide-y divide-white/10 md:mt-2 md:grid-cols-3 md:gap-x-8 md:divide-y-0">
-                  {CIFRAS.map((x) => (
-                    <li key={x.cifra} className="pt-cifra">
-                      <strong className="block font-serif font-normal text-white">{x.cifra}</strong>
-                      <span className="block font-semibold text-slate-100">{x.resto}</span>
-                    </li>
-                  ))}
-                </ul>
-                <p className="pt-nota text-slate-400">{CIFRAS_NOTA}</p>
-              </div>
-            </div>
-          </section>
-        )}
       </section>
-
-      {/* Quién está detrás: foto real de Álvaro + su historia en primera persona */}
-      {es && (
-        <section id="quien" aria-labelledby="quien-titulo" className="pt-pantalla mx-auto w-full max-w-6xl px-4 sm:px-6">
-          <div className="grid items-center gap-5 md:grid-cols-[minmax(0,300px)_1fr] md:gap-12">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/portada/alvaro.webp"
-              alt="Álvaro Villena"
-              width={640}
-              height={640}
-              loading="lazy"
-              decoding="async"
-              className="h-auto w-32 rounded-3xl border border-white/10 object-cover md:w-full"
-            />
-            <div className="min-w-0">
-              <h2 id="quien-titulo" className="font-serif text-3xl text-white sm:text-4xl">{QUIEN.titulo}</h2>
-              {QUIEN.lineas.map((l, i) => (
-                <p key={l} className={`max-w-2xl text-lg leading-snug ${i === 0 ? 'mt-4 text-white' : 'mt-3 text-slate-200'}`}>
-                  {l}
-                </p>
-              ))}
-              <Link href="/sobre-mi" className="mt-2 inline-flex min-h-[48px] items-center gap-2 text-lg font-semibold text-[#5fb2dd] underline underline-offset-4 hover:text-white">
-                {QUIEN.cta} <ArrowRight className="h-5 w-5" aria-hidden />
-              </Link>
-            </div>
-          </div>
-        </section>
-      )}
-
-      {es && <FranjaTestimonios desde={0} />}
 
       {/* Problema: texto a la izquierda, lámina a la derecha */}
       <section className="pt-pantalla mx-auto w-full max-w-6xl px-4 sm:px-6">
@@ -708,50 +960,9 @@ export default function HomeContent() {
               ))}
             </ul>
           </div>
-          <Lamina src="/blog/niveles/cierre.webp" alt={es ? 'Álvaro y su ayudante frente a una pregunta' : 'Álvaro and his helper facing a question'} className="mx-auto w-full max-w-md lg:max-w-none" />
+          <Lamina src="/blog/niveles/cierre.webp" alt="Álvaro and his helper facing a question" className="mx-auto w-full max-w-md lg:max-w-none" />
         </div>
       </section>
-
-      {/* Por dónde partir: la escalera con estado real (24-nov-2026) */}
-      {es && (
-        <section id="por-donde-partir" className="pt-pantalla mx-auto w-full max-w-6xl px-4 sm:px-6">
-          <h2 className="font-serif text-3xl text-white sm:text-4xl">Por dónde partir</h2>
-          <ul className="mt-8 divide-y divide-white/10 border-y border-white/10">
-            {CAMINOS.map((x) => {
-              const clase = 'inline-flex min-h-[48px] items-center gap-2 text-lg font-semibold text-white underline decoration-[#5fb2dd] underline-offset-4 hover:text-[#5fb2dd]';
-              return (
-                <li key={x.titulo} className="grid gap-x-8 gap-y-2 py-6 md:grid-cols-[15rem_1fr_auto] md:items-center">
-                  <p className="text-base font-semibold text-[#5fb2dd]">{x.estado}</p>
-                  <div className="min-w-0">
-                    <h3 className="text-2xl text-white">{x.titulo}</h3>
-                    <p className="mt-2 max-w-xl text-lg leading-snug text-slate-200">{x.texto}</p>
-                  </div>
-                  <div className="pr-[4.5rem] sm:pr-0">
-                    {x.externo ? (
-                      <a href={x.href} target="_blank" rel="noopener noreferrer" className={clase}>
-                        {x.cta} <ArrowRight className="h-5 w-5" aria-hidden />
-                      </a>
-                    ) : (
-                      <Link href={x.href} className={clase}>
-                        {x.cta} <ArrowRight className="h-5 w-5" aria-hidden />
-                      </Link>
-                    )}
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-          <p className="mt-6 pr-[4.5rem] text-base text-slate-300 sm:pr-0">
-            ¿Prefieres leer primero? La Guía y el curso están en la{' '}
-            <Link href="/academia" className="inline-flex min-h-[44px] items-center font-semibold text-[#5fb2dd] underline underline-offset-4 hover:text-white">
-              Academia
-            </Link>
-            .
-          </p>
-        </section>
-      )}
-
-      {es && <FranjaTestimonios desde={2} />}
 
       {/* Ofertas */}
       <section className="pt-pantalla mx-auto w-full max-w-6xl px-4 sm:px-6">
@@ -780,25 +991,15 @@ export default function HomeContent() {
             );
           })}
         </div>
-        {es && (
-          <div className="mt-6 border-t border-white/10 pt-6">
-            <h3 className="text-xl text-white">{c.pasosTitulo}</h3>
-            <Pasos pasos={c.pasos} />
-          </div>
-        )}
-        <p className="mt-4 text-sm text-slate-400">{NOTA_IVA[language === 'en' ? 'en' : 'es']}</p>
+        <p className="mt-4 text-sm text-slate-400">{NOTA_IVA.en}</p>
       </section>
 
-      {es && <FranjaTestimonios desde={4} />}
-
-      {/* Cómo trabajamos (solo en inglés; en español va fusionado arriba, 24-nov-2026) */}
-      {!es && (
+      {/* How we work */}
       <section className="pt-pantalla mx-auto w-full max-w-6xl px-4 sm:px-6">
         <Kicker>{c.pasosKicker}</Kicker>
         <h2 className="mt-3 font-serif text-3xl text-white sm:text-4xl">{c.pasosTitulo}</h2>
         <Pasos pasos={c.pasos} />
       </section>
-      )}
 
       {/* Prueba: encabezado centrado y dos columnas parejas (lámina + freno | Ewaffle y Fidelidapp), centradas en alto.
           17:46, Álvaro: «un poco desordenado, quizás alinear al centro»; «Lo que me costó aprender» pasa a su sección. */}
@@ -810,54 +1011,12 @@ export default function HomeContent() {
         </div>
         <div className="mx-auto mt-8 grid w-full max-w-5xl items-center gap-8 lg:grid-cols-2 lg:gap-14">
           <div className="mx-auto w-full min-w-0 max-w-md lg:max-w-[min(100%,46vh)]">
-            <Lamina src="/blog/niveles/avanzado.webp" alt={es ? 'Álvaro revisa con lápiz un borrador que le dejó su ayudante' : 'Álvaro reviews a draft his helper left for him'} />
+            <Lamina src="/blog/niveles/avanzado.webp" alt="Álvaro reviews a draft his helper left for him" />
             <p className="mt-4 flex items-start gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-500/[0.06] p-4 text-base leading-snug text-emerald-200">
               <Shield className="mt-0.5 h-5 w-5 shrink-0" /> {c.freno}
             </p>
           </div>
-          {es ? (
-            <ul id="mini-casos" className="min-w-0 divide-y divide-white/10 border-y border-white/10">
-              {MINI_CASOS.slice(0, 2).map((m) => (
-                <li key={m.nombre} className="py-5">
-                  <h3 className="flex min-h-[28px] items-center gap-3 text-xl font-semibold text-white">
-                    {m.logo ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={m.logo} alt="" loading="lazy" className="h-6 w-auto max-w-[96px] object-contain opacity-90 brightness-0 invert" />
-                    ) : null}
-                    {m.nombre}
-                  </h3>
-                  <ul className="mt-2 space-y-1.5">
-                    {m.lineas.map((l) => (
-                      <li key={l} className="text-[1.0625rem] leading-snug text-slate-200">
-                        {l}
-                      </li>
-                    ))}
-                  </ul>
-                </li>
-              ))}
-              <li className="py-5">
-                <h3 className="flex min-h-[28px] items-center text-xl font-semibold text-white">{TOPTAL.nombre}</h3>
-                {TOPTAL.lineas.map((l) => (
-                  <p key={l} className="mt-2 text-[1.0625rem] leading-snug text-slate-200">
-                    {l}
-                  </p>
-                ))}
-                <ul className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2">
-                  {TOPTAL_CLIENTES.map((x) => (
-                    <li key={x.nombre} className="flex h-8 items-center">
-                      {x.logo ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img src={x.logo} alt={x.nombre} loading="lazy" className={`max-h-7 w-auto max-w-[120px] object-contain ${x.color ? '' : 'opacity-80 brightness-0 invert'}`} />
-                      ) : (
-                        <span className="text-base font-medium text-slate-200">{x.nombre}</span>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            </ul>
-          ) : (
-            <ul className="min-w-0 space-y-4">
+          <ul className="min-w-0 space-y-4">
               {c.agentes.map((a) => {
                 const Icon = a.icon;
                 return (
@@ -866,37 +1025,10 @@ export default function HomeContent() {
                   </li>
                 );
               })}
-            </ul>
-          )}
+          </ul>
         </div>
         <p className="mt-6 text-center text-base text-slate-400 lg:text-sm">{c.autor}</p>
       </section>
-
-      {/* Lo que me costó aprender: tres momentos en fila y el cierre como remate a todo el ancho (mismos textos) */}
-      {es && (
-        <section id="lo-que-me-costo" aria-labelledby="costo-titulo" className="pt-pantalla mx-auto w-full max-w-6xl px-4 sm:px-6">
-          <h2 id="costo-titulo" className="font-serif text-3xl text-white sm:text-4xl">{MINI_CASOS[2].nombre}</h2>
-          <ol className="mt-8 grid gap-6 md:grid-cols-3 md:gap-8">
-            {MINI_CASOS[2].lineas.map((l, i) => (
-              <li key={l} className="border-t-2 pt-4" style={{ borderColor: ['#cbd5e1', '#5fb2dd', '#ff8fbd'][i] }}>
-                <span className="block font-serif text-4xl leading-none" style={{ color: ['#cbd5e1', '#5fb2dd', '#ff8fbd'][i] }} aria-hidden>
-                  {i + 1}
-                </span>
-                <p className="mt-3 text-lg leading-snug text-slate-100">{l}</p>
-              </li>
-            ))}
-          </ol>
-          <div className="mt-10 rounded-3xl border border-white/10 bg-white/[0.04] p-6 sm:p-8">
-            {MINI_CASOS_CIERRE.map((l, i) => (
-              <p key={l} className={`font-serif text-xl leading-snug text-white sm:text-2xl ${i ? 'mt-3' : ''}`}>
-                {l}
-              </p>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {es && <FranjaTestimonios desde={6} enlace />}
 
       {/* Con quién he trabajado */}
       <section className="pt-pantalla mx-auto w-full max-w-6xl px-4 sm:px-6">
@@ -924,28 +1056,6 @@ export default function HomeContent() {
           </figure>
         ) : null}
       </section>
-
-      {/* Cómo lo hago yo: dos notas del blog (24-nov-2026) */}
-      {es && (
-        <section id="como-lo-hago" className="pt-pantalla mx-auto w-full max-w-6xl px-4 sm:px-6">
-          <div className="grid gap-6 lg:grid-cols-[0.6fr_1.4fr] lg:gap-14">
-            <h2 className="font-serif text-3xl text-white sm:text-4xl">Cómo lo hago yo</h2>
-            <ul className="divide-y divide-white/10 border-y border-white/10">
-              {NOTAS_BLOG.map((n) => (
-                <li key={n.href}>
-                  <Link href={n.href} className="group block py-6">
-                    <h3 className="text-2xl leading-snug text-white group-hover:text-[#5fb2dd]">{n.titulo}</h3>
-                    <p className="mt-2 max-w-2xl text-lg leading-snug text-slate-200">{n.texto}</p>
-                    <span className="mt-2 inline-flex min-h-[44px] items-center gap-2 text-lg font-semibold text-[#5fb2dd] group-hover:text-white">
-                      Leer la nota <ArrowRight className="h-5 w-5" aria-hidden />
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      )}
 
       {/* Preguntas */}
       <section className="pt-pantalla mx-auto w-full max-w-3xl px-4 sm:px-6">

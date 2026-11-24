@@ -8,12 +8,14 @@ import { PRECIOS_AGENTES, uf } from '@/lib/precios';
 export type Faq = { q: string; a: string };
 
 export const FAQ_HOME: { es: Faq[]; en: Faq[] } = {
+  // 24-nov-2026 (lectura de «Rodrigo», cliente ideal): en llano, con «asistente» y sin jerga. Solo lo que ya se afirmaba.
+  // Pendiente de Álvaro (no inventar): dónde quedan los datos de los clientes y cuánto demora quedar funcionando.
   es: [
-    { q: '¿Es un chatbot?', a: 'No. Un chatbot conversa. Un agente hace tareas completas: lee, ordena, redacta y hace seguimiento, dentro de los límites que tú defines.' },
-    { q: '¿Mi equipo tiene que saber programar?', a: 'No. Está pensado para equipos no técnicos. En la instalación acompañamos a cada persona hasta que usa su agente en un flujo real.' },
-    { q: '¿Qué pasa con la información de mi empresa?', a: 'Cada persona tiene permisos según su rol, y el agente solo ve lo que necesita para su tarea. Lo definimos juntos en el diagnóstico.' },
-    { q: '¿Cuánto cuesta?', a: `La reunión de descubrimiento es gratis. La implementación parte en ${uf(PRECIOS_AGENTES.implementacionUF)} y el mantenimiento parte en ${uf(PRECIOS_AGENTES.mantenimientoUF)} al mes. El mantenimiento es de ${uf(PRECIOS_AGENTES.mantenimientoUF)} al mes si ya tienes tu licencia de Claude, o ${uf(PRECIOS_AGENTES.mantenimientoConLicenciaUF)} al mes con la licencia incluida. Valores exentos de IVA (factura exenta).` },
-    { q: '¿Y si un agente no tiene sentido para mi equipo?', a: 'Te lo decimos en la primera llamada. Preferimos eso a venderte algo que no van a usar.' },
+    { q: '¿Qué es esto exactamente?', a: 'Un asistente que hace tareas completas de tu oficina: lee, ordena, deja las respuestas escritas y hace seguimiento, dentro de los límites que tú defines. No es uno de esos robots que solo conversan en las páginas web.' },
+    { q: '¿Tengo que saber de computación?', a: 'No. Está pensado para personas que no son de computación. Al armarlo acompañamos a cada persona hasta que lo usa en una tarea de verdad de su día.' },
+    { q: '¿Quién ve la información de mi negocio?', a: 'Cada persona ve solo lo que le corresponde, y el asistente solo ve lo que necesita para su tarea. Lo definimos juntos en la primera conversación.' },
+    { q: '¿Cuánto cuesta?', a: `La primera conversación, de 30 minutos, no tiene costo. El armado parte en ${uf(PRECIOS_AGENTES.implementacionUF)}. El acompañamiento mensual es de ${uf(PRECIOS_AGENTES.mantenimientoUF)} al mes si ya pagas tu programa de IA (Claude), o ${uf(PRECIOS_AGENTES.mantenimientoConLicenciaUF)} al mes con el programa incluido. Valores exentos de IVA (factura exenta).` },
+    { q: '¿Y si un asistente no tiene sentido para mi negocio?', a: 'Te lo decimos en la primera conversación. Preferimos eso a venderte algo que no vas a usar.' },
   ],
   en: [
     { q: 'Is it a chatbot?', a: 'No. A chatbot chats. An agent does complete tasks: reads, sorts, drafts and follows up, within limits you define.' },
