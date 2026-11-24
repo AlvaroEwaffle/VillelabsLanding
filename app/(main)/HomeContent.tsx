@@ -196,7 +196,7 @@ const PORTADA_CSS = `
 .pt-pantalla{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:4.5rem;padding-bottom:1.5rem}
 .pt-hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding-top:4rem}
 .pt-hero-main{flex:1 1 auto;padding-block:1.5rem}
-.pt-h1{font-size:2.375rem;line-height:1.12;margin-top:1rem}
+.pt-h1{font-size:2.125rem;line-height:1.14;margin-top:1rem;text-wrap:balance}
 .pt-bajada{font-size:1.0625rem;line-height:1.45;margin-top:1rem}
 .pt-cinta{position:relative;z-index:1;display:block;flex:none;height:2.75rem;overflow:hidden;border-block:1px solid rgba(95,178,221,.35);background:rgba(18,52,78,.92);color:#fff;font-size:1rem;line-height:2.75rem;white-space:nowrap}
 .pt-cinta-pista{display:inline-flex;animation:pt-cinta 80s linear infinite;will-change:transform}
@@ -602,7 +602,7 @@ function PortadaEs({ jooycar }: { jooycar?: { quote: string; name: string; compa
         </Link>
         <div className="pt-hero-main mx-auto grid w-full max-w-6xl content-center gap-8 px-4 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-10">
           <div className="min-w-0">
-            <p className="max-w-xl text-base font-medium leading-snug text-[#5fb2dd] sm:text-lg">{ES.kicker}</p>
+            <p className="max-w-xl text-base font-medium leading-snug text-[#5fb2dd] [text-wrap:balance] sm:text-lg">{ES.kicker}</p>
             <h1 className="pt-h1 max-w-4xl font-serif text-white">{ES.titulo}</h1>
             <CtasHero />
           </div>
