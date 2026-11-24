@@ -28,7 +28,7 @@ import { FAQ_AGENTES } from '@/lib/faq';
  * la reserva confirmada redirige a /reserva-confirmada, que emite generate_lead + ads_conversion.
  */
 
-const WHATSAPP = `https://wa.me/56920115198?text=${encodeURIComponent(
+const WHATSAPP = `https://wa.me/56936642308?text=${encodeURIComponent(
   'Hola, vengo de villelab.com/agentes y quiero saber si un agente tiene sentido para mi equipo.',
 )}`;
 

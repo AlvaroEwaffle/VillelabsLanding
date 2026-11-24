@@ -240,7 +240,7 @@ export default function CaseStudyPage({ caseStudy: fallback }: CaseStudyPageProp
           </motion.p>
           <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
-              href={`https://wa.me/56920115198?text=${encodeURIComponent(language === 'es' ? 'Hola, vi su caso de estudio y me gustaría hablar sobre un proyecto.' : "Hi, I saw your case study and I'd like to discuss a project.")}`}
+              href={`https://wa.me/56936642308?text=${encodeURIComponent(language === 'es' ? 'Hola, vi su caso de estudio y me gustaría hablar sobre un proyecto.' : "Hi, I saw your case study and I'd like to discuss a project.")}`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-rosa text-white text-sm font-semibold rounded-lg hover:bg-[#ff5c9f] transition-colors shadow-rosa"
