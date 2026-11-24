@@ -99,7 +99,7 @@ const COPY = {
     pasosKicker: 'Cómo trabajamos',
     pasosTitulo: 'De la primera llamada a agentes trabajando.',
     pasos: [
-      { n: '01', titulo: 'Reunión de descubrimiento', texto: 'Gratis, 30 minutos. Vemos qué tareas se repiten en tu equipo y con qué agente partir.' },
+      { n: '01', titulo: 'Reunión de descubrimiento', texto: 'Sin costo, 30 minutos. Vemos qué tareas se repiten en tu equipo y con qué agente partir.' },
       { n: '02', titulo: 'Implementación', texto: `Desde ${uf(PRECIOS_AGENTES.implementacionUF)}. Lo conectamos a tus herramientas, con permisos por persona. Cada uno sale usándolo en una tarea real.` },
       { n: '03', titulo: 'Mantenimiento', texto: `Desde ${uf(PRECIOS_AGENTES.mantenimientoUF)} al mes. Lo mantenemos, sumamos tareas nuevas y lo mejoramos todos los meses.` },
     ],
@@ -189,38 +189,38 @@ const COPY = {
  * de logos, la cita de Jooycar ni «+8 años» (decisiones pendientes de Álvaro).
  */
 const CIFRAS = [
-  { cifra: 'Casi el triple', texto: 'de proyectos en Ewaffle, mi agencia, de 2025 a 2026, con asistentes trabajando a diario.' },
-  { cifra: '46 de cada 100', texto: 'mensajes llegan entre las 21:00 y las 9:00, en uno de los negocios que acompañamos con Fidelidapp.' },
-  { cifra: 'Cerca de 6 de cada 100', texto: 'conversaciones por WhatsApp terminan en reserva, en 5 negocios con Fidelidapp (30 días al 17 de noviembre).' },
+  { cifra: 'Casi el triple', texto: 'de proyectos en Ewaffle, mi agencia, de 2025 a 2026, mientras empezaba a trabajar con asistentes a diario.' },
+  { cifra: '46 de cada 100', texto: 'mensajes llegan entre las 21:00 y las 9:00, en uno de los negocios que acompañamos con Fidelidapp (30 días al 17 de noviembre).' },
+  { cifra: 'Cerca de 6 de cada 100', texto: 'conversaciones por WhatsApp terminan en reserva, en 5 negocios que usan Fidelidapp con nuestro acompañamiento (30 días al 17 de noviembre).' },
 ];
-const CIFRAS_NOTA = 'Cifras de mis negocios, sin nombres de clientes. No son una promesa de lo que vas a obtener.';
+const CIFRAS_NOTA = 'Cifras de mis negocios y de negocios que usan Fidelidapp, sin nombres. No son una promesa de lo que vas a obtener.';
 
 const MINI_CASOS: { nombre: string; logo?: string; lineas: string[] }[] = [
   {
     nombre: 'Ewaffle, mi agencia',
     logo: '/logos/ewaffle.png',
-    lineas: ['Casi el triple de proyectos de 2025 a 2026.', 'Con asistentes trabajando a diario.', 'Me dejan el estado del día: yo leo y decido.'],
+    lineas: ['Casi el triple de proyectos de 2025 a 2026.', 'En ese tiempo empecé a trabajar con asistentes a diario.', 'Me dejan el estado del día: yo leo y decido.'],
   },
   {
     nombre: 'Fidelidapp',
     logo: '/logos/fidelidapp.png',
     lineas: [
-      'Hoy atiende el WhatsApp de 5 negocios.',
-      'Cerca de 6 de cada 100 conversaciones terminan en reserva.',
-      'Cuando alguien comenta la palabra, recibe la respuesta que tú aprobaste una vez.',
+      'En los 30 días al 17 de noviembre respondió por WhatsApp en 5 negocios, con lo que cada uno le enseñó.',
+      'Cerca de 6 de cada 100 conversaciones terminaron en reserva.',
+      'En Instagram, cuando alguien comenta la palabra, recibe la respuesta que tú aprobaste una vez.',
     ],
   },
   {
     nombre: 'Lo que me costó aprender',
     lineas: [
-      'Mi primer error fue no saber delegar: tenía que estar muy encima.',
+      'El error que más me costó fue no saber delegar: tenía que estar muy encima.',
       'El asistente de mis calendarios chocó cuatro veces antes de funcionar, y cada choque dejó una regla nueva.',
       'Hoy, si no puede leer un calendario, no borra nada: prefiere detenerse a equivocarse.',
     ],
   },
 ];
 const MINI_CASOS_CIERRE = [
-  'Ewaffle y Fidelidapp, mis dos negocios, funcionan así todos los días. Es lo mismo que te instalo.',
+  'En Ewaffle y Fidelidapp, mis dos negocios, trabajo así cada día hábil. Es el mismo método que uso cuando lo armamos contigo.',
   'Por eso parto siempre igual: primero escribimos lo que puede y no puede hacer, y después se enciende.',
 ];
 
@@ -228,14 +228,14 @@ const CAMINOS: { estado: string; titulo: string; texto: string; cta: string; hre
   {
     estado: 'En vivo el mié 2 de diciembre',
     titulo: 'Aprende a armarlo tú',
-    texto: 'Taller en vivo: armas y conectas tu asistente en 90 minutos. Mié 2 de diciembre, 17:00 de Chile. Inscripciones desde el jueves 26.',
+    texto: 'Taller en vivo: armas tu asistente y lo conectas a un número de prueba, en 90 minutos. Mié 2 de diciembre, 17:00 de Chile. Inscripciones desde el jueves 26.',
     cta: 'Únete a la lista',
     href: '/lista?src=portada',
   },
   {
-    estado: 'En uso en 5 negocios',
+    estado: 'En 5 negocios (30 días al 17 de noviembre)',
     titulo: 'Úsalo listo',
-    texto: 'Fidelidapp, la versión gestionada, con agenda. Hoy atiende el WhatsApp de 5 negocios.',
+    texto: 'Fidelidapp, con agenda: te lo dejamos funcionando.',
     cta: 'Conoce Fidelidapp',
     href: 'https://fidelidapp.cl/?utm_source=villelab.com&utm_medium=home&utm_campaign=por-donde-partir',
     externo: true,
@@ -268,7 +268,7 @@ function Kicker({ children }: { children: React.ReactNode }) {
 
 function Ctas({ c, catalogo = true }: { c: (typeof COPY)['es']; catalogo?: boolean }) {
   return (
-    <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+    <div className="mt-5 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap">
       <Link href="/diagnostic" className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-rosa px-6 text-lg font-bold text-[#0f172a] hover:bg-[#ff5c9f]">
         {c.ctaPrincipal} <ArrowRight className="h-5 w-5" />
       </Link>
@@ -337,24 +337,24 @@ export default function HomeContent() {
       {/* Promesa (fondo animado detrás, ver components/HeroFondo.tsx) */}
       <section className="relative isolate overflow-hidden" data-hero>
         <HeroFondo />
-        <div className="mx-auto grid max-w-6xl gap-12 px-4 pb-24 pt-36 sm:px-6 md:pb-28 md:pt-44 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-10">
+        <div className="mx-auto grid max-w-6xl gap-12 px-4 pb-24 pt-24 sm:px-6 sm:pt-36 md:pb-28 md:pt-44 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-10">
           <div className="min-w-0">
             {/* Salida para el dueño de pyme (análisis UX «Rodrigo», 8-nov-2026). 24-nov-2026: lleva a la lista del taller, ya no al esqueleto. */}
             {language !== 'en' && (
               <Link
                 href="/lista?src=portada-franja"
-                className="mb-6 flex w-full max-w-2xl items-center gap-3 rounded-2xl border border-[#5fb2dd]/40 bg-[#5fb2dd]/10 px-4 py-3 text-base text-slate-100 hover:border-[#5fb2dd]"
+                className="mb-4 flex min-h-[48px] w-full max-w-2xl items-center gap-2 rounded-2xl border border-[#5fb2dd]/40 bg-[#5fb2dd]/10 px-3 py-2 text-sm sm:gap-3 sm:px-4 leading-snug text-slate-100 hover:border-[#5fb2dd] sm:mb-6 sm:py-3 sm:text-base"
               >
-                <MessageCircle className="h-5 w-5 shrink-0 text-[#5fb2dd]" aria-hidden />
+                <MessageCircle className="hidden h-5 w-5 shrink-0 sm:block text-[#5fb2dd]" aria-hidden />
                 <span className="min-w-0 flex-1">
-                  <strong className="text-white">¿Respondes a mano las mismas preguntas por WhatsApp?</strong> Taller en vivo el mié 2 de diciembre: únete a la lista
+                  <strong className="text-white">¿Respondes a mano lo mismo por WhatsApp?</strong> Taller en vivo el 2 de diciembre
                 </span>
                 <ArrowRight className="h-4 w-4 shrink-0 text-[#5fb2dd]" aria-hidden />
               </Link>
             )}
             <Kicker>{c.kicker}</Kicker>
-            <h1 className="mt-5 max-w-4xl font-serif text-4xl leading-tight text-white sm:text-5xl lg:text-[3.4rem]">{c.titulo}</h1>
-            <p className="mt-6 max-w-2xl text-base text-slate-300 sm:text-lg">{c.bajada}</p>
+            <h1 className="mt-3 max-w-4xl font-serif text-[2rem] leading-[1.15] sm:mt-5 sm:leading-tight text-white sm:text-5xl lg:text-[3.4rem]">{c.titulo}</h1>
+            <p className="mt-4 max-w-2xl text-base leading-snug text-slate-300 sm:mt-6 sm:text-lg sm:leading-normal">{c.bajada}</p>
             <Ctas c={c} catalogo={false} />
             {/* Cifras propias, justo bajo los botones (24-nov-2026). Una sola placa, una cifra por fila. */}
             {es && (
@@ -398,7 +398,7 @@ export default function HomeContent() {
           <h2 className="font-serif text-3xl text-white sm:text-4xl">Por dónde partir</h2>
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             {CAMINOS.map((x) => (
-              <article key={x.titulo} className="flex flex-col rounded-3xl border border-white/10 bg-white/[0.02] p-6">
+              <article key={x.titulo} className="flex flex-col rounded-3xl border border-white/10 bg-white/[0.02] p-6 pr-[4.5rem] sm:pr-6">
                 <p className="text-base font-semibold text-[#5fb2dd]">{x.estado}</p>
                 <h3 className="mt-3 text-2xl text-white">{x.titulo}</h3>
                 <p className="mt-3 flex-1 text-lg leading-snug text-slate-200">{x.texto}</p>
@@ -414,7 +414,7 @@ export default function HomeContent() {
               </article>
             ))}
           </div>
-          <p className="mt-6 text-base text-slate-300">
+          <p className="mt-6 pr-[4.5rem] text-base text-slate-300 sm:pr-0">
             ¿Prefieres leer primero? La Guía y el curso están en la{' '}
             <Link href="/academia" className="inline-flex min-h-[44px] items-center font-semibold text-[#5fb2dd] underline underline-offset-4 hover:text-white">
               Academia
