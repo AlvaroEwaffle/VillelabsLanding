@@ -321,104 +321,95 @@ const PORTADA_CSS = `
 `;
 
 /*
- * 24-nov-2026 · recomendaciones públicas del perfil de LinkedIn de Álvaro (2019; captura que mandó él por WhatsApp).
- * Solo extractos textuales (se corrigieron tildes y una errata; los cortes van con «…»). Son de colegas y socios: no se
- * les llama clientes ni se relacionan con los asistentes. Sin empresas de terceros, sin fotos (iniciales).
- * 17:07 (Álvaro): se retiró una de las cinco; quedan cuatro.
- * 17:19 (Álvaro: «son demasiado de PM»): otros extractos textuales de la misma captura, sobre la persona, la tecnología
- * y el trato; la de Diego Orrego va destacada y la de Andrés Felipe García Muñoz (una sola frase) queda al final.
- * 17:04 (Álvaro: «les falta color y realidad»): color por persona, la relación y fecha que muestra LinkedIn, y enlace al perfil.
+ * 24-nov-2026 · testimonios. Un solo bloque y un solo estilo de tarjeta (17:33, Álvaro: «debe ser un solo bloque de
+ * testimonios» e «ir poniéndolos entre las otras secciones»): van de a dos, en franjas angostas entre secciones (exentas
+ * de la regla de una pantalla). Solo en español. Nunca dos franjas seguidas.
+ *
+ * Clientes (tipo 'cliente'): textos propuestos por nosotros (~/.claude/marca-alvaro/planes/testimonios-borradores-2026-11-24.md)
+ * y validados por Álvaro con cada cliente: WhatsApp 24-nov-2026 17:20 «ya tengo el OK de los clientes» y 17:23 «me dijeron
+ * que estaba bien así». Van tal cual, con el nombre del negocio y su logo (los de sus sitios y el de LPEM que mandó él),
+ * sin recolorear, en pastilla blanca. Si un cliente pide un cambio o salir sin nombre, se edita aquí.
+ *
+ * Colegas (tipo 'colega'): extractos textuales de recomendaciones públicas del LinkedIn de Álvaro (2019; captura que mandó
+ * él). Solo se corrigieron tildes y una errata; los cortes van con «…». Cada tarjeta dice su procedencia («Recomendación en
+ * LinkedIn, 2019»): no se presentan como clientes. Sin empresas de terceros, sin fotos (iniciales), sin logos.
+ * Sin cifras, estrellas ni «verificado».
  */
 const LINKEDIN_RECOMENDACIONES = 'https://www.linkedin.com/in/alvarovillena/details/recommendations/';
-// `relacion`: la que muestra LinkedIn junto a cada recomendación, traducida tal cual. `color`: solo para dar vida (paleta del sitio).
-type Recomendacion = { nombre: string; cargo: string; cita: string; relacion: string; color: string };
-const MISMO_EQUIPO = 'Trabajó con Álvaro en el mismo equipo';
-const CARGO_SUPERIOR = 'Con un cargo superior al de Álvaro, sin ser su jefe directo';
-const RECOMENDACIONES: Recomendacion[] = [
-  {
-    nombre: 'Diego Orrego',
-    cargo: 'Emprendedor, ingeniero',
-    cita: '…busca constantemente gestionar contextos de alto riesgo en donde la creatividad y la innovación en tecnologías son su estandarte.',
-    relacion: `${MISMO_EQUIPO} · julio 2019`,
-    color: '#ff8fbd',
-  },
-  {
-    nombre: 'Claudio Aliaga',
-    cargo: 'Senior Software Engineer',
-    cita: '…es un excelente profesional y un muy buen líder… Tiene un muy buen trato con el equipo y da espacios para la colaboración y la mejora continua de sus integrantes.',
-    relacion: `${CARGO_SUPERIOR} · agosto 2019`,
-    color: '#5fb2dd',
-  },
-  {
-    nombre: 'Felipe Luna Guzmán',
-    cargo: 'Agile Coach',
-    cita: 'Álvaro es un profesional integral… Entregando todas las herramientas e instancias para tener una óptima transformación en nuestro equipo y organización.',
-    relacion: `${MISMO_EQUIPO} · julio 2019`,
-    color: '#fcd34d',
-  },
-  {
-    nombre: 'Andrés Felipe García Muñoz',
-    cargo: 'Head of Digital Transformation',
-    cita: 'Álvaro es un profesional que gracias a sus habilidades de gestión y calidad humana le permitieron liderar varios tracks de proyectos de tecnología del área comercial.',
-    relacion: `${CARGO_SUPERIOR} · agosto 2019`,
-    color: '#6ee7b7',
-  },
+type Testimonio = { nombre: string; cita: string; color: string } & (
+  | { tipo: 'cliente'; logo?: { src: string; w: number; h: number } }
+  | { tipo: 'colega'; cargo: string }
+);
+const TESTIMONIOS: Testimonio[] = [
+  { tipo: 'cliente', nombre: 'Dra. Oyarzún', color: '#ff8fbd', logo: { src: '/portada/clientes/oyarzun.webp', w: 238, h: 240 }, cita: 'Antes respondía yo misma los mensajes de los pacientes, a la hora que fuera. Hoy las preguntas de siempre quedan contestadas y yo reviso lo que de verdad necesita mi criterio. Recuperé tiempo para atender.' },
+  { tipo: 'cliente', nombre: 'SAT Car Wash', color: '#5fb2dd', logo: { src: '/portada/clientes/satcarwash.webp', w: 301, h: 240 }, cita: 'Nos ordenaron la comunicación con los clientes: las promociones salen a tiempo y la gente vuelve. Lo que más valoro es que nos acompañan; no nos dejaron solos con una herramienta.' },
+  { tipo: 'cliente', nombre: 'Coppelia', color: '#fcd34d', logo: { src: '/portada/clientes/coppelia.webp', w: 547, h: 163 }, cita: 'Teníamos clientes fieles pero no sabíamos quiénes eran. Ahora los conocemos, les escribimos y vuelven. El equipo responde rápido cuando necesitamos algo.' },
+  { tipo: 'colega', nombre: 'Diego Orrego', cargo: 'Emprendedor, ingeniero', color: '#ff8fbd', cita: '…busca constantemente gestionar contextos de alto riesgo en donde la creatividad y la innovación en tecnologías son su estandarte.' },
+  { tipo: 'cliente', nombre: 'LPEM Producciones', color: '#6ee7b7', logo: { src: '/portada/clientes/lpem.webp', w: 318, h: 112 }, cita: 'Trabajar con Álvaro es tener a alguien que entiende el negocio antes de proponer tecnología. Nos ayudó a ordenar lo repetitivo para dedicarnos a producir.' },
+  { tipo: 'colega', nombre: 'Claudio Aliaga', cargo: 'Senior Software Engineer', color: '#5fb2dd', cita: '…es un excelente profesional y un muy buen líder… Tiene un muy buen trato con el equipo y da espacios para la colaboración y la mejora continua de sus integrantes.' },
+  { tipo: 'colega', nombre: 'Felipe Luna Guzmán', cargo: 'Agile Coach', color: '#fcd34d', cita: 'Álvaro es un profesional integral… Entregando todas las herramientas e instancias para tener una óptima transformación en nuestro equipo y organización.' },
+  { tipo: 'colega', nombre: 'Andrés Felipe García Muñoz', cargo: 'Head of Digital Transformation', color: '#6ee7b7', cita: 'Álvaro es un profesional que gracias a sus habilidades de gestión y calidad humana le permitieron liderar varios tracks de proyectos de tecnología del área comercial.' },
 ];
-/*
- * Grupo «Clientes de Fidelidapp y Villelab»: va primero en la sección; con la lista vacía no se pinta nada.
- * Los textos los propusimos nosotros (~/.claude/marca-alvaro/planes/testimonios-borradores-2026-11-24.md) y Álvaro los
- * validó con cada cliente: WhatsApp 24-nov-2026 17:20 «ya tengo el OK de los clientes» y 17:23 «me dijeron que estaba bien
- * así». Van tal cual, solo con el nombre del negocio; si un cliente pide un cambio o salir sin nombre, se edita aquí.
- * Logos: los de sus sitios (pedido de Álvaro, 17:23) y el de LPEM que mandó él, sin recolorear, dentro de una pastilla
- * blanca; sin `logo`, la pastilla muestra el nombre en tipografía. Sin cifras, estrellas ni «verificado».
- * No poner logos junto a las recomendaciones de LinkedIn: no sabemos en qué empresa estaba cada persona al escribirla.
- */
-type CitaCliente = { negocio: string; cita: string; color: string; logo?: { src: string; w: number; h: number } };
-const RECOMENDACIONES_CLIENTES: CitaCliente[] = [
-  {
-    negocio: 'Dra. Oyarzún',
-    color: '#ff8fbd',
-    logo: { src: '/portada/clientes/oyarzun.webp', w: 238, h: 240 },
-    cita: 'Antes respondía yo misma los mensajes de los pacientes, a la hora que fuera. Hoy las preguntas de siempre quedan contestadas y yo reviso lo que de verdad necesita mi criterio. Recuperé tiempo para atender.',
-  },
-  {
-    negocio: 'SAT Car Wash',
-    color: '#5fb2dd',
-    logo: { src: '/portada/clientes/satcarwash.webp', w: 301, h: 240 },
-    cita: 'Nos ordenaron la comunicación con los clientes: las promociones salen a tiempo y la gente vuelve. Lo que más valoro es que nos acompañan; no nos dejaron solos con una herramienta.',
-  },
-  {
-    negocio: 'Coppelia',
-    color: '#fcd34d',
-    logo: { src: '/portada/clientes/coppelia.webp', w: 547, h: 163 },
-    cita: 'Teníamos clientes fieles pero no sabíamos quiénes eran. Ahora los conocemos, les escribimos y vuelven. El equipo responde rápido cuando necesitamos algo.',
-  },
-  {
-    negocio: 'LPEM Producciones',
-    color: '#6ee7b7',
-    logo: { src: '/portada/clientes/lpem.webp', w: 318, h: 112 },
-    cita: 'Trabajar con Álvaro es tener a alguien que entiende el negocio antes de proponer tecnología. Nos ayudó a ordenar lo repetitivo para dedicarnos a producir.',
-  },
-];
-const HAY_CLIENTES = RECOMENDACIONES_CLIENTES.length > 0;
 
 const iniciales = (n: string) => {
   const p = n.split(' ');
   return (p[0][0] + (p.length > 2 ? p[p.length - 2][0] : p[p.length - 1][0])).toUpperCase();
 };
 
-function Firma({ r }: { r: Recomendacion }) {
+// Franja angosta con dos testimonios (`desde` = índice del primero). Altura según contenido.
+function FranjaTestimonios({ desde, enlace = false }: { desde: number; enlace?: boolean }) {
   return (
-    <figcaption className="mt-3 flex items-start gap-3">
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-sm font-bold text-[#0f172a]" style={{ background: r.color }} aria-hidden>
-        {iniciales(r.nombre)}
-      </span>
-      <span className="min-w-0 text-base leading-tight text-white">
-        {r.nombre}
-        <span className="mt-0.5 block text-sm leading-snug text-slate-300">{r.cargo}</span>
-        <span className="mt-0.5 block text-sm leading-snug text-slate-400">{r.relacion}</span>
-      </span>
-    </figcaption>
+    <section aria-label="Testimonios" className="border-y border-white/10 bg-white/[0.03]">
+      <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+        <ul className="grid gap-5 md:grid-cols-2">
+          {TESTIMONIOS.slice(desde, desde + 2).map((x) => (
+            <li key={x.nombre}>
+              <figure className="flex h-full flex-col rounded-3xl border-l-4 bg-slate-950/70 p-6" style={{ borderColor: x.color }}>
+                <Quote className="h-7 w-7" style={{ color: x.color }} aria-hidden />
+                <blockquote className="mt-3 flex-1 text-lg leading-snug text-slate-100">«{x.cita}»</blockquote>
+                <figcaption className="mt-5 flex items-center gap-3">
+                  {x.tipo === 'cliente' ? (
+                    <>
+                      {/* Pastilla blanca del mismo tamaño para todos: los logos van con sus colores, sin retocar. */}
+                      <span className="flex h-14 w-28 shrink-0 items-center justify-center rounded-xl bg-white p-1.5">
+                        {x.logo ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={x.logo.src} alt={`Logo de ${x.nombre}`} width={x.logo.w} height={x.logo.h} loading="lazy" decoding="async" className="max-h-full w-auto max-w-full object-contain" />
+                        ) : (
+                          <span className="text-center text-xs font-semibold leading-tight text-[#0f172a]">{x.nombre}</span>
+                        )}
+                      </span>
+                      <span className="min-w-0 text-base font-semibold leading-tight text-white">{x.nombre}</span>
+                    </>
+                  ) : (
+                    <>
+                      <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full text-base font-bold text-[#0f172a]" style={{ background: x.color }} aria-hidden>
+                        {iniciales(x.nombre)}
+                      </span>
+                      <span className="min-w-0 text-base font-semibold leading-tight text-white">
+                        {x.nombre}
+                        <span className="mt-0.5 block text-sm font-normal leading-snug text-slate-300">{x.cargo}</span>
+                        <span className="mt-0.5 block text-sm font-normal leading-snug text-slate-400">Recomendación en LinkedIn, 2019</span>
+                      </span>
+                    </>
+                  )}
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+        {enlace ? (
+          <a
+            href={LINKEDIN_RECOMENDACIONES}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-flex min-h-[48px] items-center gap-2 text-base font-semibold text-[#5fb2dd] underline underline-offset-4 hover:text-white"
+          >
+            Ver las recomendaciones en LinkedIn <ArrowRight className="h-5 w-5" aria-hidden />
+          </a>
+        ) : null}
+      </div>
+    </section>
   );
 }
 
@@ -618,6 +609,8 @@ export default function HomeContent() {
         </section>
       )}
 
+      {es && <FranjaTestimonios desde={0} />}
+
       {/* Problema: texto a la izquierda, lámina a la derecha */}
       <section className="pt-pantalla mx-auto w-full max-w-6xl px-4 sm:px-6">
         <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
@@ -675,6 +668,8 @@ export default function HomeContent() {
         </section>
       )}
 
+      {es && <FranjaTestimonios desde={2} />}
+
       {/* Ofertas */}
       <section className="pt-pantalla mx-auto w-full max-w-6xl px-4 sm:px-6">
         <Kicker>{c.ofertasKicker}</Kicker>
@@ -710,6 +705,8 @@ export default function HomeContent() {
         )}
         <p className="mt-4 text-sm text-slate-400">{NOTA_IVA[language === 'en' ? 'en' : 'es']}</p>
       </section>
+
+      {es && <FranjaTestimonios desde={4} />}
 
       {/* Cómo trabajamos (solo en inglés; en español va fusionado arriba, 24-nov-2026) */}
       {!es && (
@@ -776,90 +773,7 @@ export default function HomeContent() {
         <p className="mt-8 text-sm text-slate-400">{c.autor}</p>
       </section>
 
-      {/* Recomendaciones: clientes (si hay citas confirmadas) y colegas de LinkedIn; sin clientes, una destacada y tres en lista */}
-      {es && (
-        <section id="recomendaciones" aria-labelledby="recomendaciones-titulo" className="pt-pantalla mx-auto w-full max-w-6xl px-4 sm:px-6">
-          <h2 id="recomendaciones-titulo" className="max-w-3xl font-serif text-3xl text-white sm:text-4xl">Lo que dicen quienes han trabajado conmigo</h2>
-          {HAY_CLIENTES ? (
-            <>
-              {/* Clientes primero, en 2×2; colegas debajo, en lista compacta. La sección crece. */}
-              <h3 className="mt-6 text-sm uppercase tracking-wider text-slate-300">Clientes de Fidelidapp y Villelab</h3>
-              <ul className="mt-4 grid gap-5 md:grid-cols-2">
-                {RECOMENDACIONES_CLIENTES.map((x) => (
-                  <li key={x.negocio}>
-                    <figure className="flex h-full flex-col rounded-3xl border-t-4 bg-white/[0.04] p-6" style={{ borderColor: x.color }}>
-                      {/* Pastilla clara del mismo tamaño para todos: los logos van con sus colores, sin retocar. */}
-                      <div className="flex h-24 w-48 items-center justify-center rounded-2xl bg-white p-2.5">
-                        {x.logo ? (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img src={x.logo.src} alt={`Logo de ${x.negocio}`} width={x.logo.w} height={x.logo.h} loading="lazy" decoding="async" className="max-h-full w-auto max-w-full object-contain" />
-                        ) : (
-                          <span className="text-center font-serif text-lg font-semibold leading-tight text-[#0f172a]">{x.negocio}</span>
-                        )}
-                      </div>
-                      <blockquote className="mt-4 flex-1 text-lg leading-snug text-slate-100">«{x.cita}»</blockquote>
-                      <figcaption className="mt-3 text-base font-semibold" style={{ color: x.color }}>
-                        {x.negocio}
-                      </figcaption>
-                    </figure>
-                  </li>
-                ))}
-              </ul>
-              <h3 className="mt-10 text-sm uppercase tracking-wider text-slate-300">Colegas (LinkedIn, 2019)</h3>
-              <ul className="mt-4 grid gap-x-10 gap-y-6 md:grid-cols-2">
-                {RECOMENDACIONES.map((r) => (
-                  <li key={r.nombre}>
-                    <figure className="border-l-[3px] pl-4" style={{ borderColor: r.color }}>
-                      <blockquote className="text-base leading-snug text-slate-100">«{r.cita}»</blockquote>
-                      <Firma r={r} />
-                    </figure>
-                  </li>
-                ))}
-              </ul>
-              <a
-                href={LINKEDIN_RECOMENDACIONES}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-3 inline-flex min-h-[48px] items-center gap-2 text-base font-semibold text-[#5fb2dd] underline underline-offset-4 hover:text-white"
-              >
-                Ver las recomendaciones en LinkedIn <ArrowRight className="h-5 w-5" aria-hidden />
-              </a>
-            </>
-          ) : (
-            <>
-              <p className="mt-2 text-base text-slate-400">Recomendaciones públicas en mi perfil de LinkedIn (2019).</p>
-              <div className="mt-6 grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-start lg:gap-10">
-                <div className="min-w-0">
-                  <figure className="rounded-3xl border border-rosa/40 bg-rosa/[0.08] p-6">
-                    <Quote className="h-9 w-9 text-rosa" aria-hidden />
-                    <blockquote className="mt-3 font-serif text-2xl leading-snug text-white">«{RECOMENDACIONES[0].cita}»</blockquote>
-                    <Firma r={RECOMENDACIONES[0]} />
-                  </figure>
-                  <a
-                href={LINKEDIN_RECOMENDACIONES}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-3 inline-flex min-h-[48px] items-center gap-2 text-base font-semibold text-[#5fb2dd] underline underline-offset-4 hover:text-white"
-              >
-                Ver las recomendaciones en LinkedIn <ArrowRight className="h-5 w-5" aria-hidden />
-              </a>
-                </div>
-                <ul className="grid gap-y-7">
-                  {RECOMENDACIONES.slice(1).map((r) => (
-                    <li key={r.nombre}>
-                      <figure className="border-l-[3px] pl-4" style={{ borderColor: r.color }}>
-                        <Quote className="h-5 w-5" style={{ color: r.color }} aria-hidden />
-                        <blockquote className="mt-2 text-base leading-snug text-slate-100 sm:text-[1.0625rem]">«{r.cita}»</blockquote>
-                        <Firma r={r} />
-                      </figure>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </>
-          )}
-        </section>
-      )}
+      {es && <FranjaTestimonios desde={6} enlace />}
 
       {/* Con quién he trabajado */}
       <section className="pt-pantalla mx-auto w-full max-w-6xl px-4 sm:px-6">
