@@ -7,6 +7,7 @@ import { NOTA_IVA, PRECIOS_AGENTES, PRECIO_CTO_USD, TEXTO_PRECIO_AGENTES, uf, us
 import HeroFondo from '@/components/HeroFondo';
 import { FAQ_HOME } from '@/lib/faq';
 import AgenteTrabajando from '@/components/AgenteTrabajando';
+import AsistenteDibujo from '@/components/AsistenteDibujo';
 import { EVENTO_ABRIR_CHAT } from '@/lib/productos/chat';
 
 /*
@@ -191,9 +192,13 @@ const NOTAS_BLOG = [
  * resultados, que no se corten». Cada sección mide al menos una pantalla (100svh, con respaldo 100vh) y centra su
  * contenido; el hero incluye las cifras como franja inferior y achica letra y espacios en pantallas bajas antes que cortar.
  * La barra de navegación es fija (64 px, 80 px desde 768): el hero la descuenta con padding-top.
+ * 25-nov-2026 15:05 (Álvaro: «hay demasiado espacio entre secciones, hay que reducirlo en un 50%»): las secciones
+ * (.pt-pantalla) pasan de mínimo una pantalla a media pantalla y su padding vertical baja a la mitad (4.5rem → 2.25rem,
+ * 5.5rem → 2.75rem desde 768, 1.5rem → .75rem abajo). Las franjas de testimonios también (py-10/12 → py-5/6). El hero sigue
+ * midiendo una pantalla (lleva la cinta del taller pegada al borde inferior).
  */
 const PORTADA_CSS = `
-.pt-pantalla{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:4.5rem;padding-bottom:1.5rem}
+.pt-pantalla{min-height:50vh;min-height:50svh;display:flex;flex-direction:column;justify-content:center;padding-top:2.25rem;padding-bottom:.75rem}
 .pt-hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding-top:4rem}
 .pt-hero-main{flex:1 1 auto;padding-block:1.5rem}
 .pt-h1{font-size:2.125rem;line-height:1.14;margin-top:1rem;text-wrap:balance}
@@ -216,7 +221,7 @@ const PORTADA_CSS = `
   .pt-cinta-item i:last-child{display:none}
 }
 @media (min-width:768px){
-  .pt-pantalla{padding-top:5.5rem}
+  .pt-pantalla{padding-top:2.75rem}
   .pt-hero{padding-top:5rem}
   .pt-hero-main{padding-block:clamp(.5rem,2.2vh,2.5rem)}
   .pt-h1{font-size:clamp(2.25rem,7vh,4.25rem);line-height:1.1;margin-top:clamp(.75rem,2.2vh,1.5rem)}
@@ -517,7 +522,7 @@ function TarjetaTestimonio({ nombre, compacta = false }: { nombre: string; compa
 function FranjaTestimonios({ nombres }: { nombres: string[] }) {
   return (
     <section aria-label="Testimonios" className="border-y border-white/10 bg-white/[0.03]">
-      <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+      <div className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 sm:py-6">
         <ul className="grid gap-5 md:grid-cols-2">
           {nombres.map((n) => (
             <li key={n}>
@@ -575,11 +580,27 @@ function PortadaEs({ jooycar }: { jooycar?: { quote: string; name: string; compa
     <main className="relative w-full overflow-x-hidden bg-slate-950" id="home" aria-label="Contenido principal">
       <style dangerouslySetInnerHTML={{ __html: PORTADA_CSS }} />
 
-      {/* 1 · Hero: cinta del taller bajo el menú, una pregunta, dos botones y el panel. Mide una pantalla. */}
+      {/* 1 · Hero: una pregunta, dos botones, el panel con el asistente y la cinta del taller al fondo. Mide una pantalla. */}
       <section className="pt-hero relative isolate overflow-hidden" data-hero>
         <HeroFondo />
-        {/* Cinta a todo el ancho (18:13, Álvaro: «un banner rotando abajo del menú»). Lenta, se detiene con el mouse o el
-            foco, y con prefers-reduced-motion queda fija y centrada. */}
+        <div className="pt-hero-main mx-auto grid w-full max-w-6xl content-center gap-8 px-4 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-10">
+          <div className="min-w-0">
+            {/* En celular el panel no cabe: va solo el asistente de Álvaro tecleando, chico, sobre el texto. */}
+            <AsistenteDibujo className="mb-3 w-[4.5rem] lg:hidden [@media(max-height:620px)]:hidden" />
+            <p className="max-w-xl text-base font-medium leading-snug text-[#5fb2dd] [text-wrap:balance] sm:text-lg">{ES.kicker}</p>
+            <h1 className="pt-h1 max-w-4xl font-serif text-white">{ES.titulo}</h1>
+            <CtasHero />
+          </div>
+          <div className="hidden min-w-0 justify-end lg:flex">
+            <div className="pt-panel flex w-full min-w-0 justify-end">
+              {/* 25-nov-2026 15:00 (Álvaro): el asistente de Álvaro, el mismo del chat, tecleando frente a las tareas. */}
+              <AgenteTrabajando lang="es" avatar={<AsistenteDibujo />} />
+            </div>
+          </div>
+        </div>
+        {/* Cinta a todo el ancho. 25-nov-2026 14:50 (Álvaro): baja del menú al borde inferior de la primera pantalla, para
+            que se vea al abrir sin hacer scroll; mismo texto y link. Lenta, se detiene con el mouse o el foco, y con
+            prefers-reduced-motion queda fija y centrada. */}
         <Link href="/lista?src=portada-cinta" aria-label={ES.cinta.join(' · ')} className="pt-cinta">
           <span className="pt-cinta-pista" aria-hidden>
             {[0, 1].map((g) => (
@@ -600,18 +621,6 @@ function PortadaEs({ jooycar }: { jooycar?: { quote: string; name: string; compa
             ))}
           </span>
         </Link>
-        <div className="pt-hero-main mx-auto grid w-full max-w-6xl content-center gap-8 px-4 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-10">
-          <div className="min-w-0">
-            <p className="max-w-xl text-base font-medium leading-snug text-[#5fb2dd] [text-wrap:balance] sm:text-lg">{ES.kicker}</p>
-            <h1 className="pt-h1 max-w-4xl font-serif text-white">{ES.titulo}</h1>
-            <CtasHero />
-          </div>
-          <div className="hidden min-w-0 justify-end lg:flex">
-            <div className="pt-panel flex w-full min-w-0 justify-end">
-              <AgenteTrabajando lang="es" />
-            </div>
-          </div>
-        </div>
       </section>
 
       {/* 2 · Lo que da confianza, en la segunda pantalla: la historia del amigo, una clienta y la regla del freno. */}

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo, useCallback, useEffect, useRef, type FormEvent } from 'react';
+import { useState, useMemo, useCallback, useRef, type FormEvent } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Briefcase,
@@ -24,6 +24,8 @@ import {
   Mail,
   User,
   Phone,
+  ArrowRight,
+  CheckCircle2,
 } from 'lucide-react';
 import { useTranslation } from '@/lib/i18n';
 import { registrarLead } from '@/lib/productos/leads';
@@ -57,6 +59,14 @@ const PREGUNTAS = [1, 0, 2];
  * eventos, en el hilo de la visita. Si la persona salta el paso de datos, no se registra nada.
  * Pruebas (?qa, ?src=qa…, utm_source=qa… o navegador automatizado): no registra ni avisa, igual que el blog.
  * Una vez por correo y por sesión: si vuelve atrás o repite el diagnóstico con el mismo correo, no se duplica.
+ *
+ * 25-nov-2026 14:40 (Álvaro: «vamos a entregar el resultado y luego pedir los datos mejor»): se sacó el modal-muro que
+ * pedía nombre, correo y teléfono antes del resultado. Ahora el resultado sale apenas termina la tercera pregunta y los
+ * datos se piden en un bloque bajo los botones del resultado: nombre opcional y basta con correo o WhatsApp (uno de los
+ * dos). El envío no cambió: mismo evento `diagnostic_lead_capture` al dataLayer y mismo registrarLead (Fidelidapp con las
+ * mismas etiquetas, aviso a Slack y Lead de Meta). Si deja solo WhatsApp, Fidelidapp no lo recibe (la API exige correo),
+ * pero el aviso de Slack y el Lead de Meta sí salen (ver lib/productos/leads.ts).
+ * 14:45: bajo el formulario, «Otros servicios que podrían ayudarte más adelante» con las categorías no recomendadas.
  */
 // Etiqueta corta de cada alternativa, por posición original de la pregunta (0 = dolor, 1 = tipo de negocio, 2 = equipo).
 const ETIQUETAS: Record<number, { clave: string; valores: string[] }> = {
@@ -248,7 +258,7 @@ export default function DiagnosticContent() {
     () => new Array(questions.length).fill(null),
   );
   const [showResults, setShowResults] = useState(false);
-  const [showLeadModal, setShowLeadModal] = useState(false);
+  const [leadSent, setLeadSent] = useState(false);
   const [direction, setDirection] = useState(1);
 
   /* ---- Lead form state ---- */
@@ -256,7 +266,6 @@ export default function DiagnosticContent() {
   const [leadEmail, setLeadEmail] = useState('');
   const [leadPhone, setLeadPhone] = useState('');
   const [leadFormTouched, setLeadFormTouched] = useState(false);
-  const leadNameRef = useRef<HTMLInputElement>(null);
   // Correos ya registrados en esta carga (respaldo de sessionStorage).
   const registrados = useRef<Set<string>>(new Set());
 
@@ -291,6 +300,13 @@ export default function DiagnosticContent() {
     return top.map((e) => e[0]);
   }, [categoryScores]);
 
+  // Las categorías que el diagnóstico no recomendó, en el orden de su puntaje.
+  const otherCategories = useMemo(() => {
+    const entries = Object.entries(categoryScores) as [Category, number][];
+    entries.sort((a, b) => b[1] - a[1]);
+    return entries.map((e) => e[0]).filter((c) => !topCategories.includes(c));
+  }, [categoryScores, topCategories]);
+
   /* ---- Handlers ---- */
 
   const selectAnswer = useCallback(
@@ -307,7 +323,12 @@ export default function DiagnosticContent() {
           setDirection(1);
           setCurrentIndex((i) => i + 1);
         } else {
-          setShowLeadModal(true);
+          setShowResults(true);
+          try {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          } catch {
+            /* sin scroll */
+          }
         }
       }, 300);
     },
@@ -329,7 +350,7 @@ export default function DiagnosticContent() {
     setCurrentIndex(0);
     setSelectedAnswers(new Array(questions.length).fill(null));
     setShowResults(false);
-    setShowLeadModal(false);
+    setLeadSent(false);
     setDirection(1);
     setLeadName('');
     setLeadEmail('');
@@ -337,15 +358,18 @@ export default function DiagnosticContent() {
     setLeadFormTouched(false);
   }, [questions.length]);
 
-  /* ---- Lead modal handlers ---- */
+  /* ---- Lead form (bajo el resultado) ---- */
 
-  const isEmailValid = (email: string) => email.includes('@') && email.includes('.');
-
-  const isLeadFormValid =
-    leadName.trim().length > 0 &&
-    leadEmail.trim().length > 0 &&
-    isEmailValid(leadEmail.trim()) &&
-    leadPhone.trim().length > 0;
+  const isEmailValid = (email: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  const phoneDigits = leadPhone.replace(/\D/g, '');
+  const isPhoneValid = phoneDigits.length >= 8 && phoneDigits.length <= 15;
+  const emailTrim = leadEmail.trim();
+  const hasEmail = emailTrim.length > 0;
+  const hasPhone = leadPhone.trim().length > 0;
+  const emailError = hasEmail && !isEmailValid(emailTrim);
+  const phoneError = hasPhone && !isPhoneValid;
+  const missingContact = !hasEmail && !hasPhone;
+  const isLeadFormValid = !missingContact && !emailError && !phoneError;
 
   const handleLeadSubmit = useCallback(
     (e: FormEvent) => {
@@ -354,7 +378,7 @@ export default function DiagnosticContent() {
 
       if (!isLeadFormValid) return;
 
-      // Push GTM dataLayer event
+      // Push GTM dataLayer event (mismo evento y campos que antes)
       const w = window as typeof window & { dataLayer?: Record<string, unknown>[] };
       w.dataLayer = w.dataLayer || [];
       w.dataLayer.push({
@@ -367,10 +391,11 @@ export default function DiagnosticContent() {
         diagnostic_answers: PREGUNTAS.map((orig, i) => `${orig + 1}:${selectedAnswers[i] ?? ''}`).join(','),
       });
 
-      // Contacto a Fidelidapp + aviso a Slack (ver la nota de arriba). No se espera la respuesta: el resultado se muestra altiro.
+      // Contacto a Fidelidapp + aviso a Slack (ver la nota de arriba). No se espera la respuesta.
       const correo = leadEmail.trim().toLowerCase();
-      if (!esPrueba() && !registrados.current.has(correo) && primeraVez(correo)) {
-        registrados.current.add(correo);
+      const clave = correo || `tel:${leadPhone.replace(/[^\d+]/g, '')}`;
+      if (!esPrueba() && !registrados.current.has(clave) && primeraVez(clave)) {
+        registrados.current.add(clave);
         const respuestas: Record<string, string | undefined> = {};
         PREGUNTAS.forEach((orig, i) => {
           const a = selectedAnswers[i];
@@ -384,7 +409,7 @@ export default function DiagnosticContent() {
           /* sin ref */
         }
         void registrarLead({
-          nombre: leadName.trim(),
+          nombre: leadName.trim() || 'Sin nombre',
           correo,
           whatsapp: leadPhone.trim(),
           producto: 'diagnostico',
@@ -393,33 +418,10 @@ export default function DiagnosticContent() {
         });
       }
 
-      setShowLeadModal(false);
-      setShowResults(true);
+      setLeadSent(true);
     },
     [leadName, leadEmail, leadPhone, topCategories, selectedAnswers, isLeadFormValid],
   );
-
-  const handleLeadSkip = useCallback(() => {
-    setShowLeadModal(false);
-    setShowResults(true);
-  }, []);
-
-  // Close modal on Escape key
-  useEffect(() => {
-    if (!showLeadModal) return;
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') handleLeadSkip();
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [showLeadModal, handleLeadSkip]);
-
-  // Focus first input when modal opens
-  useEffect(() => {
-    if (showLeadModal) {
-      setTimeout(() => leadNameRef.current?.focus(), 100);
-    }
-  }, [showLeadModal]);
 
   /* ---- Current question data ---- */
 
@@ -641,6 +643,134 @@ export default function DiagnosticContent() {
                   </a>
                 </motion.div>
 
+                {/* Datos, después del resultado (25-nov-2026): sin muro, basta correo o WhatsApp */}
+                <motion.div
+                  variants={itemVariants}
+                  id="recibir-diagnostico"
+                  className="rounded-2xl border border-white/[0.08] bg-white/[0.03] p-6 md:p-8 mb-10"
+                >
+                  {leadSent ? (
+                    <div className="flex items-start gap-3" role="status" aria-live="polite">
+                      <CheckCircle2 className="w-6 h-6 text-emerald-400 shrink-0 mt-0.5" aria-hidden />
+                      <div>
+                        <p className="text-white text-lg font-medium">
+                          {leadName.trim() ? `Listo, ${leadName.trim().split(' ')[0]}.` : 'Listo.'} Recibimos tus datos.
+                        </p>
+                        <p className="text-white/60 text-base font-light mt-1 leading-relaxed">
+                          Te vamos a escribir {leadEmail.trim() ? 'a tu correo' : 'por WhatsApp'} con este diagnóstico y los pasos recomendados.
+                        </p>
+                      </div>
+                    </div>
+                  ) : (
+                    <>
+                      <h3 className="text-white text-lg md:text-xl font-medium leading-snug">
+                        ¿Quieres que te mandemos este diagnóstico con las recomendaciones paso a paso?
+                      </h3>
+                      <p className="text-white/50 text-base font-light mt-2 mb-5">
+                        Déjanos tu correo o tu WhatsApp. Con uno de los dos basta.
+                      </p>
+                      <form onSubmit={handleLeadSubmit} noValidate className="space-y-3">
+                        <div>
+                          <label htmlFor="lead-name" className="block text-sm text-white/60 mb-1">Nombre (opcional)</label>
+                          <div className="relative">
+                            <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30 pointer-events-none" />
+                            <input
+                              id="lead-name"
+                              type="text"
+                              autoComplete="given-name"
+                              placeholder="Tu nombre"
+                              value={leadName}
+                              onChange={(e) => setLeadName(e.target.value)}
+                              className="w-full min-h-[48px] pl-10 pr-4 py-3 rounded-lg bg-white/[0.04] border border-white/[0.08] text-white text-base font-light placeholder:text-white/30 outline-none transition-colors focus:border-accent/40 focus:bg-white/[0.06]"
+                            />
+                          </div>
+                        </div>
+                        <div>
+                          <label htmlFor="lead-email" className="block text-sm text-white/60 mb-1">Correo</label>
+                          <div className="relative">
+                            <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30 pointer-events-none" />
+                            <input
+                              id="lead-email"
+                              type="email"
+                              inputMode="email"
+                              autoComplete="email"
+                              placeholder="tu@correo.cl"
+                              value={leadEmail}
+                              onChange={(e) => setLeadEmail(e.target.value)}
+                              aria-invalid={leadFormTouched && (emailError || missingContact)}
+                              className={`w-full min-h-[48px] pl-10 pr-4 py-3 rounded-lg bg-white/[0.04] border text-white text-base font-light placeholder:text-white/30 outline-none transition-colors focus:border-accent/40 focus:bg-white/[0.06] ${leadFormTouched && (emailError || missingContact) ? 'border-red-500/50' : 'border-white/[0.08]'}`}
+                            />
+                          </div>
+                          {leadFormTouched && emailError && (
+                            <p className="text-red-400/90 text-sm mt-1 ml-1">Revisa el correo, parece que le falta algo.</p>
+                          )}
+                        </div>
+                        <div>
+                          <label htmlFor="lead-phone" className="block text-sm text-white/60 mb-1">WhatsApp</label>
+                          <div className="relative">
+                            <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30 pointer-events-none" />
+                            <input
+                              id="lead-phone"
+                              type="tel"
+                              inputMode="tel"
+                              autoComplete="tel"
+                              placeholder="+56 9 1234 5678"
+                              value={leadPhone}
+                              onChange={(e) => setLeadPhone(e.target.value)}
+                              aria-invalid={leadFormTouched && (phoneError || missingContact)}
+                              className={`w-full min-h-[48px] pl-10 pr-4 py-3 rounded-lg bg-white/[0.04] border text-white text-base font-light placeholder:text-white/30 outline-none transition-colors focus:border-accent/40 focus:bg-white/[0.06] ${leadFormTouched && (phoneError || missingContact) ? 'border-red-500/50' : 'border-white/[0.08]'}`}
+                            />
+                          </div>
+                          {leadFormTouched && phoneError && (
+                            <p className="text-red-400/90 text-sm mt-1 ml-1">Revisa el número, con código de país si puedes.</p>
+                          )}
+                        </div>
+                        {leadFormTouched && missingContact && (
+                          <p className="text-red-400/90 text-sm ml-1" role="alert">Escribe tu correo o tu WhatsApp para poder mandártelo.</p>
+                        )}
+                        <button
+                          type="submit"
+                          className="w-full min-h-[52px] py-3.5 rounded-full bg-rosa text-[#0f172a] font-bold text-base hover:bg-[#ff5c9f] transition-all duration-300 cursor-pointer shadow-rosa"
+                        >
+                          Mándame el diagnóstico
+                        </button>
+                      </form>
+                    </>
+                  )}
+                </motion.div>
+
+                {/* Otros servicios (25-nov-2026 14:45): las categorías no recomendadas, en tono secundario */}
+                {otherCategories.length > 0 && (
+                  <motion.div variants={itemVariants} className="mb-10">
+                    <h3 className="text-white/70 text-base font-medium mb-3">
+                      {t.pages.diagnostic.otherServicesHeading}
+                    </h3>
+                    <ul className="divide-y divide-white/[0.06] rounded-xl border border-white/[0.06]">
+                      {otherCategories.map((cat) => {
+                        const catData = t.pages.diagnostic.categories[cat];
+                        const CatIcon = CATEGORY_ICONS[cat];
+                        return (
+                          <li key={cat}>
+                            <a
+                              href={catData.href}
+                              data-track-location="diagnostico_otros"
+                              className="flex items-center gap-3 px-4 py-3 min-h-[56px] text-white/60 hover:text-white hover:bg-white/[0.03] transition-colors"
+                            >
+                              <CatIcon className="w-4 h-4 text-white/40 shrink-0" aria-hidden />
+                              <span className="min-w-0 flex-1">
+                                <span className="block text-base text-white/80">{catData.title}</span>
+                                <span className="block text-sm font-light text-white/50 leading-snug">{catData.resumen}</span>
+                              </span>
+                              <span className="sr-only">{t.pages.diagnostic.otherServicesLink}</span>
+                              <ArrowRight className="w-4 h-4 text-white/30 shrink-0" aria-hidden />
+                            </a>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </motion.div>
+                )}
+
                 {/* Retake */}
                 <motion.div
                   variants={itemVariants}
@@ -659,150 +789,6 @@ export default function DiagnosticContent() {
         </AnimatePresence>
       </div>
 
-      {/* ---- Lead Capture Modal ---- */}
-      <AnimatePresence>
-        {showLeadModal && !showResults && (
-          <motion.div
-            key="lead-modal-overlay"
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm px-4"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            onClick={handleLeadSkip}
-          >
-            <motion.div
-              className="relative w-full max-w-md rounded-2xl border border-white/[0.08] bg-slate-900 p-8"
-              initial={{ opacity: 0, scale: 0.92, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.92, y: 20 }}
-              transition={{ duration: 0.3, ease: EASE_SMOOTH }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              {/* Icon */}
-              <div className="flex justify-center mb-5">
-                <div className="w-14 h-14 rounded-full bg-accent/10 border border-accent/20 flex items-center justify-center">
-                  <Sparkles className="w-7 h-7 text-accent" />
-                </div>
-              </div>
-
-              {/* Heading */}
-              <h2 className="text-2xl font-light text-white text-center mb-2">
-                Tu diagnóstico está listo
-              </h2>
-              <p className="text-white/40 text-sm font-light text-center mb-6 leading-relaxed">
-                Déjanos tus datos para enviarte el resultado detallado y recomendaciones personalizadas.
-              </p>
-
-              {/* Form */}
-              <form onSubmit={handleLeadSubmit} noValidate className="space-y-4">
-                {/* Nombre */}
-                <div>
-                  <label htmlFor="lead-name" className="sr-only">Nombre</label>
-                  <div className="relative">
-                    <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30 pointer-events-none" />
-                    <input
-                      ref={leadNameRef}
-                      id="lead-name"
-                      type="text"
-                      placeholder="Nombre"
-                      value={leadName}
-                      onChange={(e) => setLeadName(e.target.value)}
-                      className={`
-                        w-full pl-10 pr-4 py-3 rounded-lg bg-white/[0.04] border text-white text-sm font-light
-                        placeholder:text-white/30 outline-none transition-colors
-                        focus:border-accent/40 focus:bg-white/[0.06]
-                        ${leadFormTouched && !leadName.trim() ? 'border-red-500/50' : 'border-white/[0.08]'}
-                      `}
-                    />
-                  </div>
-                  {leadFormTouched && !leadName.trim() && (
-                    <p className="text-red-400/80 text-xs mt-1 ml-1">Ingresa tu nombre</p>
-                  )}
-                </div>
-
-                {/* Email */}
-                <div>
-                  <label htmlFor="lead-email" className="sr-only">Email</label>
-                  <div className="relative">
-                    <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30 pointer-events-none" />
-                    <input
-                      id="lead-email"
-                      type="email"
-                      placeholder="Email"
-                      value={leadEmail}
-                      onChange={(e) => setLeadEmail(e.target.value)}
-                      className={`
-                        w-full pl-10 pr-4 py-3 rounded-lg bg-white/[0.04] border text-white text-sm font-light
-                        placeholder:text-white/30 outline-none transition-colors
-                        focus:border-accent/40 focus:bg-white/[0.06]
-                        ${leadFormTouched && (!leadEmail.trim() || !isEmailValid(leadEmail.trim())) ? 'border-red-500/50' : 'border-white/[0.08]'}
-                      `}
-                    />
-                  </div>
-                  {leadFormTouched && !leadEmail.trim() && (
-                    <p className="text-red-400/80 text-xs mt-1 ml-1">Ingresa tu email</p>
-                  )}
-                  {leadFormTouched && leadEmail.trim() && !isEmailValid(leadEmail.trim()) && (
-                    <p className="text-red-400/80 text-xs mt-1 ml-1">Ingresa un email válido</p>
-                  )}
-                </div>
-
-                {/* Phone */}
-                <div>
-                  <label htmlFor="lead-phone" className="sr-only">Teléfono / WhatsApp</label>
-                  <div className="relative">
-                    <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30 pointer-events-none" />
-                    <input
-                      id="lead-phone"
-                      type="tel"
-                      placeholder="Teléfono / WhatsApp"
-                      value={leadPhone}
-                      onChange={(e) => setLeadPhone(e.target.value)}
-                      className={`
-                        w-full pl-10 pr-4 py-3 rounded-lg bg-white/[0.04] border text-white text-sm font-light
-                        placeholder:text-white/30 outline-none transition-colors
-                        focus:border-accent/40 focus:bg-white/[0.06]
-                        ${leadFormTouched && !leadPhone.trim() ? 'border-red-500/50' : 'border-white/[0.08]'}
-                      `}
-                    />
-                  </div>
-                  {leadFormTouched && !leadPhone.trim() && (
-                    <p className="text-red-400/80 text-xs mt-1 ml-1">Ingresa tu teléfono</p>
-                  )}
-                </div>
-
-                {/* Submit */}
-                <button
-                  type="submit"
-                  disabled={leadFormTouched && !isLeadFormValid}
-                  className={`
-                    w-full py-3.5 rounded-full text-white font-medium text-sm transition-all duration-300
-                    ${
-                      leadFormTouched && !isLeadFormValid
-                        ? 'bg-rosa/40 cursor-not-allowed'
-                        : 'bg-rosa hover:bg-[#ff5c9f] cursor-pointer shadow-rosa'
-                    }
-                  `}
-                >
-                  Ver mi diagnóstico
-                </button>
-              </form>
-
-              {/* Skip link */}
-              <div className="text-center mt-4">
-                <button
-                  type="button"
-                  onClick={handleLeadSkip}
-                  className="text-white/30 text-xs font-light hover:text-white/50 hover:underline transition-colors cursor-pointer"
-                >
-                  Ver resultados sin registrarme
-                </button>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </main>
   );
 }

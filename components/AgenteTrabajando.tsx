@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useSyncExternalStore } from 'react';
+import { useEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { BarChart3, Check, Clock, FileText, Inbox, PauseCircle } from 'lucide-react';
 
@@ -18,7 +18,7 @@ type Lang = 'es' | 'en';
 
 const COPY = {
   es: {
-    cabecera: 'Asistente · tu bandeja',
+    cabecera: 'Asistente de Álvaro · tu bandeja',
     estado: { trabajando: 'Trabajando', esperando: 'Esperando tu OK', alDia: 'Al día' },
     tareas: [
       { titulo: 'Correo de un cliente', nota: 'Pregunta por plazos' },
@@ -82,7 +82,8 @@ const subRM = (cb: () => void) => {
 };
 const leerRM = () => window.matchMedia(RM).matches;
 
-export default function AgenteTrabajando({ lang = 'es', compacto = false }: { lang?: Lang; compacto?: boolean }) {
+// `avatar` (25-nov-2026): dibujo del asistente de Álvaro a la izquierda de la cabecera, asomándose sobre el borde del panel.
+export default function AgenteTrabajando({ lang = 'es', compacto = false, avatar }: { lang?: Lang; compacto?: boolean; avatar?: ReactNode }) {
   const c = COPY[lang];
   const [idx, setIdx] = useState(0);
   // Con reduced-motion se muestra el cuadro final, quieto (snapshot de servidor: false).
@@ -103,15 +104,18 @@ export default function AgenteTrabajando({ lang = 'es', compacto = false }: { la
     <div
       className={`relative w-full min-w-0 rounded-2xl border border-white/10 bg-slate-900/70 p-4 text-left shadow-[0_0_60px_-20px_rgba(33,117,161,0.6)] backdrop-blur-sm sm:p-5 ${compacto ? 'max-w-md' : 'max-w-lg'}`}
       role="img"
-      aria-label={lang === 'en' ? 'Demo: an agent processes four tasks and asks before sending a proposal.' : 'Demostración: un agente procesa cuatro tareas y pregunta antes de enviar una propuesta.'}
+      aria-label={lang === 'en' ? 'Demo: an assistant processes four tasks and asks before sending a proposal.' : 'Demostración: el asistente de Álvaro responde un correo, arma una propuesta, hace un seguimiento y prepara un reporte, y pregunta antes de enviar la propuesta.'}
     >
       {/* Cabecera */}
-      <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="flex items-end gap-3">
+      {avatar ? <div className="-mt-14 w-24 shrink-0">{avatar}</div> : null}
+      <div className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-2">
         <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent">{c.cabecera}</p>
         <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider ${esperando ? 'border-amber-400/40 text-amber-200' : 'border-white/10 text-slate-300'}`}>
           <span className={`h-1.5 w-1.5 rounded-full ${esperando ? 'bg-amber-400' : q.activa === 4 ? 'bg-emerald-400' : 'bg-accent'} ${quieto || q.activa === 4 ? '' : 'animate-pulse'}`} />
           {estado}
         </span>
+      </div>
       </div>
 
       {/* Tareas */}

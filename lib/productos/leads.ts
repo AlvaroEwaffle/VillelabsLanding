@@ -25,7 +25,7 @@ const CLAVE_COLA = 'villelab_leads_pendientes';
 /** «cotizador-agentes»: pidió que le manden su cotización de agentes desde /cotizador (borrador 12-nov-2026). */
 /** «lista-taller»: pidió en /lista que le avisen por correo cuando abran las inscripciones del taller del 2-dic (19-nov-2026). */
 /** «blog-novedades»: dejó nombre y correo al final de una nota del blog para recibir novedades y el detalle del taller (21-nov-2026). */
-/** «diagnostico»: dejó nombre, correo y teléfono al terminar las 3 preguntas de /diagnostic (24-nov-2026). */
+/** «diagnostico»: dejó correo y/o WhatsApp (nombre opcional) bajo el resultado de /diagnostic (24-nov-2026; desde el 25-nov, después del resultado). */
 export type ProductoLead =
   | 'esqueleto'
   | 'workshop'
@@ -113,16 +113,26 @@ function guardarCola(cola: Pendiente[]) {
 
 /** Registra un lead en Fidelidapp. Nunca lanza: si falla, lo deja en la cola local para reintentar. */
 export async function registrarLead(datos: DatosLead): Promise<boolean> {
-  if (typeof window === 'undefined' || !datos.correo?.trim()) return false;
+  if (typeof window === 'undefined') return false;
+  // 25-nov-2026 (/diagnostic): se puede dejar solo el WhatsApp. /api/landing/register exige correo, así que sin correo
+  // el contacto no entra a Fidelidapp, pero sí sale el aviso a Slack (con el número) y el Lead de Meta.
+  const soloWhatsapp = !datos.correo?.trim() && Boolean((datos.whatsapp ?? '').replace(/[^\d]/g, ''));
+  if (!datos.correo?.trim() && !soloWhatsapp) return false;
   // Los UTM de la visita (lib/productos/utm.ts) viajan en los detalles de todo lead, para atribuir por canal.
   const propios = datos.detalles ?? {};
   const utm = leerUtm();
   datos = { ...datos, detalles: datos.avisoDetallesPrimero ? { ...propios, ...utm } : { ...utm, ...propios } };
   const cuerpo = armarCuerpo(datos);
   // Aviso al Slack de Villelabs (en el hilo de la visita), salga o no el registro en Fidelidapp.
-  registrarEvento('lead', { detalle: datos.producto, nombre: datos.nombre, correo: datos.correo, datos: datos.detalles ?? {} });
+  registrarEvento('lead', {
+    detalle: datos.producto,
+    nombre: datos.nombre,
+    correo: soloWhatsapp ? `WhatsApp ${(datos.whatsapp ?? '').replace(/[^\d+]/g, '')}` : datos.correo,
+    datos: datos.detalles ?? {},
+  });
   // Con utm_source=qa o navegador automatizado, eventoPixel no manda el Lead a Meta (lib/productos/pixel.ts).
   eventoPixel('Lead', { content_name: datos.producto });
+  if (soloWhatsapp) return true;
   const ok = await enviar(cuerpo);
   if (!ok) guardarCola([...leerCola(), { cuerpo, intentos: 1, fecha: new Date().toISOString() }]);
   // Si la red respondió, aprovecha de despachar lo que haya quedado pendiente de antes.
