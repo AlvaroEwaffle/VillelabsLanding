@@ -24,6 +24,9 @@ import { getLenis } from '@/lib/lenis';
 import { eventosActivos, experimento, registrarEvento, sid } from '@/lib/productos/eventos';
 import { leerUtm } from '@/lib/productos/utm';
 
+/** Acuse del primer mensaje (Álvaro, 25-nov-2026: sin «en un ratito», que sonaba a horas). */
+const ACUSE = 'Recibido. Ya te comento cómo podemos ayudarte.';
+
 type Msg = { de: 'bot' | 'yo'; texto: string; ts?: string };
 type Estado = { t?: string; k: string; msgs: Msg[]; desde?: string; ultimoEnvio?: number; pidioWa?: boolean; dejoWa?: boolean };
 
@@ -303,9 +306,10 @@ export default function ChatChibi() {
       actualizar((s) => ({
         ...s,
         ultimoEnvio: Date.now(),
-        msgs: [...s.msgs, { de: 'yo', texto: v }, { de: 'bot', texto: 'Recibido. Te respondo aquí en un ratito, no cierres esta página. (modo prueba: este mensaje no se envía)' }],
+        msgs: [...s.msgs, { de: 'yo', texto: v }],
       }));
       setTexto('');
+      window.setTimeout(() => actualizar((s) => ({ ...s, msgs: [...s.msgs, { de: 'bot', texto: `${ACUSE} (modo prueba: este mensaje no se envía)` }] })), 2500);
       return;
     }
     setEnviando(true);
@@ -318,8 +322,19 @@ export default function ChatChibi() {
         ...s,
         t: t ?? s.t,
         ultimoEnvio: Date.now(),
-        msgs: primera ? [...s.msgs, { de: 'bot', texto: 'Recibido. Te respondo aquí en un ratito, no cierres esta página.' }] : s.msgs,
       }));
+      // Acuse a los 2,5 s (Álvaro, 25-nov: «que se tome unos 2 o 3 segundos»), solo en el primer mensaje.
+      if (primera)
+        window.setTimeout(
+          () =>
+            actualizar((s) => {
+              // Si la respuesta real ya llegó, el acuse sobra.
+              const iYo = s.msgs.map((m) => m.de).lastIndexOf('yo');
+              if (s.msgs.some((m, i) => i > iYo && m.de === 'bot' && !!m.ts)) return s;
+              return { ...s, msgs: [...s.msgs, { de: 'bot', texto: ACUSE }] };
+            }),
+          2500,
+        );
       registrarEvento('chat', { detalle: 'escribió un mensaje en el chat' });
     } catch {
       setError('No se pudo enviar. Prueba de nuevo.');
