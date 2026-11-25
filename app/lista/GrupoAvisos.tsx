@@ -11,11 +11,14 @@ import { TALLER } from '@/lib/productos/taller';
 
 export default function GrupoAvisos({
   titulo = 'Último paso: entra al grupo de avisos del taller',
+  texto = 'Es un grupo solo de avisos: ahí aviso primero cuando abra las inscripciones.',
   alTocar,
   alCopiar,
   className = '',
 }: {
   titulo?: string;
+  /** Modo apertura (25-nov-2026): ya abrieron las inscripciones, así que no se dice «cuando abra». */
+  texto?: string;
   alTocar?: () => void;
   alCopiar?: () => void;
   className?: string;
@@ -54,7 +57,7 @@ export default function GrupoAvisos({
     <div className={`rounded-2xl border border-[#2175a1]/50 bg-[#2175a1]/15 p-4 text-left ${className}`}>
       <p className="font-serif text-[1.3rem] leading-snug text-white">{titulo}</p>
       <p className="mt-2 text-[15px] leading-snug text-slate-200">
-        Es un grupo solo de avisos: ahí aviso primero cuando abra las inscripciones.
+        {texto}
       </p>
       <a
         href={TALLER.grupo}

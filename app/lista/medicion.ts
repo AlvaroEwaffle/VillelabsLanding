@@ -17,6 +17,7 @@
 // EXP-26 encendido (interruptor EXP26_SOBRE en sorteo.ts): los mismos textos con v=26A | v=26B («lista · v=26B · botón 1 · src=X»)
 // y la etiqueta «[EXP-26 A|B]» en Slack; GA4 recibe v=26A|26B. El botón de la pantalla nueva (26B) se mide como «botón 1», igual que
 // el de la pantalla de hoy: la comparación es botón 1 contra botón 1. El registro por correo queda con version:26a|26b.
+//   - Compra → «lista · v=26A · compra preventa|normal · src=X» + GA4 lista_compra { src, v, modo } (modo apertura, apertura.ts)
 // Pruebas: ?src=qa…, ?qa o navigator.webdriver no mandan nada (ni Slack ni GA4). En localhost eventos.ts no manda a Slack.
 // Lector: ~/.claude/embudo-villelab/lista-boton.mjs (lee el formato viejo «lista · src=» y el nuevo, por versión y botón).
 
@@ -184,6 +185,21 @@ export function medirToque(boton: 1 | 2 | 3 | 'fijo') {
   avisoInmediato(`lista · v=${v} · botón ${boton} · src=${src}`, v);
   try {
     conGtag().gtag!('event', 'lista_boton', { src, v, boton, send_to: MEDICION_GA4, transport_type: 'beacon' });
+  } catch {
+    /* sin GA4 igual navega */
+  }
+}
+
+/**
+ * Modo apertura (25-nov-2026, app/lista/apertura.ts): toque del botón de compra de Hotmart. Sale en el mismo toque, sin esperar.
+ * «lista · v=26A · compra preventa · src=X» + GA4 lista_compra { src, v, modo }. No cuenta como «botón N» (eso es el grupo).
+ */
+export function medirCompra(modo: 'preventa' | 'normal') {
+  const { src, prueba, v } = visitaLista();
+  if (prueba) return;
+  avisoInmediato(`lista · v=${v} · compra ${modo} · src=${src}`, v);
+  try {
+    conGtag().gtag!('event', 'lista_compra', { src, v, modo, send_to: MEDICION_GA4, transport_type: 'beacon' });
   } catch {
     /* sin GA4 igual navega */
   }

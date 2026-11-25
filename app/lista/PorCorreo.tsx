@@ -20,7 +20,10 @@ import { EXP25_GRACIAS_HOJA, EXP25_HOJA_HREF, EXP25_HOJA_TEXTO } from './textos'
 // fuera de villelab.com. registrarLead deja el lead en la cola local y lo avisa a Slack igual; por eso, si hay conexión,
 // se muestra el éxito, y solo sin conexión se pide reintentar.
 
-export default function PorCorreo({ lugar, className = '' }: { lugar: 1 | 2; className?: string }) {
+// Modo apertura (25-nov-2026, app/lista/apertura.ts): `apertura` cambia solo los textos (ya abrieron las inscripciones: el correo
+// es para avisos del taller, no para «cuando abra»). El registro y la medición son los mismos.
+export default function PorCorreo({ lugar, className = '', apertura = false }: { lugar: 1 | 2; className?: string; apertura?: boolean }) {
+  const gracias = apertura ? 'Listo. Te escribo al correo con los avisos del taller.' : 'Listo. Te escribo al correo cuando abra las inscripciones.';
   const id = useId();
   const [abierto, setAbierto] = useState(false);
   const [nombre, setNombre] = useState('');
@@ -75,7 +78,7 @@ export default function PorCorreo({ lugar, className = '' }: { lugar: 1 | 2; cla
         onClick={alternar}
         className="mx-auto flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 px-2 text-[15px] font-medium text-[#5fb2dd] underline decoration-[#5fb2dd]/40 underline-offset-4 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5fb2dd]"
       >
-        Prefiero que me avises por correo
+        {apertura ? '¿Aún no te decides? Anótate para recibir avisos' : 'Prefiero que me avises por correo'}
         <ChevronDown className={`h-4 w-4 transition-transform motion-reduce:transition-none ${abierto ? 'rotate-180' : ''}`} aria-hidden />
       </button>
       <div id={`${id}-panel`} hidden={!abierto} data-sin-barra={abierto ? '' : undefined} className="mt-2 rounded-2xl border border-white/10 bg-white/[0.04] p-4">
@@ -83,7 +86,7 @@ export default function PorCorreo({ lugar, className = '' }: { lugar: 1 | 2; cla
           // EXP-25 B: la hoja va en pantalla (no se promete por correo: desde villelab.com cae en spam). Fuera de 25B, igual que hoy.
           conHoja(visitaLista().v) ? (
             <div role="status">
-              <p className="text-base text-white">Listo. Te escribo al correo cuando abra las inscripciones.</p>
+              <p className="text-base text-white">{gracias}</p>
               <p className="mt-3 text-[15px] leading-snug text-slate-200">
                 {EXP25_GRACIAS_HOJA}{' '}
                 <a href={EXP25_HOJA_HREF} onClick={medirHoja} className="font-semibold text-[#5fb2dd] underline underline-offset-4 hover:text-white">
@@ -95,9 +98,9 @@ export default function PorCorreo({ lugar, className = '' }: { lugar: 1 | 2; cla
             // 23-nov-2026: el registro ya salió; en vez de terminar aquí siguen 3 preguntas opcionales y el grupo (Calificacion.tsx).
             <div>
               <p role="status" className="text-base text-white">
-                Listo. Te escribo al correo cuando abra las inscripciones.
+                {gracias}
               </p>
-              <Calificacion />
+              <Calificacion apertura={apertura} />
             </div>
           )
         ) : (
@@ -140,11 +143,13 @@ export default function PorCorreo({ lugar, className = '' }: { lugar: 1 | 2; cla
               disabled={estado === 'enviando'}
               className="inline-flex min-h-[48px] w-full items-center justify-center rounded-full border border-white/25 px-6 text-base font-semibold text-white transition hover:border-[#5fb2dd] disabled:opacity-60"
             >
-              {estado === 'enviando' ? 'Enviando…' : 'Avísame por correo'}
+              {estado === 'enviando' ? 'Enviando…' : apertura ? 'Recibir avisos' : 'Avísame por correo'}
             </button>
             {/* Revisor 19-nov: para qué se usa el correo y cómo darse de baja, junto al botón. */}
             <p className="text-xs leading-relaxed text-slate-400">
-              Solo uso tu correo para escribirte sobre este taller: la apertura y los recordatorios. Cada correo trae cómo darte de baja.{' '}
+              {apertura
+                ? 'Solo uso tu correo para escribirte sobre este taller: avisos y recordatorios.'
+                : 'Solo uso tu correo para escribirte sobre este taller: la apertura y los recordatorios.'} Cada correo trae cómo darte de baja.{' '}
               <a href="/privacidad" className="text-[#5fb2dd] underline underline-offset-2 hover:text-white">
                 Privacidad
               </a>

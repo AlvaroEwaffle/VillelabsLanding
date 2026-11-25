@@ -36,6 +36,11 @@ export default function PixelMeta() {
     const alClic = (e: MouseEvent) => {
       const a = (e.target as HTMLElement | null)?.closest('a') as HTMLAnchorElement | null;
       if (!a || !/pay\.hotmart\.com/.test(a.href)) return;
+      // 25-nov-2026: el taller en vivo del 2-dic (W108661224N) con su valor según la oferta (preventa USD 19 · normal USD 37).
+      if (/W108661224N/.test(a.href)) {
+        eventoPixel('InitiateCheckout', { content_name: 'Taller', currency: 'USD', value: /off=aggzufeu/.test(a.href) ? 37 : 19 });
+        return;
+      }
       const producto = /H108396355K/.test(a.href) ? 'Guía 1' : 'Curso';
       // 13-nov-2026 (pedido de ads-villelab para la campaña de ventas): el curso lleva su valor (PRECIO_FUNDADOR). Con
       // utm_source=qa o navegador automatizado no sale (eventoPixel, lib/productos/pixel.ts).

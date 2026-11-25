@@ -14,6 +14,8 @@ import TextoExp25, { CSS_EXP25 } from './Exp25';
 import Pantalla26, { CSS_EXP26 } from './Pantalla26';
 import { EXP26_SOBRE, SCRIPT_SORTEO } from './sorteo';
 import { EXP25_RECUADRO, NOTA_GRUPO } from './textos';
+import PantallaApertura from './PantallaApertura';
+import { CSS_APERTURA, SCRIPT_APERTURA } from './apertura';
 
 // /lista?src=<origen> — puerta medida al grupo de WhatsApp del taller del mié 2-dic-2026 (18-nov-2026, propuesta del
 // embudo-analista). Mide la carga («🧭 lista · src=…» en #revenue-villelab y GA4 lista_click con src) y el toque del botón
@@ -31,12 +33,13 @@ import { EXP25_RECUADRO, NOTA_GRUPO } from './textos';
 // cierre, y barra fija inferior con el botón (solo B, «botón fijo»). Los textos corregidos por el revisor mandan: solo se acortan.
 
 const OG_TITULO = 'Taller en vivo: arma el asistente de IA de tu WhatsApp · miércoles 2 de diciembre';
-const OG_DESCRIPCION = '90 minutos en vivo, 17:00 de Chile. Entra al grupo donde aviso primero cuando abra las inscripciones.';
+// 25-nov-2026 (revisor, modo apertura): textos fijos que valen antes y después de abrir las inscripciones.
+const OG_DESCRIPCION = '90 minutos en vivo por videollamada. Miércoles 2 de diciembre, 17:00 de Chile.';
 const OG_ALT = 'Taller en vivo: arma el asistente de IA de tu WhatsApp. Miércoles 2 de diciembre, 17:00 de Chile, 90 minutos';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Grupo del taller · Villelab' },
-  description: 'Entra al grupo de WhatsApp del taller en vivo.',
+  title: { absolute: 'Taller en vivo · Villelab' },
+  description: 'Taller en vivo por videollamada: arma tu asistente de IA y conéctalo a WhatsApp Web. Miércoles 2 de diciembre, 17:00 de Chile, 90 minutos.',
   robots: { index: false, follow: false },
   // 19-nov-2026: tarjeta propia para el DM de Instagram (antes heredaba la del sitio y no se entendía que era el taller).
   openGraph: {
@@ -56,7 +59,8 @@ const fraunces = Fraunces({ variable: '--font-fraunces', subsets: ['latin'], wei
 // La cola nace oculta y solo se muestra con data-exp24="B" en <html> (lo pone SCRIPT_EXP24 antes de pintarla): sin parpadeo.
 // EXP-25 encendido suma CSS_EXP25 (texto A o B según data-exp25); apagado es cadena vacía y el CSS queda igual que hoy.
 // EXP-26 encendido suma CSS_EXP26 (pantalla 1 de hoy o la nueva según data-exp26); apagado es cadena vacía.
-const CSS_EXP24 = `.cola-b{display:none}html[data-exp24="B"] .cola-b{display:block}${CSS_ANIMAR}${CSS_EXP25}${CSS_EXP26}`;
+// Modo apertura (25-nov-2026, app/lista/apertura.ts) va al final: esconde la pantalla de hoy, la de EXP-26 B y la cola.
+const CSS_EXP24 = `.cola-b{display:none}html[data-exp24="B"] .cola-b{display:block}${CSS_ANIMAR}${CSS_EXP25}${CSS_EXP26}${CSS_APERTURA}`;
 
 type Item = { icono: LucideIcon; titulo: string; texto: string };
 
@@ -160,11 +164,15 @@ export default function ListaPage() {
   return (
     <main className={`${fraunces.variable} min-h-[100svh] bg-[#0f172a] text-slate-200`}>
       <script dangerouslySetInnerHTML={{ __html: SCRIPT_SORTEO }} />
+      <script dangerouslySetInnerHTML={{ __html: SCRIPT_APERTURA }} />
       <style dangerouslySetInnerHTML={{ __html: CSS_EXP24 }} />
       <MedirLista />
 
       {/* Pantalla 1 · igual en A y B · el botón tiene que quedar dentro de 360×640. */}
-      <section className={`mx-auto max-w-sm px-4 pb-10 pt-5 text-center${EXP26_SOBRE ? ' p26-a' : ''}`}>
+      {/* Modo apertura: desde el jue 26-nov 19:00 de Chile (o forzado) esta pantalla y la de EXP-26 B se esconden. */}
+      <PantallaApertura />
+
+      <section className={`pantalla-hoy mx-auto max-w-sm px-4 pb-10 pt-5 text-center${EXP26_SOBRE ? ' p26-a' : ''}`}>
         {/* 18-nov-2026 (pedido de Álvaro): el chibi de la marca; con el rediseño, 56 px. */}
         <img
           src="/chat/chibi-feliz.webp"

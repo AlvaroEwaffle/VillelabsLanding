@@ -49,7 +49,7 @@ const PREGUNTAS: Pregunta[] = [
   },
 ];
 
-export default function Calificacion() {
+export default function Calificacion({ apertura = false }: { apertura?: boolean }) {
   const [paso, setPaso] = useState(0);
   const [respuestas, setRespuestas] = useState<Respuestas>({});
   const caja = useRef<HTMLDivElement>(null);
@@ -81,7 +81,10 @@ export default function Calificacion() {
   if (terminado) {
     return (
       <div ref={caja}>
-        <GrupoAvisos className="mt-4" alTocar={() => medirGrupoCorreo('grupo')} alCopiar={() => medirGrupoCorreo('copiar')} />
+        <GrupoAvisos
+          className="mt-4"
+          texto={apertura ? 'Es un grupo solo de avisos del taller. Sales cuando quieras.' : undefined}
+          alTocar={() => medirGrupoCorreo('grupo')} alCopiar={() => medirGrupoCorreo('copiar')} />
       </div>
     );
   }
