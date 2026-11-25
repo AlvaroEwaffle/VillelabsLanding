@@ -14,6 +14,11 @@
 //  - 24-nov-2026 19:36-19:37 (Álvaro probó en su iPhone): en la portada, saludo propio y sin preguntas listas; en todas
 //    las rutas, tras enviar, burbuja «escribiendo» mientras se espera la respuesta (se va al llegar la respuesta o a los
 //    2 min, cuando se pide el WhatsApp), y con el chat abierto esperando se consulta cada 3 s en vez de 5 s.
+//  - 25-nov-2026 (Álvaro): el saludo no aparece al tiro: al abrir, ~2 s de «escribiendo» y luego el saludo. El saludo,
+//    el acuse y toda respuesta del bot se escriben en vivo (componente Escribe, 32 c/s o más rápido para terminar en 5 s
+//    como máximo), con caret. El texto completo está en el estado desde el inicio; la animación es solo visual. La marca
+//    `vistos` (en sessionStorage, dentro de vl_chat) evita volver a animar al recargar. Con prefers-reduced-motion el
+//    texto aparece de una. El lector de pantalla recibe el texto completo (región aria-live), no letra por letra.
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
@@ -28,7 +33,8 @@ import { leerUtm } from '@/lib/productos/utm';
 const ACUSE = 'Recibido. Ya te comento cómo podemos ayudarte.';
 
 type Msg = { de: 'bot' | 'yo'; texto: string; ts?: string };
-type Estado = { t?: string; k: string; msgs: Msg[]; desde?: string; ultimoEnvio?: number; pidioWa?: boolean; dejoWa?: boolean };
+// vistos: cuántos mensajes ya se mostraron completos (los de índice menor no se vuelven a animar).
+type Estado = { t?: string; k: string; msgs: Msg[]; desde?: string; ultimoEnvio?: number; pidioWa?: boolean; dejoWa?: boolean; vistos?: number };
 
 const CLAVE = 'vl_chat';
 const CLAVE_SALUDO = 'vl_chat_saludo';
@@ -38,6 +44,61 @@ const SALUDO_PORTADA = '¡Hola! Soy el asistente de Álvaro. Te ayudo a ver qué
 const SALUDOS = new Set([SALUDO, SALUDO_PORTADA]);
 const ESPERA_WA = 120_000; // sin respuesta en 2 min → ofrecer WhatsApp
 const ESPERA_MAX = 15 * 60_000; // deja de consultar a los 15 min del último mensaje
+const ESPERA_SALUDO = 2000; // «escribiendo» antes del saludo
+const CPS_BASE = 32; // caracteres por segundo del efecto de escritura
+const MAX_ESCRITURA = 5000; // ninguna escritura dura más de 5 s: si el texto es largo, sube la velocidad
+
+function sinMovimiento(): boolean {
+  try {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  } catch {
+    return false;
+  }
+}
+
+/** Escribe `texto` de a poco con un caret. El resto del texto ocupa su lugar invisible: la burbuja no cambia de tamaño. */
+function Escribe({ texto, onPaso, onFin }: { texto: string; onPaso: (caret: HTMLElement | null) => void; onFin: () => void }) {
+  const [n, setN] = useState(0);
+  const caret = useRef<HTMLSpanElement>(null);
+  const fin = useRef(onFin);
+  const paso = useRef(onPaso);
+  useEffect(() => {
+    fin.current = onFin;
+    paso.current = onPaso;
+  });
+  useEffect(() => {
+    if (sinMovimiento()) {
+      fin.current();
+      return;
+    }
+    const cps = Math.max(CPS_BASE, (texto.length * 1000) / MAX_ESCRITURA);
+    const t0 = performance.now();
+    let id = 0;
+    const tick = (t: number) => {
+      const k = Math.min(texto.length, Math.floor(((t - t0) * cps) / 1000));
+      setN(k);
+      if (k >= texto.length) {
+        fin.current();
+        return;
+      }
+      id = requestAnimationFrame(tick);
+    };
+    id = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(id);
+  }, [texto]);
+  useEffect(() => {
+    paso.current(caret.current);
+  }, [n]);
+  return (
+    <span aria-hidden>
+      {texto.slice(0, n)}
+      <span ref={caret} className="relative inline-block h-[1em] w-0 align-[-0.15em]">
+        <span className="absolute left-0 top-0 h-full w-[2px] animate-pulse bg-[#5fb2dd]" />
+      </span>
+      <span className="invisible">{texto.slice(n)}</span>
+    </span>
+  );
+}
 
 function claveNueva(): string {
   const a = new Uint8Array(12);
@@ -48,11 +109,15 @@ function claveNueva(): string {
 function leerEstado(): Estado {
   try {
     const raw = sessionStorage.getItem(CLAVE);
-    if (raw) return JSON.parse(raw) as Estado;
+    if (raw) {
+      const e = JSON.parse(raw) as Estado;
+      // Sesiones guardadas antes de la marca: todo lo que ya tenían se considera visto.
+      return { ...e, vistos: e.vistos ?? e.msgs.length };
+    }
   } catch {
     /* sin almacenamiento */
   }
-  return { k: claveNueva(), msgs: [{ de: 'bot', texto: SALUDO }] };
+  return { k: claveNueva(), msgs: [{ de: 'bot', texto: SALUDO }], vistos: 0 };
 }
 
 function guardar(e: Estado) {
@@ -77,6 +142,10 @@ export default function ChatChibi() {
   // Reloj para que la burbuja «escribiendo» se apague sola a los 2 min aunque no llegue nada.
   const [ahora, setAhora] = useState(0);
   const lista = useRef<HTMLDivElement>(null);
+  // Saludo con espera: se pone en true ~2 s después de abrir (o al tiro si el chat ya venía de la sesión).
+  const [saludoListo, setSaludoListo] = useState(false);
+  // Texto completo del mensaje que se está escribiendo, para el lector de pantalla (de una vez, no letra por letra).
+  const [anuncio, setAnuncio] = useState('');
   const campo = useRef<HTMLInputElement>(null);
   // Área realmente visible (alto y desplazamiento): en iOS, al abrir el teclado, Safari achica Y corre el viewport visual.
   const [vista, setVista] = useState<{ alto: number; arriba: number } | null>(null);
@@ -193,11 +262,28 @@ export default function ChatChibi() {
     return () => window.clearTimeout(id);
   }, [ruta, visible, aPedido]);
 
+  // Primer mensaje del bot aún no mostrado (los anteriores ya se vieron; los posteriores esperan su turno).
+  const vistos = estado?.vistos ?? 0;
+  const turno = estado ? estado.msgs.findIndex((m, i) => i >= vistos && m.de === 'bot') : -1;
+  const esperandoSaludo = abierto && turno === 0 && !saludoListo;
+  useEffect(() => {
+    if (!abierto || saludoListo || turno !== 0) return;
+    const id = window.setTimeout(() => setSaludoListo(true), ESPERA_SALUDO);
+    return () => window.clearTimeout(id);
+  }, [abierto, saludoListo, turno]);
+  // Al empezar a escribirse un mensaje del bot, el lector de pantalla recibe su texto completo.
+  const textoTurno = estado && turno >= 0 && !esperandoSaludo
+    ? turno === 0 && !estado.msgs[0].ts && SALUDOS.has(estado.msgs[0].texto) ? (aPedido ? SALUDO_PORTADA : SALUDO) : estado.msgs[turno].texto
+    : '';
+  useEffect(() => {
+    if (textoTurno) setAnuncio(textoTurno);
+  }, [textoTurno]);
+
   // «Escribiendo»: desde el último envío hasta que llega una respuesta posterior a mi último mensaje, o 2 min.
   const ultimoYo = estado ? estado.msgs.map((m) => m.de).lastIndexOf('yo') : -1;
   const respondido = !!estado && estado.msgs.some((m, i) => i > ultimoYo && m.de === 'bot' && !!m.ts);
   const enEspera = !!estado?.ultimoEnvio && !respondido && !estado.pidioWa;
-  const escribiendo = enEspera && ahora - (estado?.ultimoEnvio ?? 0) < ESPERA_WA;
+  const escribiendo = esperandoSaludo || (enEspera && ahora - (estado?.ultimoEnvio ?? 0) < ESPERA_WA);
   useEffect(() => {
     const desde = estado?.ultimoEnvio;
     if (!desde) return;
@@ -210,7 +296,15 @@ export default function ChatChibi() {
   // Bajar al último mensaje.
   useEffect(() => {
     lista.current?.scrollTo({ top: lista.current.scrollHeight, behavior: 'smooth' });
-  }, [estado?.msgs.length, abierto, estado?.pidioWa, vista?.alto, escribiendo]);
+  }, [estado?.msgs.length, abierto, estado?.pidioWa, vista?.alto, escribiendo, vistos]);
+
+  // Mientras se escribe, la lista sigue al caret (sin moverse si ya está a la vista).
+  const seguirCaret = useCallback((c: HTMLElement | null) => {
+    const l = lista.current;
+    if (!l || !c) return;
+    const abajoCaret = c.getBoundingClientRect().bottom - l.getBoundingClientRect().top + l.scrollTop + 12;
+    if (abajoCaret > l.scrollTop + l.clientHeight) l.scrollTop = abajoCaret - l.clientHeight;
+  }, []);
 
   // Con el chat abierto y esperando respuesta se consulta cada 3 s; si no, cada 5 s como antes.
   const rapido = abierto && enEspera;
@@ -262,6 +356,8 @@ export default function ChatChibi() {
   // A pedido y cerrado: no se pinta nada (ni burbuja ni saludo).
   if (aPedido && !abierto) return null;
   const yaPreguntadas = new Set(estado.msgs.filter((m) => m.de === 'yo').map((m) => m.texto));
+  const textoDe = (m: Msg, i: number) => (i === 0 && m.de === 'bot' && !m.ts && SALUDOS.has(m.texto) ? (aPedido ? SALUDO_PORTADA : SALUDO) : m.texto);
+  const terminoTurno = (i: number) => actualizar((s) => ({ ...s, vistos: Math.max(s.vistos ?? 0, i + 1) }));
 
   const abrir = () => {
     setAbierto(true);
@@ -407,16 +503,32 @@ export default function ChatChibi() {
           </header>
 
           <div ref={lista} data-lenis-prevent className="min-h-0 flex-1 space-y-2 overflow-y-auto overscroll-contain px-4 py-3">
-            {estado.msgs.map((m, i) => (
-              <p
-                key={i}
-                className={`max-w-[85%] whitespace-pre-line rounded-2xl px-3 py-2 text-sm leading-snug ${
-                  m.de === 'yo' ? 'ml-auto bg-[#2175a1] text-white' : 'bg-white/[0.06] text-slate-200'
-                }`}
-              >
-                {i === 0 && m.de === 'bot' && !m.ts && SALUDOS.has(m.texto) ? (aPedido ? SALUDO_PORTADA : SALUDO) : m.texto}
-              </p>
-            ))}
+            {estado.msgs.map((m, i) => {
+              // Los del bot posteriores al que está en turno esperan; el saludo espera además sus ~2 s.
+              if (m.de === 'bot' && turno !== -1 && i > turno) return null;
+              if (i === turno && esperandoSaludo) return null;
+              const t = textoDe(m, i);
+              return (
+                <p
+                  key={i}
+                  className={`max-w-[85%] whitespace-pre-line rounded-2xl px-3 py-2 text-sm leading-snug ${
+                    m.de === 'yo' ? 'ml-auto bg-[#2175a1] text-white' : 'bg-white/[0.06] text-slate-200'
+                  }`}
+                >
+                  {i === turno ? (
+                    <>
+                      <span className="sr-only">{t}</span>
+                      <Escribe key={t} texto={t} onPaso={seguirCaret} onFin={() => terminoTurno(i)} />
+                    </>
+                  ) : (
+                    t
+                  )}
+                </p>
+              );
+            })}
+            <p aria-live="polite" className="sr-only">
+              {anuncio}
+            </p>
             {escribiendo && (
               <p role="status" className="flex w-fit items-center gap-1 rounded-2xl bg-white/[0.06] px-3 py-2.5 text-sm text-slate-300">
                 <span className="sr-only">El asistente está escribiendo</span>
@@ -431,7 +543,7 @@ export default function ChatChibi() {
                 <span aria-hidden className="hidden pl-1 motion-reduce:inline">escribiendo…</span>
               </p>
             )}
-            {preguntas.some((p) => !yaPreguntadas.has(p.p)) && (
+            {turno !== 0 && preguntas.some((p) => !yaPreguntadas.has(p.p)) && (
               <div className="flex flex-wrap gap-2 pt-1">
                 {preguntas
                   .filter((p) => !yaPreguntadas.has(p.p))
