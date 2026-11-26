@@ -16,6 +16,7 @@ import { EXP26_SOBRE, SCRIPT_SORTEO } from './sorteo';
 import { EXP25_RECUADRO, NOTA_GRUPO } from './textos';
 import PantallaApertura from './PantallaApertura';
 import { CSS_APERTURA, SCRIPT_APERTURA } from './apertura';
+import Resultados, { CSS_RESULTADOS, RESULTADOS } from './Resultados';
 
 // /lista?src=<origen> — puerta medida al grupo de WhatsApp del taller del mié 2-dic-2026 (18-nov-2026, propuesta del
 // embudo-analista). Mide la carga («🧭 lista · src=…» en #revenue-villelab y GA4 lista_click con src) y el toque del botón
@@ -60,7 +61,7 @@ const fraunces = Fraunces({ variable: '--font-fraunces', subsets: ['latin'], wei
 // EXP-25 encendido suma CSS_EXP25 (texto A o B según data-exp25); apagado es cadena vacía y el CSS queda igual que hoy.
 // EXP-26 encendido suma CSS_EXP26 (pantalla 1 de hoy o la nueva según data-exp26); apagado es cadena vacía.
 // Modo apertura (25-nov-2026, app/lista/apertura.ts) va al final: esconde la pantalla de hoy, la de EXP-26 B y la cola.
-const CSS_EXP24 = `.cola-b{display:none}html[data-exp24="B"] .cola-b{display:block}${CSS_ANIMAR}${CSS_EXP25}${CSS_EXP26}${CSS_APERTURA}`;
+const CSS_EXP24 = `.cola-b{display:none}html[data-exp24="B"] .cola-b{display:block}${CSS_ANIMAR}${CSS_EXP25}${CSS_EXP26}${CSS_APERTURA}${CSS_RESULTADOS}`;
 
 type Item = { icono: LucideIcon; titulo: string; texto: string };
 
@@ -88,14 +89,8 @@ const A_DIARIO: Item[] = [
   { icono: MessageSquareText, titulo: 'Fidelidapp, mi herramienta', texto: 'La versión gestionada, atendiendo el WhatsApp de 5 negocios.' },
 ];
 
-// Cifras: ESTRATEGIA-2DIC §3 (Ewaffle 13→36 proyectos y 11→14 clientes, 2025 a 2026) y OFERTA-CENTRAL (Fidelidapp, versión
-// gestionada, 30 días al 17-nov; 46 % de noche en un negocio). Sin nombres de clientes.
-const CIFRAS = [
-  { valor: '13 → 36', texto: 'proyectos en mi agencia (2025 a 2026), mientras los agentes corrían a diario' },
-  { valor: '11 → 14', texto: 'clientes de mi agencia en el mismo período' },
-  { valor: '581', texto: 'conversaciones en 5 negocios con Fidelidapp, la versión gestionada' },
-  { valor: '41', texto: 'reservas en esos 5 negocios: 35 por WhatsApp y 6 por Instagram' },
-];
+// 26-nov-2026 (Álvaro: «siempre % y múltiplos»): las mismas cifras de la sección Resultados (Resultados.tsx), sin números absolutos.
+const CIFRAS = RESULTADOS.map((r) => ({ valor: r.valor, texto: r.titulo }));
 
 const PREGUNTAS: Pregunta[] = [
   // 21-nov (revisor): «Es un taller pagado» fuera.
@@ -119,7 +114,7 @@ const PREGUNTAS: Pregunta[] = [
   { p: '¿Me van a llenar de mensajes?', r: `Uno o dos mensajes al día hasta el taller. ${NOTA_GRUPO}` },
 ];
 
-/** «13 → 36»: el último número lleva data-cuenta (cuenta desde el primero); «581»: cuenta desde 0. Sin JS se ve el valor final. */
+/** «75 %»: el número lleva data-cuenta (cuenta desde 0); «2,8×» o «+69 %» quedan fijos. Sin JS se ve el valor final. */
 function Cifra({ valor }: { valor: string }) {
   const m = valor.match(/^(?:(\d+) → )?(\d+)(.*)$/);
   if (!m) return <>{valor}</>;
@@ -206,6 +201,9 @@ export default function ListaPage() {
       {/* EXP-26 B · primera pantalla de preventa (solo con EXP26_SOBRE encendido; apagado no pinta nada). */}
       <Pantalla26 />
 
+      {/* 26-nov-2026 · Resultados tipo landing, en los dos estados (antes y después de abrir), con su segundo llamado. */}
+      <Resultados />
+
       {/* Cola · solo B (EXP-24). pb para que la barra fija no tape el final. */}
       <div className="cola-b pb-24">
         <Banda alterna>
@@ -283,8 +281,9 @@ export default function ListaPage() {
             ))}
           </dl>
           <p data-aparece="" className="mt-4 text-[13px] leading-snug text-slate-400">
-            Los 5 negocios usan Fidelidapp, la versión gestionada, que no es el asistente de WhatsApp Web que armas en el taller; datos de los 30 días al 17 de noviembre. Cifras de mis negocios y de
-            clientes, sin nombres. No son una promesa de lo que vas a obtener.
+            El 75 % es de 5 negocios con Fidelidapp, la versión gestionada, en los 30 días al 17 de noviembre: no es el asistente de WhatsApp Web que armas en el
+            taller. Ewaffle: proyectos de 2025 a noviembre de 2026, ventas 2026 contra 2025 y propuestas desde abril de 2026. Cifras de mis
+            negocios y de clientes, sin nombres. No son una promesa de lo que vas a obtener.
           </p>
           <IrAlGrupo boton={2} className="mt-8" />
         </Banda>

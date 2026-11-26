@@ -8,6 +8,8 @@ import {
   EXP26_OFERTA_TITULO,
   EXP26_PRUEBA_ANTETITULO,
   EXP26_PRUEBA_NOTA,
+  EXP26_PRUEBA_TEXTO,
+  EXP26_PRUEBA_VALOR,
 } from './textos';
 
 // EXP-26 B · primera pantalla de preventa (21-nov-2026, audio de Álvaro 00:31: «resultado, social proof, en la primera pantalla y
@@ -28,6 +30,14 @@ export default function Pantalla26() {
   if (!EXP26_SOBRE) return null;
   return (
     <section className="p26-b mx-auto max-w-sm px-4 pb-10 pt-4 text-center">
+      {/* 26-nov-2026 (pedido de Álvaro): el chibi arriba en todas las primeras pantallas; mismo de las otras pantallas. */}
+      <img
+        src="/chat/chibi-feliz.webp"
+        alt=""
+        width={56}
+        height={56}
+        className="mx-auto mb-1.5 h-14 w-14 rounded-full bg-[#162a44] ring-2 ring-[#2175a1]/60"
+      />
       <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#5fb2dd]">Taller en vivo con Álvaro</p>
       <ul className="mt-2 flex flex-wrap justify-center gap-1.5 text-sm font-medium text-white" aria-label="Cuándo y cuánto dura">
         {DATOS.map((d) => (
@@ -38,20 +48,14 @@ export default function Pantalla26() {
       </ul>
       <h1 className="mt-3 font-serif text-[1.65rem] leading-[1.1] text-white">Arma el asistente de IA de tu negocio en WhatsApp&nbsp;Web</h1>
 
-      {/* Un solo resultado real, sin nombres. Cifras: textos.ts (ESTRATEGIA-2DIC §3 y post li-581-conversaciones). */}
+      {/* Un solo resultado real, sin nombres, en % (26-nov-2026, Álvaro: «siempre % y múltiplos»). Textos: textos.ts. */}
       <div className="mt-3 rounded-2xl border border-white/10 bg-white/[0.05] px-4 py-3">
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#5fb2dd]">{EXP26_PRUEBA_ANTETITULO}</p>
-        <dl className="mt-2 grid grid-cols-2 gap-2">
-          <div className="flex flex-col">
-            <dt className="order-2 mt-1 text-[15px] leading-tight text-slate-200">conversaciones</dt>
-            <dd className="order-1 font-serif text-[2.1rem] font-semibold leading-none tabular-nums text-white">581</dd>
-          </div>
-          <div className="flex flex-col">
-            <dt className="order-2 mt-1 text-[15px] leading-tight text-slate-200">reservas</dt>
-            <dd className="order-1 font-serif text-[2.1rem] font-semibold leading-none tabular-nums text-white">35</dd>
-          </div>
-        </dl>
-        <p className="mt-2 text-[15px] leading-snug text-slate-300">{EXP26_PRUEBA_NOTA}</p>
+        <div className="mt-2 flex items-center gap-3 text-left">
+          <p className="shrink-0 whitespace-nowrap font-serif text-[2.4rem] font-semibold leading-none tabular-nums text-white">{EXP26_PRUEBA_VALOR}</p>
+          <p className="text-[15px] leading-tight text-slate-200">{EXP26_PRUEBA_TEXTO}</p>
+        </div>
+        <p className="mt-2 text-[13px] leading-snug text-slate-300">{EXP26_PRUEBA_NOTA}</p>
       </div>
 
       {/* La oferta de la lista: solo hechos (jueves 26 y 48 horas de preventa). Sin precio, cupos, contador ni hora. */}

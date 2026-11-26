@@ -16,16 +16,16 @@ const CLASES =
 const TEXTO: Record<ModoVenta, string> = { preventa: 'Inscribirme en la preventa', normal: 'Inscribirme al taller' };
 const CLASE_MODO: Record<ModoVenta, string> = { preventa: 'ap-pre', normal: 'ap-nor' };
 
-function Enlace({ modo }: { modo: ModoVenta }) {
+function Enlace({ modo, src }: { modo: ModoVenta; src?: string }) {
   const [href, setHref] = useState<string>(HOTMART_TALLER[modo]);
   useEffect(() => {
-    setHref(linkCompra(modo, visitaLista().src));
-  }, [modo]);
+    setHref(linkCompra(modo, src ?? visitaLista().src));
+  }, [modo, src]);
   return (
     <a
       href={href}
       onClick={(e) => {
-        e.currentTarget.href = linkCompra(modo, visitaLista().src);
+        e.currentTarget.href = linkCompra(modo, src ?? visitaLista().src);
         medirCompra(modo);
       }}
       className={`${CLASE_MODO[modo]} ${CLASES}`}
@@ -36,11 +36,12 @@ function Enlace({ modo }: { modo: ModoVenta }) {
   );
 }
 
-export default function BotonCompra({ className = 'mt-4' }: { className?: string }) {
+// 26-nov-2026: `src` fijo para el segundo botón (sección Resultados, src=lista-resultados) e `id` propio para no repetir el ancla.
+export default function BotonCompra({ className = 'mt-4', id = 'boton-compra', src }: { className?: string; id?: string; src?: string }) {
   return (
-    <div id="boton-compra" className={className}>
-      <Enlace modo="preventa" />
-      <Enlace modo="normal" />
+    <div id={id} className={className}>
+      <Enlace modo="preventa" src={src} />
+      <Enlace modo="normal" src={src} />
     </div>
   );
 }
