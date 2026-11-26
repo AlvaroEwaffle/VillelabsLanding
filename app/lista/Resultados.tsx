@@ -24,7 +24,7 @@ export const RESULTADOS: Resultado[] = [
   {
     valor: '2,8×',
     titulo: 'Casi el triple de proyectos en Ewaffle, mi agencia',
-    periodo: 'De 2025 a noviembre de 2026, mientras trabajaba con agentes de IA a diario.',
+    periodo: 'De 2025 a noviembre de 2026, mientras trabajaba con asistentes de IA a diario.',
   },
   {
     valor: '+69\u00a0%',
@@ -57,7 +57,7 @@ export default function Resultados() {
             <h2 className="mt-1 font-serif text-[1.65rem] leading-tight text-white">Lo que pasa en mis negocios y en los de mis clientes</h2>
           </div>
         </div>
-        <p className="mt-3 text-base leading-snug text-slate-300">Trabajo con agentes de IA todos los días. Esto pasó en mis negocios en el mismo tiempo.</p>
+        <p className="mt-3 text-base leading-snug text-slate-300">Trabajo con asistentes de IA todos los días. Esto pasó en mis negocios en el mismo tiempo.</p>
 
         <ul className="mt-6 space-y-3">
           {RESULTADOS.map((r, i) => (
