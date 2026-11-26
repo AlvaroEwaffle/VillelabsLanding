@@ -33,8 +33,7 @@ export default function PantallaApertura() {
       </ul>
       <h1 className="mt-4 font-serif text-[1.9rem] leading-[1.12] text-white">Arma tu asistente de IA y conéctalo a WhatsApp&nbsp;Web</h1>
       <p className="mt-3 text-base leading-snug text-slate-300">
-        Sales con tu asistente escrito con las respuestas de tu negocio y probado con un número de prueba en WhatsApp Web. Para clínicas,
-        estudios y agencias que contestan a mano las mismas preguntas.
+        Sales con tu asistente escrito con las respuestas de tu negocio y probado con un número de prueba en WhatsApp Web.
       </p>
 
       <div className="ap-cer mt-4 rounded-2xl border border-white/15 bg-white/[0.05] px-4 py-3">
@@ -56,9 +55,6 @@ export default function PantallaApertura() {
       </div>
 
       <BotonCompra />
-      <p className="mt-2 text-center text-sm leading-snug text-slate-300">
-        El pago es en Hotmart. Necesitas un computador con Chrome y Claude pagado (cerca de USD&nbsp;20 al mes, aparte del taller).
-      </p>
       </div>
 
       <PorCorreo lugar={1} apertura className="mt-5" />

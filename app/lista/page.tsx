@@ -18,6 +18,7 @@ import PantallaApertura from './PantallaApertura';
 import { CSS_APERTURA, SCRIPT_APERTURA } from './apertura';
 import Resultados, { CSS_RESULTADOS, RESULTADOS } from './Resultados';
 import TeLlevas from './TeLlevas';
+import Necesitas from './Necesitas';
 
 // /lista?src=<origen> — puerta medida al grupo de WhatsApp del taller del mié 2-dic-2026 (18-nov-2026, propuesta del
 // embudo-analista). Mide la carga («🧭 lista · src=…» en #revenue-villelab y GA4 lista_click con src) y el toque del botón
@@ -187,7 +188,7 @@ export default function ListaPage() {
           Arma tu asistente de IA y conéctalo a WhatsApp&nbsp;Web
         </h1>
         <p className="mt-3 text-base leading-snug text-slate-300">
-          Con las respuestas de tu negocio. Para clínicas, estudios y agencias que responden a mano las mismas preguntas por WhatsApp.
+          Con las respuestas de tu negocio, para las mismas preguntas que hoy contestas a mano por WhatsApp.
         </p>
         <div className="mt-4 flex items-start gap-3 rounded-2xl border border-[#2175a1]/50 bg-[#2175a1]/15 px-4 py-3 text-left">
           <Bell className="mt-0.5 h-5 w-5 shrink-0 text-[#5fb2dd]" aria-hidden />
@@ -205,6 +206,8 @@ export default function ListaPage() {
       {/* 26-nov-2026 · Resultados tipo landing, en los dos estados (antes y después de abrir), con su segundo llamado. */}
       {/* 26-nov-2026 (Álvaro): «Qué te llevas del taller» antes de los resultados. */}
       <TeLlevas />
+      {/* 26-nov-2026 (Álvaro): «Qué necesitas antes». */}
+      <Necesitas />
       <Resultados />
 
       {/* Cola · solo B (EXP-24). pb para que la barra fija no tape el final. */}

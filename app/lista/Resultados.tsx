@@ -84,7 +84,6 @@ export default function Resultados() {
         {/* Apertura: el mismo botón de compra, con su src para leer de dónde vino la venta. */}
         <div className="ap ap-venta">
           <BotonCompra id="boton-compra-resultados" src="lista-resultados" className="mt-8" />
-          <p className="mt-2 text-center text-sm leading-snug text-slate-300">El pago es en Hotmart.</p>
         </div>
       </div>
     </section>
