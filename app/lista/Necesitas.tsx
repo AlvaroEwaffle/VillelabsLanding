@@ -15,18 +15,18 @@ const ITEMS = [
 export default function Necesitas() {
   return (
     <section id="necesitas" className="border-t border-white/[0.06] bg-[#0f172a]">
-      <div className="mx-auto max-w-sm px-4 py-12">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#5fb2dd]">Qué necesitas antes</p>
-        <h2 className="mt-1 font-serif text-[1.65rem] leading-tight text-white">Llega con esto listo</h2>
-        <ul className="mt-6 space-y-3">
-          {ITEMS.map((it) => (
-            <li key={it.titulo} className="flex gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+      <div className="mx-auto max-w-sm px-4 py-12 md:max-w-4xl md:py-16 lg:max-w-6xl">
+        <p data-aparece="" className="text-xs font-semibold uppercase tracking-[0.16em] md:text-sm text-[#5fb2dd]">Qué necesitas antes</p>
+        <h2 data-aparece="" className="mt-1 font-serif text-[1.65rem] leading-tight text-white md:text-[2rem]">Llega con esto listo</h2>
+        <ul className="mt-6 space-y-3 md:grid md:grid-cols-2 md:gap-4 md:space-y-0">
+          {ITEMS.map((it, i) => (
+            <li key={it.titulo} data-aparece={i} className="flex gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-4">
               <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#5fb2dd]/15 text-[#5fb2dd]" aria-hidden>
                 ✓
               </span>
               <div>
-                <p className="text-[17px] font-semibold leading-snug text-white">{it.titulo}</p>
-                <p className="mt-1 text-[15px] leading-snug text-slate-300">{it.texto}</p>
+                <p className="text-[17px] font-semibold leading-snug text-white md:text-lg">{it.titulo}</p>
+                <p className="mt-1 text-[15px] leading-snug text-slate-300 md:text-[17px] md:leading-relaxed">{it.texto}</p>
               </div>
             </li>
           ))}

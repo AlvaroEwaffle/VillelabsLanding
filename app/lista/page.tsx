@@ -19,6 +19,8 @@ import { CSS_APERTURA, SCRIPT_APERTURA } from './apertura';
 import Resultados, { CSS_RESULTADOS, RESULTADOS } from './Resultados';
 import TeLlevas from './TeLlevas';
 import Necesitas from './Necesitas';
+import ChibiGrande from './ChibiGrande';
+import Testimonios from './Testimonios';
 
 // /lista?src=<origen> — puerta medida al grupo de WhatsApp del taller del mié 2-dic-2026 (18-nov-2026, propuesta del
 // embudo-analista). Mide la carga («🧭 lista · src=…» en #revenue-villelab y GA4 lista_click con src) y el toque del botón
@@ -169,35 +171,42 @@ export default function ListaPage() {
       {/* Modo apertura: desde el jue 26-nov 19:00 de Chile (o forzado) esta pantalla y la de EXP-26 B se esconden. */}
       <PantallaApertura />
 
-      <section className={`pantalla-hoy mx-auto max-w-sm px-4 pb-10 pt-5 text-center${EXP26_SOBRE ? ' p26-a' : ''}`}>
+      {/* 26-nov-2026 (Álvaro: «en computador se podría aprovechar mejor el espacio»): desde lg, dos columnas (texto y botón a la
+          izquierda, chibi grande a la derecha). En el celular queda igual que antes. */}
+      <section className={`pantalla-hoy mx-auto max-w-sm px-4 pb-10 pt-5 text-center lg:max-w-6xl lg:pb-14 lg:pt-16${EXP26_SOBRE ? ' p26-a' : ''}`}>
+        <div className="lg:grid lg:grid-cols-12 lg:items-start lg:gap-12">
+        <div className="lg:col-span-7 lg:text-left">
         {/* 18-nov-2026 (pedido de Álvaro): el chibi de la marca; con el rediseño, 56 px. */}
         <img
           src="/chat/chibi-feliz.webp"
           alt=""
           width={56}
           height={56}
-          className="mx-auto h-14 w-14 rounded-full bg-[#162a44] ring-2 ring-[#2175a1]/60"
+          className="lista-saludo mx-auto h-14 w-14 rounded-full bg-[#162a44] ring-2 ring-[#2175a1]/60 lg:hidden"
         />
-        <p className="mt-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#5fb2dd]">Taller en vivo</p>
-        <ul className="mt-2 flex flex-wrap justify-center gap-1.5 text-[13px] font-medium text-white" aria-label="Cuándo y cuánto dura">
+        <p className="mt-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#5fb2dd] lg:mt-0 lg:text-sm">Taller en vivo</p>
+        <ul className="mt-2 flex flex-wrap justify-center gap-1.5 text-[13px] font-medium text-white lg:justify-start lg:text-[15px]" aria-label="Cuándo y cuánto dura">
           <li className="rounded-full border border-white/15 bg-white/[0.06] px-3 py-1">Mié 2 dic</li>
           <li className="rounded-full border border-white/15 bg-white/[0.06] px-3 py-1">17:00 Chile</li>
           <li className="rounded-full border border-white/15 bg-white/[0.06] px-3 py-1">90 minutos</li>
         </ul>
-        <h1 className="mt-4 font-serif text-[1.9rem] leading-[1.12] text-white">
+        <h1 className="mt-4 font-serif text-[1.9rem] leading-[1.12] text-white lg:text-6xl lg:leading-[1.05]">
           Arma tu asistente de IA y conéctalo a WhatsApp&nbsp;Web
         </h1>
-        <p className="mt-3 text-base leading-snug text-slate-300">
+        <p className="mt-3 text-base leading-snug text-slate-300 lg:text-lg">
           Con las respuestas de tu negocio, para las mismas preguntas que hoy contestas a mano por WhatsApp.
         </p>
-        <div className="mt-4 flex items-start gap-3 rounded-2xl border border-[#2175a1]/50 bg-[#2175a1]/15 px-4 py-3 text-left">
+        <div className="mt-4 flex items-start gap-3 rounded-2xl border border-[#2175a1]/50 bg-[#2175a1]/15 px-4 py-3 text-left lg:border-0 lg:bg-transparent lg:px-0">
           <Bell className="mt-0.5 h-5 w-5 shrink-0 text-[#5fb2dd]" aria-hidden />
           <p className="text-[15px] leading-snug text-white">
             <TextoExp25 a="Entra al grupo de WhatsApp: el jueves 26 aviso ahí primero cuando abra las inscripciones." b={EXP25_RECUADRO} />
           </p>
         </div>
-        <IrAlGrupo boton={1} nota />
-        <PorCorreo lugar={1} className="mt-3" />
+        <IrAlGrupo boton={1} nota className="mt-4 lg:mt-4 lg:max-w-md" />
+        <PorCorreo lugar={1} className="mt-3 lg:max-w-md" />
+        </div>
+        <ChibiGrande className="lg:col-span-5 lg:mt-6 lg:max-w-[340px] [&_img]:w-[268px]" />
+        </div>
       </section>
 
       {/* EXP-26 B · primera pantalla de preventa (solo con EXP26_SOBRE encendido; apagado no pinta nada). */}
@@ -206,9 +215,14 @@ export default function ListaPage() {
       {/* 26-nov-2026 · Resultados tipo landing, en los dos estados (antes y después de abrir), con su segundo llamado. */}
       {/* 26-nov-2026 (Álvaro): «Qué te llevas del taller» antes de los resultados. */}
       <TeLlevas />
+      {/* 26-nov-2026 (Álvaro 12:40): testimonios de la portada entremedio (lib/testimonios.ts), sin nombres de médicos. */}
+      <Testimonios nombres={['Dra. Oyarzún']} fondo="bg-[#13233b]" />
       {/* 26-nov-2026 (Álvaro): «Qué necesitas antes». */}
       <Necesitas />
+      <Testimonios nombres={['SAT Car Wash', 'Coppelia']} />
       <Resultados />
+      {/* Animaciones de entrada en toda la página (antes solo en la cola de B). */}
+      <AnimarLista />
 
       {/* Cola · solo B (EXP-24). pb para que la barra fija no tape el final. */}
       <div className="cola-b pb-24">
@@ -313,7 +327,6 @@ export default function ListaPage() {
         </section>
 
         <BarraFija />
-        <AnimarLista />
       </div>
     </main>
   );

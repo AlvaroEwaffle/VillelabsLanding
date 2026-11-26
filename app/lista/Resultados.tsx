@@ -38,11 +38,25 @@ export const RESULTADOS: Resultado[] = [
   },
 ];
 
+/** «68 %», «+69 %», «44 %»: el número lleva data-cuenta y sube desde 0 al aparecer (AnimarLista). «2,8×» queda fijo. Sin JS se ve
+ *  el valor final (el texto del HTML es la cifra completa). */
+function Cifra({ valor }: { valor: string }) {
+  const m = valor.match(/^(\+?)(\d+)(\u00a0%)$/);
+  if (!m) return <>{valor}</>;
+  return (
+    <>
+      {m[1]}
+      <span data-cuenta={m[2]}>{m[2]}</span>
+      {m[3]}
+    </>
+  );
+}
+
 export default function Resultados() {
   return (
     <section id="resultados" className="border-y border-white/[0.06] bg-[#13233b]">
-      <div className="mx-auto max-w-sm px-4 py-12">
-        <div className="flex items-end gap-3">
+      <div className="mx-auto max-w-sm px-4 py-12 md:max-w-4xl md:py-16 lg:max-w-6xl">
+        <div data-aparece="" className="flex items-end gap-3 md:gap-6">
           <img
             src="/portada/alvaro-chibi.webp"
             alt=""
@@ -50,40 +64,41 @@ export default function Resultados() {
             height={346}
             loading="lazy"
             decoding="async"
-            className="h-auto w-[76px] shrink-0 [filter:drop-shadow(0_0_1.5px_rgba(255,255,255,0.65))]"
+            className="h-auto w-[76px] shrink-0 md:w-[150px] [filter:drop-shadow(0_0_1.5px_rgba(255,255,255,0.65))]"
           />
           <div className="pb-1">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#5fb2dd]">Resultados</p>
-            <h2 className="mt-1 font-serif text-[1.65rem] leading-tight text-white">Lo que pasa en mis negocios y en los de mis clientes</h2>
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#5fb2dd] md:text-sm">Resultados</p>
+            <h2 className="mt-1 font-serif text-[1.65rem] leading-tight text-white md:text-[2.1rem]">Lo que pasa en mis negocios y en los de mis clientes</h2>
           </div>
         </div>
-        <p className="mt-3 text-base leading-snug text-slate-300">Trabajo con asistentes de IA todos los días. Esto pasó en mis negocios en el mismo tiempo.</p>
+        <p data-aparece="" className="mt-3 text-base leading-snug text-slate-300 md:text-lg">Trabajo con asistentes de IA todos los días. Esto pasó en mis negocios en el mismo tiempo.</p>
 
-        <ul className="mt-6 space-y-3">
+        <ul className="mt-6 space-y-3 md:grid md:grid-cols-2 md:gap-4 md:space-y-0">
           {RESULTADOS.map((r, i) => (
             <li
               key={r.valor}
+              data-aparece={i}
               className={`rounded-2xl border p-5 ${i === 0 ? 'border-[#FF3D8B]/40 bg-[#FF3D8B]/10' : 'border-white/10 bg-[#0f172a]/70'}`}
             >
               <p className={`font-serif text-[2.6rem] font-semibold leading-none tabular-nums ${i === 0 ? 'text-[#FF3D8B]' : 'text-[#5fb2dd]'}`}>
-                {r.valor}
+                <Cifra valor={r.valor} />
               </p>
-              <p className="mt-2 text-[17px] font-semibold leading-snug text-white">{r.titulo}</p>
-              <p className="mt-1.5 text-[13px] leading-snug text-slate-400">{r.periodo}</p>
+              <p className="mt-2 text-[17px] font-semibold leading-snug text-white md:text-lg">{r.titulo}</p>
+              <p className="mt-1.5 text-[13px] leading-snug text-slate-400 md:text-[15px] md:text-slate-300">{r.periodo}</p>
             </li>
           ))}
         </ul>
-        <p className="mt-4 text-[13px] leading-snug text-slate-400">
+        <p data-aparece="" className="mt-4 text-[13px] leading-snug text-slate-400 md:text-[15px] md:text-slate-300">
           Cifras de mis negocios y de clientes, sin nombres. No son una promesa de lo que vas a obtener.
         </p>
 
         {/* Antes de abrir: el mismo llamado de la lista de espera. */}
         <div className="res-espera">
-          <IrAlGrupo boton={2} nota ancla="boton-2-res" className="mt-8" />
+          <IrAlGrupo boton={2} nota ancla="boton-2-res" className="mx-auto mt-8 md:max-w-sm" />
         </div>
         {/* Apertura: el mismo botón de compra, con su src para leer de dónde vino la venta. */}
         <div className="ap ap-venta">
-          <BotonCompra id="boton-compra-resultados" src="lista-resultados" className="mt-8" />
+          <BotonCompra id="boton-compra-resultados" src="lista-resultados" className="mx-auto mt-8 md:max-w-sm" />
         </div>
       </div>
     </section>

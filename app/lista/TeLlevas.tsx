@@ -28,18 +28,18 @@ const ITEMS = [
 export default function TeLlevas() {
   return (
     <section id="te-llevas" className="bg-[#0f172a]">
-      <div className="mx-auto max-w-sm px-4 py-12">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#5fb2dd]">Qué te llevas del taller</p>
-        <h2 className="mt-1 font-serif text-[1.65rem] leading-tight text-white">Sales de los 90 minutos con esto armado</h2>
-        <ol className="mt-6 space-y-3">
+      <div className="mx-auto max-w-sm px-4 py-12 md:max-w-3xl md:py-16 lg:max-w-6xl">
+        <p data-aparece="" className="text-xs font-semibold uppercase tracking-[0.16em] md:text-sm text-[#5fb2dd]">Qué te llevas del taller</p>
+        <h2 data-aparece="" className="mt-1 font-serif text-[1.65rem] leading-tight text-white md:text-[2rem]">Sales de los 90 minutos con esto armado</h2>
+        <ol className="mt-6 space-y-3 md:flex md:flex-wrap md:justify-center md:gap-4 md:space-y-0">
           {ITEMS.map((it, i) => (
-            <li key={it.titulo} className="flex gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+            <li key={it.titulo} data-aparece={i} className="flex gap-3 md:w-[calc(50%-0.5rem)] lg:w-[calc((100%-2rem)/3)] rounded-2xl border border-white/10 bg-white/[0.04] p-4">
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#FF3D8B]/15 font-serif text-lg font-semibold text-[#FF3D8B]">
                 {i + 1}
               </span>
               <div>
-                <p className="text-[17px] font-semibold leading-snug text-white">{it.titulo}</p>
-                <p className="mt-1 text-[15px] leading-snug text-slate-300">{it.texto}</p>
+                <p className="text-[17px] font-semibold leading-snug text-white md:text-lg">{it.titulo}</p>
+                <p className="mt-1 text-[15px] leading-snug text-slate-300 md:text-[17px] md:leading-relaxed">{it.texto}</p>
               </div>
             </li>
           ))}

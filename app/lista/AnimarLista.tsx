@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect } from 'react';
-import { visitaLista } from './medicion';
 
 // Animaciones de entrada de la cola de B (19-nov-2026, audio de Álvaro 20:06): cada elemento con data-aparece entra con un
 // fundido y 14 px de desplazamiento al llegar al pantallazo (data-aparece="2" = tercero de su grupo → 140 ms de retardo).
@@ -11,6 +10,8 @@ import { visitaLista } from './medicion';
 //   - Sin animación con prefers-reduced-motion o sin IntersectionObserver.
 //   - Red de seguridad: un control en el scroll muestra cualquier elemento oculto que ya esté a la vista, por si el
 //     observador no avisa. Solo se anima opacidad y transform: sin saltos de layout.
+// 26-nov-2026: corre en toda la página (antes solo en la cola de B, hoy apagada): «Qué te llevas», «Qué necesitas», testimonios y
+// Resultados. Lo oculto (display:none, p. ej. la cola o la pantalla del otro modo) mide 0 de alto y no se toca.
 
 const DURACION_CUENTA = 900;
 
@@ -37,7 +38,6 @@ function contar(el: HTMLElement) {
 
 export default function AnimarLista() {
   useEffect(() => {
-    if (!visitaLista().larga) return;
     let reducido = false;
     try {
       reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -75,7 +75,7 @@ export default function AnimarLista() {
         { rootMargin: '0px 0px -6% 0px', threshold: 0.01 },
       );
       const alto = window.innerHeight;
-      for (const el of document.querySelectorAll<HTMLElement>('.cola-b [data-aparece]')) {
+      for (const el of document.querySelectorAll<HTMLElement>('main [data-aparece]')) {
         const r = el.getBoundingClientRect();
         if (r.height === 0 || r.top < alto) continue; // ya a la vista (o sin caja): no se esconde
         const i = Math.min(5, Number(el.dataset.aparece) || 0);

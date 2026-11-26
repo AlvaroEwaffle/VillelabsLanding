@@ -16,7 +16,7 @@ const CLASES =
 const TEXTO: Record<ModoVenta, string> = { preventa: 'Inscribirme en la preventa', normal: 'Inscribirme al taller' };
 const CLASE_MODO: Record<ModoVenta, string> = { preventa: 'ap-pre', normal: 'ap-nor' };
 
-function Enlace({ modo, src }: { modo: ModoVenta; src?: string }) {
+function Enlace({ modo, src, brillo }: { modo: ModoVenta; src?: string; brillo: boolean }) {
   const [href, setHref] = useState<string>(HOTMART_TALLER[modo]);
   useEffect(() => {
     setHref(linkCompra(modo, src ?? visitaLista().src));
@@ -28,7 +28,7 @@ function Enlace({ modo, src }: { modo: ModoVenta; src?: string }) {
         e.currentTarget.href = linkCompra(modo, src ?? visitaLista().src);
         medirCompra(modo);
       }}
-      className={`${CLASE_MODO[modo]} ${CLASES}`}
+      className={`${CLASE_MODO[modo]} ${CLASES}${brillo ? ' lista-brillo' : ''}`}
     >
       {TEXTO[modo]}
       <ArrowRight className="h-5 w-5" aria-hidden />
@@ -40,8 +40,8 @@ function Enlace({ modo, src }: { modo: ModoVenta; src?: string }) {
 export default function BotonCompra({ className = 'mt-4', id = 'boton-compra', src }: { className?: string; id?: string; src?: string }) {
   return (
     <div id={id} className={className}>
-      <Enlace modo="preventa" src={src} />
-      <Enlace modo="normal" src={src} />
+      <Enlace modo="preventa" src={src} brillo={!src} />
+      <Enlace modo="normal" src={src} brillo={!src} />
     </div>
   );
 }
