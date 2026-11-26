@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect } from 'react';
 import Link from 'next/link';
 import { ArrowRight, BarChart3, Calendar, Clock, Compass, FileText, Inbox, Megaphone, MessageCircle, Search, Shield, Users, ChevronDown, Quote } from 'lucide-react';
 import { useTranslation } from '@/lib/i18n';
@@ -9,6 +10,7 @@ import { FAQ_HOME } from '@/lib/faq';
 import AgenteTrabajando from '@/components/AgenteTrabajando';
 import AsistenteDibujo from '@/components/AsistenteDibujo';
 import { EVENTO_ABRIR_CHAT } from '@/lib/productos/chat';
+import { ATRIBUTO_APERTURA, SCRIPT_APERTURA } from '@/app/lista/apertura';
 
 /*
  * Home de Villelab (26-oct-2026). Estructura tipo ewaffle.cl: una promesa, el problema en tres líneas,
@@ -211,6 +213,18 @@ const PORTADA_CSS = `
 .pt-cinta-item i{font-style:normal;color:#5fb2dd}
 .pt-cinta-item u{text-underline-offset:4px;text-decoration-color:#5fb2dd;font-weight:600}
 .pt-cinta-item svg{color:#5fb2dd}
+/* 25-nov-2026 23:33 (Álvaro): la cinta cambia con el modo apertura de /lista (data-apertura en <html>, app/lista/apertura.ts).
+   Antes de la apertura .ct-antes, en la preventa .ct-pre y después (normal / cerrado) .ct-despues. La duración sube con el
+   largo del texto para que avance a la misma velocidad que antes (~80 s por 3 vueltas del texto original). */
+.ct-v{display:contents}
+.ct-pre,.ct-despues{display:none}
+html[data-apertura] .ct-antes{display:none}
+html[data-apertura="preventa"] .ct-pre{display:contents}
+html[data-apertura="preventa"] .ct-paso{display:none}
+html[data-apertura="normal"] .ct-despues,html[data-apertura="cerrado"] .ct-despues{display:contents}
+.pt-cinta-pista{animation-duration:140s}
+html[data-apertura="preventa"] .pt-cinta-pista{animation-duration:130s}
+html[data-apertura="normal"] .pt-cinta-pista,html[data-apertura="cerrado"] .pt-cinta-pista{animation-duration:110s}
 @keyframes pt-cinta{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){
   .pt-cinta{white-space:normal;height:auto;min-height:2.75rem;line-height:1.3;padding:.5rem 1rem;text-align:center}
@@ -218,7 +232,7 @@ const PORTADA_CSS = `
   .pt-cinta-grupo:not(:first-child),.pt-cinta-item:not(:first-child){display:none}
   .pt-cinta-item{display:inline;padding:0}
   .pt-cinta-item i{margin-inline:.5rem}
-  .pt-cinta-item i:last-child{display:none}
+  html:not([data-apertura]) .ct-cola-antes,html[data-apertura] .ct-cola-otro{display:none}
 }
 @media (min-width:768px){
   .pt-pantalla{padding-top:2.75rem}
@@ -378,7 +392,17 @@ function Pregunta({ q, a }: { q: string; a: string }) {
 const ES = {
   kicker: 'Ordeno la atención de clientes, los seguimientos y la operación de tu negocio',
   titulo: '¿Cuántas horas a la semana se te van en tareas que repites una y otra vez?',
-  cinta: ['Taller en vivo', 'miércoles 2 de diciembre', 'Arma tu asistente paso a paso', 'Anótate en la lista'],
+  // 25-nov-2026 23:33 (Álvaro): «únete a la lista» pasa a «únete a la comunidad» y entra el descuento de lanzamiento Black
+  // Friday. Única cifra aprobada: preventa USD 19 por 48 h (jue 26 19:00 → sáb 28 19:00). Antes de la apertura «se viene».
+  cinta: {
+    taller: 'Taller en vivo',
+    fecha: 'miércoles 2 de diciembre',
+    paso: 'Arma tu asistente paso a paso',
+    comunidad: 'Únete a la comunidad y entérate de las novedades',
+    seViene: 'Se viene el descuento de lanzamiento · Black Friday',
+    yaEsta: 'Ya está el descuento de lanzamiento · Black Friday',
+    precioPre: 'USD 19 hasta el sábado 28 a las 19:00',
+  },
   quien: {
     titulo: 'Hola, soy Álvaro. Esto partió con un amigo agobiado.',
     lineas: [
@@ -575,6 +599,14 @@ function LogoChico({ c }: { c: Cliente }) {
 }
 
 function PortadaEs({ jooycar }: { jooycar?: { quote: string; name: string; company: string } }) {
+  const C = ES.cinta;
+  // El script de apertura va en línea en page.tsx (antes de pintar). Si se llega a la portada navegando dentro del sitio, ese
+  // script no corre: se aplica aquí la misma regla (fecha, ?apertura= y APERTURA_FORZADA) para que la cinta muestre el modo vigente.
+  useEffect(() => {
+    try {
+      if (!document.documentElement.hasAttribute(ATRIBUTO_APERTURA)) new Function(SCRIPT_APERTURA)();
+    } catch {}
+  }, []);
   const enlaceCamino = 'mt-5 inline-flex min-h-[48px] items-center gap-2 text-lg font-semibold text-white underline decoration-[#5fb2dd] underline-offset-4 hover:text-[#5fb2dd]';
   return (
     <main className="relative w-full overflow-x-hidden bg-slate-950" id="home" aria-label="Contenido principal">
@@ -601,20 +633,38 @@ function PortadaEs({ jooycar }: { jooycar?: { quote: string; name: string; compa
         {/* Cinta a todo el ancho. 25-nov-2026 14:50 (Álvaro): baja del menú al borde inferior de la primera pantalla, para
             que se vea al abrir sin hacer scroll; mismo texto y link. Lenta, se detiene con el mouse o el foco, y con
             prefers-reduced-motion queda fija y centrada. */}
-        <Link href="/lista?src=portada-cinta" aria-label={ES.cinta.join(' · ')} className="pt-cinta">
+        <Link href="/lista?src=portada-cinta" className="pt-cinta">
+          {/* Para lectores de pantalla, una sola frase según el modo (las otras quedan con display:none). */}
+          <span className="sr-only">
+            <span className="ct-v ct-antes">{`${C.taller}, ${C.fecha}. ${C.comunidad}. ${C.seViene}.`}</span>
+            <span className="ct-v ct-pre">{`${C.yaEsta}: ${C.precioPre}. ${C.taller}, ${C.fecha}. ${C.comunidad}.`}</span>
+            <span className="ct-v ct-despues">{`${C.taller}, ${C.fecha}. ${C.comunidad}.`}</span>
+          </span>
           <span className="pt-cinta-pista" aria-hidden>
             {[0, 1].map((g) => (
               <span key={g} className="pt-cinta-grupo">
                 {[0, 1, 2].map((r) => (
                   <span key={r} className="pt-cinta-item">
-                    <strong>{ES.cinta[0]}</strong>
+                    <span className="ct-v ct-pre">
+                      <strong>{C.yaEsta}</strong>
+                      <i>·</i>
+                      {C.precioPre}
+                      <i>·</i>
+                    </span>
+                    <strong>{C.taller}</strong>
                     <i>·</i>
-                    {ES.cinta[1]}
+                    {C.fecha}
                     <i>·</i>
-                    {ES.cinta[2]}
-                    <i>·</i>
-                    <u>{ES.cinta[3]}</u> <ArrowRight className="inline h-4 w-4" />
-                    <i>·</i>
+                    <span className="ct-v ct-paso">
+                      {C.paso}
+                      <i>·</i>
+                    </span>
+                    <u>{C.comunidad}</u> <ArrowRight className="inline h-4 w-4" />
+                    <i className="ct-cola-otro">·</i>
+                    <span className="ct-v ct-antes">
+                      <strong>{C.seViene}</strong>
+                      <i className="ct-cola-antes">·</i>
+                    </span>
                   </span>
                 ))}
               </span>
