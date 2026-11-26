@@ -17,8 +17,8 @@ export type Resultado = { valor: string; titulo: string; periodo: string };
 
 export const RESULTADOS: Resultado[] = [
   {
-    valor: '75\u00a0%',
-    titulo: 'de las conversaciones por WhatsApp las gestionó el asistente',
+    valor: '68\u00a0%',
+    titulo: 'de los chats por WhatsApp los atendió el asistente, sin que nadie escribiera a mano',
     periodo: '5 negocios con Fidelidapp, la versión gestionada, en los 30 días al 17 de noviembre. No es lo que armas en el taller.',
   },
   {

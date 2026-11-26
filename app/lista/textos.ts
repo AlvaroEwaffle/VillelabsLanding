@@ -36,6 +36,6 @@ export const EXP26_NOTA = 'Grupo solo de avisos. Sales cuando quieras.';
 // Antes: 581 conversaciones y 35 reservas (ESTRATEGIA-2DIC §3). Sin nombres.
 // Revisor 21-nov (PASA CON CAMBIOS): antetítulo y nota para que la cifra no se lea como promesa del taller.
 export const EXP26_PRUEBA_ANTETITULO = 'En el WhatsApp de 5 negocios';
-export const EXP26_PRUEBA_VALOR = '75\u00a0%';
-export const EXP26_PRUEBA_TEXTO = 'de las conversaciones las gestionó el asistente';
+export const EXP26_PRUEBA_VALOR = '68\u00a0%';
+export const EXP26_PRUEBA_TEXTO = 'de los chats los atendió el asistente, sin que nadie escribiera a mano';
 export const EXP26_PRUEBA_NOTA = 'Fidelidapp, versión gestionada, 30 días al 17 de noviembre. No es lo que armas en el taller.';

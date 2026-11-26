@@ -17,6 +17,7 @@ import { EXP25_RECUADRO, NOTA_GRUPO } from './textos';
 import PantallaApertura from './PantallaApertura';
 import { CSS_APERTURA, SCRIPT_APERTURA } from './apertura';
 import Resultados, { CSS_RESULTADOS, RESULTADOS } from './Resultados';
+import TeLlevas from './TeLlevas';
 
 // /lista?src=<origen> — puerta medida al grupo de WhatsApp del taller del mié 2-dic-2026 (18-nov-2026, propuesta del
 // embudo-analista). Mide la carga («🧭 lista · src=…» en #revenue-villelab y GA4 lista_click con src) y el toque del botón
@@ -202,6 +203,8 @@ export default function ListaPage() {
       <Pantalla26 />
 
       {/* 26-nov-2026 · Resultados tipo landing, en los dos estados (antes y después de abrir), con su segundo llamado. */}
+      {/* 26-nov-2026 (Álvaro): «Qué te llevas del taller» antes de los resultados. */}
+      <TeLlevas />
       <Resultados />
 
       {/* Cola · solo B (EXP-24). pb para que la barra fija no tape el final. */}
@@ -281,7 +284,7 @@ export default function ListaPage() {
             ))}
           </dl>
           <p data-aparece="" className="mt-4 text-[13px] leading-snug text-slate-400">
-            El 75 % es de 5 negocios con Fidelidapp, la versión gestionada, en los 30 días al 17 de noviembre: no es el asistente de WhatsApp Web que armas en el
+            El 68 % es de 5 negocios con Fidelidapp, la versión gestionada, en los 30 días al 17 de noviembre: no es el asistente de WhatsApp Web que armas en el
             taller. Ewaffle: proyectos de 2025 a noviembre de 2026, ventas 2026 contra 2025 y propuestas desde abril de 2026. Cifras de mis
             negocios y de clientes, sin nombres. No son una promesa de lo que vas a obtener.
           </p>
