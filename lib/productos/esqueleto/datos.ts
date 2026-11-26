@@ -404,7 +404,7 @@ export const PREGUNTAS_TRAMPA: { pregunta: string; esperado: string; paso: numbe
 ];
 
 export const TEXTOS = {
-  kicker: 'Gratis · menos de 15 minutos',
+  kicker: 'Sin costo · menos de 15 minutos',
   titular: 'Te regalo el esqueleto de tu asistente de WhatsApp: qué responde, qué nunca promete y cuándo te avisa.',
   bajada:
     '4 pasos desde el celular, unos 15 minutos. Al final copias tu asistente listo, con tus precios, tus respuestas de siempre y tus frenos.',

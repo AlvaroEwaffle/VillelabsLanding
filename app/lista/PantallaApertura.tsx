@@ -12,7 +12,15 @@ const DATOS = ['Mié 2 dic', '17:00 Chile', '90 minutos'];
 export default function PantallaApertura() {
   return (
     <section className="ap mx-auto max-w-sm px-4 pb-10 pt-5 text-center">
-      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#5fb2dd]">
+      {/* 26-nov-2026 (pedido de Álvaro): el chibi arriba siempre, también en modo apertura. */}
+      <img
+        src="/chat/chibi-feliz.webp"
+        alt=""
+        width={56}
+        height={56}
+        className="mx-auto h-14 w-14 rounded-full bg-[#162a44] ring-2 ring-[#2175a1]/60"
+      />
+      <p className="mt-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#5fb2dd]">
         <span className="ap-venta">Inscripciones abiertas</span>
         <span className="ap-cer">Inscripciones cerradas</span>
       </p>

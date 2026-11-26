@@ -508,7 +508,7 @@ export default function EsqueletoApp() {
               ) : (
                 'Qué responde, qué nunca promete y cuándo te avisa.'
               )}{' '}
-              Gratis, sin tarjeta.
+              Sin costo, sin tarjeta.
             </p>
             {botonesPortada('arriba')}
             <p className="mt-3 inline-flex items-center gap-1.5 text-sm text-slate-400">
