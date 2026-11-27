@@ -65,7 +65,7 @@ export default function PantallaApertura() {
         <div className="ap-pre">
           <p className="font-serif text-[1.5rem] font-semibold leading-tight text-white lg:text-[2rem]">Preventa: USD&nbsp;19</p>
           <p className="mt-1 text-[15px] leading-snug text-slate-100 lg:text-base">
-            Durante 48 horas, desde el jueves 26 de noviembre a las 19:00 hasta el sábado 28 a las 19:00, hora de Chile. Después, USD&nbsp;37.
+            Desde el jueves 26 de noviembre a las 19:00 hasta el domingo 29 a las 19:00, hora de Chile. Después, USD&nbsp;37.
           </p>
         </div>
         <div className="ap-nor">

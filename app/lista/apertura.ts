@@ -10,10 +10,10 @@
 // Sin JS se ve la página de hoy (el modo apertura nace oculto).
 //
 // Textos y precios: ~/.claude/marca-alvaro/embudo-2dic/4-carrito/preventa-y-bono.md (versión SIN bono, [HORA] = 19:00) y
-// hotmart-link.md (USD 19 preventa off=6iqgw92a · USD 37 desde el sáb 28-nov 19:00 off=aggzufeu). Sin garantía ni impuestos en
+// hotmart-link.md (USD 19 preventa off=6iqgw92a · USD 37 desde el dom 29-nov 19:00 off=aggzufeu; extendida desde el sáb 28). Sin garantía ni impuestos en
 // la página: Álvaro aún no los confirma. Sin contador, cupos ni precio tachado.
 //
-// Ojo: Hotmart no desactiva la oferta de USD 19 sola. El sáb 28 a las 19:00 la página pasa sola al link de USD 37, pero la oferta
+// Ojo: Hotmart no desactiva la oferta de USD 19 sola. El dom 29 a las 19:00 la página pasa sola al link de USD 37, pero la oferta
 // 6iqgw92a hay que desactivarla a mano en Hotmart (hotmart-link.md).
 
 export type ModoApertura = 'preventa' | 'normal' | 'cerrado';
@@ -24,8 +24,8 @@ export const APERTURA_FORZADA: ModoApertura | null = null;
 
 /** Jue 26-nov-2026 19:00 de Chile (UTC-3). */
 export const APERTURA_DESDE = Date.parse('2026-11-26T19:00:00-03:00');
-/** Sáb 28-nov-2026 19:00 de Chile (UTC-3): cierra la preventa de 48 horas. */
-export const PREVENTA_HASTA = Date.parse('2026-11-28T19:00:00-03:00');
+/** Dom 29-nov-2026 19:00 de Chile (UTC-3): cierra la preventa. Extendida desde el sáb 28 (usuario en el chat de Claude, 27-nov 14:05). */
+export const PREVENTA_HASTA = Date.parse('2026-11-29T19:00:00-03:00');
 /** Mié 2-dic-2026 17:00 de Chile: empieza el taller y se dejan de vender cupos. La hora final la decide Álvaro (bandeja). */
 export const CIERRE_VENTAS = Date.parse('2026-12-02T17:00:00-03:00');
 
