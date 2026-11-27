@@ -215,7 +215,7 @@ export default function ListaPage() {
       {/* 26-nov-2026 · Resultados tipo landing, en los dos estados (antes y después de abrir), con su segundo llamado. */}
       {/* 26-nov-2026 (Álvaro): «Qué te llevas del taller» antes de los resultados. */}
       <TeLlevas />
-      {/* 26-nov-2026 (Álvaro 12:40): testimonios de la portada entremedio (lib/testimonios.ts), sin nombres de médicos. */}
+      {/* 26-nov-2026 (Álvaro 12:40): testimonios de la portada entremedio (lib/testimonios.ts), con nombre y logo (Álvaro 27-nov 13:08). */}
       <Testimonios nombres={['Dra. Oyarzún']} fondo="bg-[#13233b]" />
       {/* 26-nov-2026 (Álvaro): «Qué necesitas antes». */}
       <Necesitas />

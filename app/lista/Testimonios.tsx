@@ -2,8 +2,9 @@ import { Quote } from 'lucide-react';
 import { TESTIMONIOS } from '@/lib/testimonios';
 
 // Testimonios de clientes en /lista (26-nov-2026, Álvaro 12:40: «mete algunos testimonios de la portada entremedio en lista»).
-// Mismas citas de la portada, tal cual (fuente única: lib/testimonios.ts). Solo clientes: sin colegas de LinkedIn. Sin nombres de
-// clínicas, centros médicos ni doctores: si la cita trae `rubro`, se atribuye solo con el rubro y sin logo. Van en los dos estados
+// Mismas citas de la portada, tal cual (fuente única: lib/testimonios.ts). Solo clientes: sin colegas de LinkedIn. 27-nov-2026 (Álvaro por WA
+// 13:08: «no puede ir como médica a secas, debe tener un nombre y logo, sino parece falso»): nombre + logo como en la portada, y el
+// `rubro` debajo del nombre (reemplaza la regla del 26-nov de atribuir solo con el rubro). Van en los dos estados
 // (antes y después de abrir). En escritorio, una tarjeta ancha o dos columnas. Entran con la animación suave de AnimarLista.
 
 function Tarjeta({ nombre, ancha }: { nombre: string; ancha: boolean }) {
@@ -17,21 +18,18 @@ function Tarjeta({ nombre, ancha }: { nombre: string; ancha: boolean }) {
           «{x.cita}»
         </blockquote>
         <figcaption className="mt-4 flex items-center gap-3">
-          {x.rubro ? (
-            <span className="text-base font-semibold leading-tight text-white">{x.rubro}</span>
-          ) : (
-            <>
-              <span className="flex h-12 w-24 shrink-0 items-center justify-center rounded-xl bg-white p-1.5">
-                {x.logo ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={x.logo.src} alt={`Logo de ${x.nombre}`} width={x.logo.w} height={x.logo.h} loading="lazy" decoding="async" className="max-h-full w-auto max-w-full object-contain" />
-                ) : (
-                  <span className="text-center text-sm font-semibold leading-tight text-[#0f172a]">{x.nombre}</span>
-                )}
-              </span>
-              <span className="min-w-0 text-base font-semibold leading-tight text-white">{x.nombre}</span>
-            </>
-          )}
+          <span className="flex h-12 w-24 shrink-0 items-center justify-center rounded-xl bg-white p-1.5">
+            {x.logo ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={x.logo.src} alt={`Logo de ${x.nombre}`} width={x.logo.w} height={x.logo.h} loading="lazy" decoding="async" className="max-h-full w-auto max-w-full object-contain" />
+            ) : (
+              <span className="text-center text-sm font-semibold leading-tight text-[#0f172a]">{x.nombre}</span>
+            )}
+          </span>
+          <span className="min-w-0 leading-tight">
+            <span className="block text-base font-semibold text-white">{x.nombre}</span>
+            {x.rubro && <span className="mt-0.5 block text-sm text-slate-300">{x.rubro}</span>}
+          </span>
         </figcaption>
       </figure>
     </div>
