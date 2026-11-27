@@ -388,7 +388,7 @@ const ES = {
     comunidad: 'Únete a la comunidad y entérate de las novedades',
     seViene: 'Se viene el descuento de lanzamiento · Black Friday',
     yaEsta: 'Ya está el descuento de lanzamiento · Black Friday',
-    precioPre: 'USD 19 hasta el sábado 28 a las 19:00',
+    precioPre: 'USD 19 hasta el domingo 29 a las 19:00',
   },
   quien: {
     titulo: 'Hola, soy Álvaro. Esto partió con un amigo agobiado.',
