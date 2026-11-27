@@ -41,7 +41,7 @@ export default function PantallaApertura() {
       </ul>
       <h1 className="mt-4 font-serif text-[1.9rem] leading-[1.12] text-white lg:text-[3.4rem] lg:leading-[1.05]">Arma tu asistente de IA y conéctalo a WhatsApp&nbsp;Web</h1>
       <p className="mt-3 text-base leading-snug text-slate-300 lg:text-lg">
-        Sales con tu asistente escrito con las respuestas de tu negocio y probado con un número de prueba en WhatsApp Web.
+        Sales con tu asistente escrito con las respuestas de tu negocio y probado en WhatsApp Web.
       </p>
       </div>
       <div className="order-3">

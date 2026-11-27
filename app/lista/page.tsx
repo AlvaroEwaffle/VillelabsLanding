@@ -72,7 +72,7 @@ type Item = { icono: LucideIcon; titulo: string; texto: string };
 // «Con qué sales» (revisor 19-nov, acortado por el rediseño sin cambiar el sentido).
 const SALES_CON: Item[] = [
   { icono: Bot, titulo: 'Tu asistente escrito', texto: 'Con tus precios, horarios y respuestas, probado en Claude con 3 mensajes.' },
-  { icono: Link2, titulo: 'Conectado con un número de prueba', texto: 'A WhatsApp Web desde Chrome: lo pruebas con un mensaje y te enseño a dejarlo funcionando durante el día.' },
+  { icono: Link2, titulo: 'Conectado a WhatsApp Web', texto: 'Desde Chrome: lo pruebas con un mensaje y te enseño a dejarlo funcionando durante el día.' },
   { icono: ShieldCheck, titulo: 'Sus reglas', texto: 'Qué contesta y qué deja para que lo contestes tú: descuentos, reclamos, lo que no está en tu hoja.' },
   { icono: Sheet, titulo: 'Planilla de seguimiento', texto: 'Lista para usar con cada cliente.' },
   { icono: Receipt, titulo: 'Lo que cuesta de verdad', texto: 'Cuenta de IA, computador encendido y cómo cuidar tu número.' },
@@ -81,7 +81,7 @@ const SALES_CON: Item[] = [
 // Los 90 minutos en 3 pasos: solo lo que ya promete «Con qué sales».
 const PASOS_TALLER = [
   { n: 1, titulo: 'Arma', texto: 'tu asistente con tus respuestas' },
-  { n: 2, titulo: 'Conecta', texto: 'a WhatsApp Web con un número de prueba' },
+  { n: 2, titulo: 'Conecta', texto: 'a WhatsApp Web desde Chrome' },
   { n: 3, titulo: 'Reglas', texto: 'qué contesta y qué deja para ti' },
 ];
 
@@ -101,13 +101,13 @@ const PREGUNTAS: Pregunta[] = [
   { p: '¿Cuánto cuesta?', r: 'Es un taller en vivo; el precio lo publico el jueves 26, primero en el grupo.' },
   {
     p: '¿Necesito saber programar?',
-    r: 'No. Necesitas un computador con Chrome, una cuenta de Claude de pago (plan Pro o superior) y WhatsApp Web con un número de prueba. Antes del taller te pido llenar una hoja con tus respuestas: son 15 minutos.',
+    r: 'No. Necesitas un computador con Chrome, una cuenta de pago de Claude o ChatGPT (cualquiera de las dos sirve, usada desde Chrome) y WhatsApp Web. Antes del taller te pido llenar una hoja con tus respuestas: son 15 minutos.',
   },
   {
     // 21-nov (revisor): el «Sí» a «¿Queda funcionando todo el día?» prometía más de lo probado. Lo probado: contesta mientras el
     // computador está encendido con Chrome y WhatsApp Web abiertos. Sin «24/7», «todo el día», «solo», «automático» ni «mientras duermes».
     p: '¿Cuándo funciona?',
-    r: 'Mientras tu computador esté encendido, con Chrome y WhatsApp Web abiertos y con internet. Si cierras el computador o WhatsApp Web, se detiene hasta que lo vuelvas a abrir. En el taller lo conectas a un número de prueba y lo pruebas con un mensaje.',
+    r: 'Mientras tu computador esté encendido, con Chrome y WhatsApp Web abiertos y con internet. Si cierras el computador o WhatsApp Web, se detiene hasta que lo vuelvas a abrir. En el taller lo conectas a WhatsApp Web y lo pruebas con un mensaje.',
   },
   {
     p: '¿Contesta cualquier cosa por mí?',

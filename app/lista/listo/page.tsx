@@ -27,7 +27,7 @@ const QUE_VIENE = [
   { icono: Radio, texto: 'Es en vivo: 90 minutos.' },
   { icono: Bot, texto: 'Ahí armas tu propio asistente de IA, paso a paso, con las respuestas de tu negocio.' },
   // Revisor 23-nov: lo que se necesita, tal cual la FAQ de /lista, para que nadie se entere al inscribirse.
-  { icono: Laptop, texto: 'Vas a necesitar un computador con Chrome y una cuenta de Claude de pago (plan Pro o superior).' },
+  { icono: Laptop, texto: 'Vas a necesitar un computador con Chrome y una cuenta de pago de Claude o ChatGPT (cualquiera de las dos sirve, usada desde Chrome).' },
 ];
 
 export default function ListoPage() {

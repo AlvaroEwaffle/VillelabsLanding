@@ -9,7 +9,7 @@ const ITEMS = [
   },
   {
     titulo: 'Conectado en vivo a WhatsApp Web',
-    texto: 'Con un número de prueba, desde Chrome. Escribe la respuesta a un mensaje de prueba y tú apruebas el envío.',
+    texto: 'Desde Chrome. Escribe la respuesta a un mensaje de prueba y tú apruebas el envío.',
   },
   {
     titulo: 'Tus reglas de freno',

@@ -1,14 +1,15 @@
 // 26-nov-2026 (pedido de Álvaro): «agrega una nueva sección de qué necesitas antes».
 // Requisitos de ESTRATEGIA-2DIC §8 «Lo que el inscrito necesita» (Claude de pago: ayuda oficial leída el 17-nov; Pro ≈ USD 20/mes).
+// 27-nov-2026 (Álvaro por WA 13:09): «Quita lo del número de prueba. Ajusta lo de Claude: debe ser Claude o ChatGPT premium, en ambos sirve vía Chrome».
 // Va en los dos estados, entre «Qué te llevas» y Resultados.
 
 const ITEMS = [
   { titulo: 'Un computador con Chrome', texto: 'El taller se hace en el computador, no en el celular.' },
   {
-    titulo: 'Una cuenta de Claude de pago',
-    texto: 'El plan Pro cuesta cerca de USD 20 al mes y se paga aparte del taller. Con la cuenta sin pago no funciona.',
+    titulo: 'Claude o ChatGPT de pago',
+    texto: 'Sirve cualquiera de los dos, usado desde Chrome. El plan cuesta cerca de USD 20 al mes y se paga aparte del taller. Con la cuenta sin pago no funciona.',
   },
-  { titulo: 'WhatsApp Web con un número de prueba', texto: 'Para probar tu asistente sin tocar el WhatsApp de tus clientes.' },
+  { titulo: 'WhatsApp Web abierto en Chrome', texto: 'Ahí conectamos tu asistente en vivo durante el taller.' },
   { titulo: 'Las preguntas que más te hacen', texto: 'Con tu respuesta de siempre. Si alcanzas a armar tu esqueleto antes, mejor.' },
 ];
 
