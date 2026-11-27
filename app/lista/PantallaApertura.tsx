@@ -47,10 +47,14 @@ export default function PantallaApertura() {
       <div className="order-3">
         <div className="ap-venta">
           <BotonCompra className="mt-4 lg:mt-6 lg:max-w-md" />
-          {/* 27-nov-2026 (Álvaro): el VSL debajo del botón. */}
+        </div>
+        {/* 27-nov-2026 (usuario en el chat: «sube el formulario»): el formulario de correo, que dispara el Lead del píxel de la
+            campaña Lead del dom 29, va justo bajo el botón; antes quedaba bajo el VSL (alto 70vh) y casi nadie llegaba. */}
+        <PorCorreo lugar={1} apertura className="mt-5 lg:max-w-md" />
+        <div className="ap-venta">
+          {/* 27-nov-2026 (Álvaro): el VSL debajo del botón (ahora después del formulario). */}
           <VideoTaller className="mt-5 lg:max-w-md" />
         </div>
-        <PorCorreo lugar={1} apertura className="mt-5 lg:max-w-md" />
       </div>
       </div>
 
