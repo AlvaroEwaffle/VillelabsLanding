@@ -1,6 +1,7 @@
 import BotonCompra from './BotonCompra';
 import PorCorreo from './PorCorreo';
 import ChibiGrande from './ChibiGrande';
+import VideoTaller from './VideoTaller';
 
 // Primera pantalla del modo apertura (app/lista/apertura.ts): desde el jue 26-nov 19:00 de Chile reemplaza a la de hoy. Nace
 // oculta (.ap) y se muestra con data-apertura en <html>. Mismo titular y bajada aprobados de la pantalla de hoy; la preventa con
@@ -46,6 +47,8 @@ export default function PantallaApertura() {
       <div className="order-3">
         <div className="ap-venta">
           <BotonCompra className="mt-4 lg:mt-6 lg:max-w-md" />
+          {/* 27-nov-2026 (Álvaro): el VSL debajo del botón. */}
+          <VideoTaller className="mt-5 lg:max-w-md" />
         </div>
         <PorCorreo lugar={1} apertura className="mt-5 lg:max-w-md" />
       </div>
