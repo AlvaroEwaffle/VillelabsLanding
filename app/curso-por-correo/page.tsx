@@ -1,6 +1,4 @@
 import type { Metadata } from 'next';
-import type { LucideIcon } from 'lucide-react';
-import { ClipboardList, Hand, MessageSquareText, ShieldCheck } from 'lucide-react';
 import { fraunces } from '@/lib/productos/fuente';
 import { SITE_URL } from '@/lib/productos/seo';
 import FormularioCurso from './FormularioCurso';
@@ -14,6 +12,8 @@ import FormularioCurso from './FormularioCurso';
  * sin menú, sin botón de WhatsApp ni chat, y con un solo formulario (arriba y repetido abajo).
  * Reglas de texto: «asistente», nunca la otra palabra; sin «gratis» («sin costo»/«regalo»); sin cifras de inscritos, testimonios,
  * precios ni fechas. Las lecciones viven en ~/.claude/marca-alvaro/curso-correo/.
+ * 30-nov (revisores): primer pantallazo a 360 px = firma, H1, una bajada, «5 lecciones · 15 min al día · sin costo» y el formulario
+ * (solo correo, botón «Quiero las 5 lecciones» en #C2185B). Texto de uso a 18 px, antetítulos en minúscula, logros sin ícono.
  */
 
 const TITULO = '5 días para armar tu primer asistente';
@@ -35,11 +35,11 @@ export const metadata: Metadata = {
   twitter: { card: 'summary', title: `${TITULO} · curso por correo`, description: DESCRIPCION },
 };
 
-const LOGROS: { icono: LucideIcon; titulo: string; texto: string }[] = [
-  { icono: ClipboardList, titulo: 'Una tarea elegida', texto: 'La pregunta que más se repite en tu negocio, lista para pasársela a tu asistente.' },
-  { icono: MessageSquareText, titulo: 'La hoja de tu asistente', texto: 'Lo que sabe de tu negocio, lo que responde y lo que nunca promete, escrito por ti.' },
-  { icono: Hand, titulo: 'Tus reglas de freno', texto: 'Los casos que siempre decides tú: precios, plazos, plata y reclamos.' },
-  { icono: ShieldCheck, titulo: 'Una prueba hecha', texto: 'Lo pones a prueba con preguntas reales y con trampas, antes de que lo vea un cliente.' },
+const LOGROS: { titulo: string; texto: string }[] = [
+  { titulo: 'Una tarea elegida', texto: 'La pregunta que más se repite en tu negocio.' },
+  { titulo: 'La hoja de tu asistente', texto: 'Lo que sabe, lo que responde y lo que nunca promete.' },
+  { titulo: 'Tus reglas de freno', texto: 'Precios, plazos, plata y reclamos los decides tú.' },
+  { titulo: 'Una prueba hecha', texto: 'Preguntas reales y trampas, antes de que lo vea un cliente.' },
 ];
 
 const LECCIONES: { dia: number; titulo: string; texto: string }[] = [
@@ -77,30 +77,21 @@ const PREGUNTAS: { p: string; r: React.ReactNode }[] = [
 ];
 
 function Antetitulo({ children }: { children: React.ReactNode }) {
-  return <p className="text-base font-medium uppercase tracking-[0.12em] text-[#5fb2dd]">{children}</p>;
+  return <p className="text-lg font-medium text-[#5fb2dd]">{children}</p>;
 }
 
 export default function CursoPorCorreoPage() {
   return (
-    <main className={`${fraunces.variable} min-h-[100svh] overflow-x-hidden bg-[#0f172a] text-base text-slate-200`}>
-      {/* 1 · Titular con pregunta + nombre del curso, promesa y formulario */}
+    <main className={`${fraunces.variable} min-h-[100svh] overflow-x-hidden bg-[#0f172a] text-lg text-slate-200`}>
+      {/* 1 · Firma, nombre del curso, bajada, el curso en una línea y formulario */}
       <section className="mx-auto max-w-xl px-4 pb-12 pt-5 sm:pt-16" aria-labelledby="titulo-curso">
         <p className="text-base font-semibold text-white">Álvaro Villena IA</p>
-        <p className="mt-4 text-xl leading-snug text-slate-200 sm:text-2xl">¿Quieres pasar de probar la IA a tener tu primer asistente, con tus reglas?</p>
         <h1 id="titulo-curso" className="mt-3 font-serif text-[2.25rem] leading-[1.1] text-white sm:text-5xl">
           {TITULO}
         </h1>
-        <p className="mt-4 text-lg leading-relaxed text-slate-300">
-          Curso por correo para dueños de pyme: terminas con tu primer asistente de IA escrito y probado, con tus reglas.
-        </p>
-        <ul className="mt-4 flex flex-wrap gap-2" aria-label="El curso en corto">
-          {['5 lecciones en 5 días', '15 min al día', 'Sin costo'].map((c) => (
-            <li key={c} className="rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-base text-slate-100">
-              {c}
-            </li>
-          ))}
-        </ul>
-        <div className="mt-5 rounded-3xl border border-white/10 bg-white/[0.03] p-4 sm:p-6">
+        <p className="mt-3 text-lg leading-snug text-slate-200">Pasa de probar la IA a tener tu primer asistente, con tus reglas.</p>
+        <p className="mt-2 text-lg text-slate-100">5 lecciones · 15 min al día · sin costo</p>
+        <div className="mt-4 rounded-3xl border border-white/10 bg-white/[0.03] p-4 sm:p-6">
           <FormularioCurso posicion="arriba" />
         </div>
       </section>
@@ -113,19 +104,14 @@ export default function CursoPorCorreoPage() {
             En 5 días, de la idea a un asistente probado
           </h2>
           <ul className="mt-6 space-y-3">
-            {LOGROS.map(({ icono: Icono, titulo, texto }) => (
-              <li key={titulo} className="flex gap-3 rounded-2xl border border-white/10 bg-[#0f172a]/70 p-4">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#2175a1]/25 text-[#5fb2dd]">
-                  <Icono className="h-5 w-5" aria-hidden />
-                </span>
-                <div>
-                  <p className="text-lg font-semibold text-white">{titulo}</p>
-                  <p className="mt-1 text-base leading-relaxed text-slate-300">{texto}</p>
-                </div>
+            {LOGROS.map(({ titulo, texto }) => (
+              <li key={titulo} className="rounded-2xl border border-white/10 bg-[#0f172a]/70 p-4">
+                <p className="text-lg font-semibold text-white">{titulo}</p>
+                <p className="mt-1 text-lg leading-snug text-slate-300">{texto}</p>
               </li>
             ))}
           </ul>
-          <p className="mt-6 text-base leading-relaxed text-slate-300">
+          <p className="mt-6 text-lg leading-relaxed text-slate-300">
             Una regla en todo el curso: <strong className="text-white">el asistente prepara y tú decides.</strong> Él te deja el borrador listo; tú
             lo revisas y tú lo mandas.
           </p>
@@ -149,7 +135,7 @@ export default function CursoPorCorreoPage() {
                   <span className="sr-only">Día {l.dia}: </span>
                   {l.titulo}
                 </p>
-                <p className="mt-0.5 text-base leading-relaxed text-slate-300">{l.texto}</p>
+                <p className="mt-0.5 text-lg leading-relaxed text-slate-300">{l.texto}</p>
               </div>
             </li>
           ))}
@@ -172,7 +158,7 @@ export default function CursoPorCorreoPage() {
             <h2 id="quien" className="mt-2 font-serif text-3xl leading-tight text-white">
               Soy Álvaro Villena
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-slate-300">
+            <p className="mt-3 text-lg leading-relaxed text-slate-300">
               Ingeniero industrial de la Universidad de Chile, con más de 8 años liderando equipos de producto, en LATAM Airlines y en startups.
               Hoy dirijo Villelab y dos negocios propios, Ewaffle y Fidelidapp, que usan asistentes de IA todos los días. En este curso te enseño a
               dar el primer paso, con tus reglas y sin programar.
@@ -190,13 +176,13 @@ export default function CursoPorCorreoPage() {
         <div className="mt-6 divide-y divide-white/10 rounded-2xl border border-white/10 bg-white/[0.03]">
           {PREGUNTAS.map((q) => (
             <details key={q.p} className="group">
-              <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-left text-base font-medium text-white hover:bg-white/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#5fb2dd] [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-left text-lg font-medium text-white hover:bg-white/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#5fb2dd] [&::-webkit-details-marker]:hidden">
                 {q.p}
                 <span className="shrink-0 text-xl leading-none text-[#5fb2dd] transition-transform group-open:rotate-45 motion-reduce:transition-none" aria-hidden>
                   +
                 </span>
               </summary>
-              <div className="px-4 pb-4 text-base leading-relaxed text-slate-300">{q.r}</div>
+              <div className="px-4 pb-4 text-lg leading-relaxed text-slate-300">{q.r}</div>
             </details>
           ))}
         </div>
@@ -208,7 +194,7 @@ export default function CursoPorCorreoPage() {
           <h2 id="final" className="font-serif text-3xl leading-tight text-white">
             Empieza hoy con la bienvenida
           </h2>
-          <p className="mt-2 text-base leading-relaxed text-slate-300">5 lecciones en 5 días, directo a tu correo. Sin costo.</p>
+          <p className="mt-2 text-lg leading-relaxed text-slate-300">5 lecciones en 5 días, directo a tu correo. Sin costo.</p>
           <div className="mt-5">
             <FormularioCurso posicion="abajo" />
           </div>

@@ -10,7 +10,8 @@ import { correoValido } from '@/lib/productos/esqueleto/parcial';
 // Registro: el mismo camino que /lista, /esqueleto y /curso (lib/productos/leads.ts → Fidelidapp POST /api/landing/register,
 // cuenta «Alvaro Villena») con producto «curso-correo» → etiquetas villelab-productos, producto:curso-correo,
 // origen:curso-correo, posicion:<arriba|abajo>, src:<src> y los UTM de la visita. Aviso al Slack de Villelabs y Lead de Meta
-// salen desde registrarLead. El nombre es opcional: sin nombre va «Sin nombre», igual que /diagnostic.
+// salen desde registrarLead. Solo se pide el correo (revisores 30-nov): el contacto entra como «Sin nombre», igual que /diagnostic,
+// y la secuencia lo saluda con «Hola,» a secas.
 // Con ?qa, ?src=qa…, utm_source=qa o navegador automatizado no registra: muestra el éxito simulado.
 // Ojo (igual que /lista): el registro público responde 400 si el correo ya está en la cuenta y 403 fuera de villelab.com;
 // registrarLead deja el lead en la cola local y avisa a Slack igual. Por eso, si hay conexión, se muestra el éxito.
@@ -44,11 +45,10 @@ function alDataLayer(evento: string, posicion: Posicion) {
 }
 
 const claseInput =
-  'block min-h-[52px] w-full rounded-xl border border-white/20 bg-white/[0.06] px-4 text-base text-white placeholder:text-slate-400 focus:border-[#5fb2dd] focus:outline-none focus:ring-2 focus:ring-[#5fb2dd]/40';
+  'block min-h-[52px] w-full rounded-xl border-2 border-[#64748b] bg-white/[0.12] px-4 text-lg text-white placeholder:text-slate-400 focus:border-[#5fb2dd] focus:outline-none focus:ring-2 focus:ring-[#5fb2dd]/40';
 
-export default function FormularioCurso({ posicion, boton = 'Quiero la lección 1' }: { posicion: Posicion; boton?: string }) {
+export default function FormularioCurso({ posicion, boton = 'Quiero las 5 lecciones' }: { posicion: Posicion; boton?: string }) {
   const id = useId();
-  const [nombre, setNombre] = useState('');
   const [correo, setCorreo] = useState('');
   const [error, setError] = useState('');
   const [estado, setEstado] = useState<'editando' | 'enviando' | 'listo'>('editando');
@@ -63,7 +63,7 @@ export default function FormularioCurso({ posicion, boton = 'Quiero la lección 
     let ok = true;
     if (!prueba) {
       ok = await registrarLead({
-        nombre: nombre.trim() || 'Sin nombre',
+        nombre: 'Sin nombre',
         correo: correo.trim(),
         producto: 'curso-correo',
         detalles: { origen: 'curso-correo', posicion, src },
@@ -83,7 +83,7 @@ export default function FormularioCurso({ posicion, boton = 'Quiero la lección 
     return (
       <div role="status" className="rounded-2xl border border-[#5fb2dd]/40 bg-[#5fb2dd]/10 p-5 text-left">
         <p className="text-lg font-semibold text-white">Listo, ya estás dentro.</p>
-        <p className="mt-2 text-base leading-relaxed text-slate-200">
+        <p className="mt-2 text-lg leading-relaxed text-slate-200">
           Te va a llegar un correo de bienvenida y, después, una lección al día. Si no lo ves, revisa Promociones o Spam y muévelo a tu bandeja
           principal.
         </p>
@@ -94,7 +94,7 @@ export default function FormularioCurso({ posicion, boton = 'Quiero la lección 
   return (
     <form noValidate onSubmit={enviar} className="space-y-3 text-left" aria-label="Suscribirme al curso por correo">
       <div>
-        <label htmlFor={`${id}-correo`} className="block pb-1 text-base font-medium text-white">
+        <label htmlFor={`${id}-correo`} className="block pb-1 text-lg font-medium text-white">
           Tu correo
         </label>
         <input
@@ -110,26 +110,20 @@ export default function FormularioCurso({ posicion, boton = 'Quiero la lección 
           className={claseInput}
         />
       </div>
-      <div>
-        <label htmlFor={`${id}-nombre`} className="block pb-1 text-base font-medium text-white">
-          Tu nombre <span className="font-normal text-slate-400">(opcional)</span>
-        </label>
-        <input id={`${id}-nombre`} autoComplete="given-name" value={nombre} onChange={(e) => setNombre(e.target.value)} className={claseInput} />
-      </div>
       {error && (
-        <p id={`${id}-error`} role="alert" className="text-base text-[#ff8fbd]">
+        <p id={`${id}-error`} role="alert" className="text-lg text-[#ff8fbd]">
           {error}
         </p>
       )}
       <button
         type="submit"
         disabled={estado === 'enviando'}
-        className="inline-flex min-h-[52px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#FF3D8B] px-6 text-lg font-semibold text-white shadow-rosa transition hover:bg-[#ff5c9f] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF3D8B]/60 disabled:cursor-not-allowed disabled:opacity-60"
+        className="inline-flex min-h-[52px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#C2185B] px-6 text-lg font-semibold text-white transition hover:bg-[#A3154D] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0f172a] disabled:cursor-not-allowed disabled:opacity-60"
       >
         {estado === 'enviando' ? 'Enviando…' : boton}
         {estado === 'enviando' ? null : <ArrowRight className="h-5 w-5" aria-hidden />}
       </button>
-      <p className="text-base leading-relaxed text-slate-400">
+      <p className="text-base leading-relaxed text-slate-300">
         Uso tu correo solo para mandarte el curso y, después, casos y ejemplos. Cada correo trae cómo darte de baja.{' '}
         <a href="/privacidad" className="text-[#5fb2dd] underline underline-offset-2 hover:text-white">
           Privacidad
