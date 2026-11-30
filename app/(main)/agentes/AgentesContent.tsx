@@ -36,7 +36,7 @@ const PASOS = [
   {
     n: '01',
     titulo: 'Reunión de descubrimiento',
-    precio: 'Gratis · 30 minutos',
+    precio: 'Sin costo · 30 minutos',
     texto: 'Te cuento en qué se va el tiempo de tu equipo y con qué agente partiría yo.',
     incluye: [
       'Videollamada de 30 minutos conmigo, Álvaro Villena',
@@ -184,7 +184,7 @@ export default function AgentesContent() {
           mantengo funcionando. Lo que compromete plata, alcance o fechas, te lo pregunta antes.
         </p>
         <ul className="mt-6 flex flex-col gap-2 text-sm text-slate-300 sm:flex-row sm:flex-wrap sm:gap-x-6">
-          <li className="flex items-center gap-2"><Check className="h-4 w-4 text-accent" /> Reunión gratis de 30 minutos</li>
+          <li className="flex items-center gap-2"><Check className="h-4 w-4 text-accent" /> Reunión sin costo de 30 minutos</li>
           <li className="flex items-center gap-2"><Check className="h-4 w-4 text-accent" /> Implementación desde {uf(PRECIOS_AGENTES.implementacionUF)}</li>
           <li className="flex items-center gap-2"><Check className="h-4 w-4 text-accent" /> Mantenimiento desde {uf(PRECIOS_AGENTES.mantenimientoUF)} al mes</li>
         </ul>
@@ -311,7 +311,7 @@ export default function AgentesContent() {
       {/* Llamado final */}
       <section className="mx-auto max-w-6xl px-4 pb-32 pt-16 sm:px-6">
         <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-accent/20 via-slate-900 to-slate-950 p-6 sm:p-10">
-          <h2 className="max-w-2xl font-serif text-3xl text-white sm:text-4xl">Partamos por 30 minutos, gratis.</h2>
+          <h2 className="max-w-2xl font-serif text-3xl text-white sm:text-4xl">Partamos por 30 minutos, sin costo.</h2>
           <p className="mt-4 max-w-2xl text-slate-300">
             Te cuento en qué se va el tiempo de tu equipo y con qué agente partiría yo. Si un agente no tiene sentido para ustedes, te lo digo.
           </p>
