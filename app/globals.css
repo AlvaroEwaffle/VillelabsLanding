@@ -311,3 +311,9 @@ html[data-exp13="B"] .exp13-B,html[data-exp14="B"] .exp14-B,html[data-exp15="B"]
 [data-anim="listo"].a-cascada>*,[data-anim="listo"] .a-cascada>*{opacity:0;transform:translateY(18px)}
 [data-anim="ver"].a-cascada>*,[data-anim="ver"] .a-cascada>*{opacity:1;transform:none;transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
 .a-cascada>:nth-child(2){transition-delay:90ms!important}.a-cascada>:nth-child(3){transition-delay:180ms!important}.a-cascada>:nth-child(4){transition-delay:270ms!important}.a-cascada>:nth-child(5){transition-delay:360ms!important}.a-cascada>:nth-child(6){transition-delay:450ms!important}.a-cascada>:nth-child(n+7){transition-delay:540ms!important}
+
+/* /curso-por-correo (30-nov-2026): borde del formulario con una luz azul→rosa que lo recorre lento. */
+@property --curso-giro{syntax:'<angle>';inherits:false;initial-value:0deg}
+.curso-borde{background:conic-gradient(from var(--curso-giro),rgba(95,178,221,.25) 0 55%,#5fb2dd 70%,#FF3D8B 82%,rgba(95,178,221,.25) 95%);animation:curso-gira 9s linear infinite;box-shadow:0 0 60px -22px rgba(33,117,161,.8)}
+@keyframes curso-gira{to{--curso-giro:360deg}}
+@media (prefers-reduced-motion:reduce){.curso-borde{animation:none}}

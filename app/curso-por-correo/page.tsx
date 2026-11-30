@@ -1,7 +1,13 @@
 import type { Metadata } from 'next';
 import { fraunces } from '@/lib/productos/fuente';
 import { SITE_URL } from '@/lib/productos/seo';
+import { CIFRAS, CIFRAS_NOTA } from '@/lib/cifras';
+import Testimonios from '@/app/lista/Testimonios';
+import AsistenteDibujo from '@/components/AsistenteDibujo';
+import HeroFondo from '@/components/HeroFondo';
 import FormularioCurso from './FormularioCurso';
+import { Aparece, Armado } from './Movimiento';
+import PanelCurso from './PanelCurso';
 
 /*
  * /curso-por-correo — «5 días para armar tu primer asistente» (BORRADOR 30-nov-2026, rama curso-correo/landing, sin desplegar).
@@ -10,8 +16,8 @@ import FormularioCurso from './FormularioCurso';
  * pasar de lo básico a algo concreto, «5 lecciones en 5 días» y un solo botón.
  * Desde el 29-nov la única acción de la marca es suscribirse al correo: por eso la página va fuera de app/(main), como /lista,
  * sin menú, sin botón de WhatsApp ni chat, y con un solo formulario (arriba y repetido abajo).
- * Reglas de texto: «asistente», nunca la otra palabra; sin «gratis» («sin costo»/«regalo»); sin cifras de inscritos, testimonios,
- * precios ni fechas. Las lecciones viven en ~/.claude/marca-alvaro/curso-correo/.
+ * Reglas de texto: «asistente», nunca la otra palabra; sin «gratis» («sin costo»/«regalo»); sin cifras de inscritos,
+ * precios ni fechas. Testimonios y cifras: solo los ya publicados (sección Resultados, 30-nov). Las lecciones viven en ~/.claude/marca-alvaro/curso-correo/.
  * 30-nov (revisores): primer pantallazo a 360 px = firma, H1, una bajada, «5 lecciones · 15 min al día · sin costo» y el formulario
  * (solo correo, botón «Quiero las 5 lecciones» en #C2185B). Texto de uso a 18 px, antetítulos en minúscula, logros sin ícono.
  */
@@ -83,75 +89,104 @@ function Antetitulo({ children }: { children: React.ReactNode }) {
 export default function CursoPorCorreoPage() {
   return (
     <main className={`${fraunces.variable} min-h-[100svh] overflow-x-hidden bg-[#0f172a] text-lg text-slate-200`}>
-      {/* 1 · Firma, nombre del curso, bajada, el curso en una línea y formulario */}
-      <section className="mx-auto max-w-xl px-4 pb-12 pt-5 sm:pt-16" aria-labelledby="titulo-curso">
-        <p className="text-base font-semibold text-white">Álvaro Villena IA</p>
-        <h1 id="titulo-curso" className="mt-3 font-serif text-[2.25rem] leading-[1.1] text-white sm:text-5xl">
-          {TITULO}
-        </h1>
-        <p className="mt-3 text-lg leading-snug text-slate-200">Pasa de probar la IA a tener tu primer asistente, con tus reglas.</p>
-        <p className="mt-2 text-lg text-slate-100">5 lecciones · 15 min al día · sin costo</p>
-        <div className="mt-4 rounded-3xl border border-white/10 bg-white/[0.03] p-4 sm:p-6">
-          <FormularioCurso posicion="arriba" />
+      {/* 1 · Hero con el fondo animado del home (HeroFondo) y el panel del curso a la derecha en escritorio. En celular va solo
+          el asistente chico arriba, para que el formulario siga entrando en la primera pantalla. */}
+      <section className="relative isolate overflow-hidden" aria-labelledby="titulo-curso">
+        <HeroFondo />
+        <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 pb-12 pt-5 sm:px-6 sm:pt-14 lg:min-h-[100svh] lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14 lg:py-16">
+          <div className="mx-auto w-full min-w-0 max-w-xl lg:mx-0">
+            <div className="flex items-center gap-3">
+              <AsistenteDibujo className="w-12 shrink-0 sm:w-16 lg:hidden" />
+              <p className="text-base font-semibold text-white">Álvaro Villena IA</p>
+            </div>
+            <h1 id="titulo-curso" className="mt-2 font-serif text-[2.1rem] leading-[1.1] text-white [text-wrap:balance] sm:mt-3 sm:text-5xl lg:text-6xl">
+              {TITULO}
+            </h1>
+            <p className="mt-3 text-lg leading-snug text-slate-200">Pasa de probar la IA a tener tu primer asistente, con tus reglas.</p>
+            <p className="mt-2 text-lg text-slate-100">5 lecciones · 15 min al día · sin costo</p>
+            <div className="curso-borde mt-4 rounded-3xl p-px sm:mt-6">
+              <div className="rounded-[calc(1.5rem-1px)] bg-[#0d1728]/95 p-4 sm:p-6">
+                <FormularioCurso posicion="arriba" />
+              </div>
+            </div>
+          </div>
+          <div className="hidden min-w-0 justify-end pt-14 lg:flex">
+            <PanelCurso avatar={<AsistenteDibujo />} />
+          </div>
+        </div>
+      </section>
+
+      {/* 1b · En celular y tablet el panel va debajo del formulario */}
+      <section className="bg-[#020617] px-4 pb-12 pt-16 lg:hidden">
+        <div className="mx-auto flex max-w-lg justify-center">
+          <PanelCurso avatar={<AsistenteDibujo />} />
         </div>
       </section>
 
       {/* 2 · Qué vas a lograr en 5 días */}
       <section className="border-y border-white/[0.06] bg-[#13233b]" aria-labelledby="logros">
-        <div className="mx-auto max-w-xl px-4 py-12">
+        <Aparece className="mx-auto max-w-5xl px-4 py-16 sm:px-6">
           <Antetitulo>Qué vas a lograr</Antetitulo>
           <h2 id="logros" className="mt-2 font-serif text-3xl leading-tight text-white">
             En 5 días, de la idea a un asistente probado
           </h2>
-          <ul className="mt-6 space-y-3">
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2">
             {LOGROS.map(({ titulo, texto }) => (
-              <li key={titulo} className="rounded-2xl border border-white/10 bg-[#0f172a]/70 p-4">
+              <li key={titulo} data-aparece className="rounded-2xl border border-white/10 bg-[#0f172a]/70 p-5 transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-[#5fb2dd]/60 motion-reduce:transform-none">
                 <p className="text-lg font-semibold text-white">{titulo}</p>
                 <p className="mt-1 text-lg leading-snug text-slate-300">{texto}</p>
               </li>
             ))}
           </ul>
-          <p className="mt-6 text-lg leading-relaxed text-slate-300">
+          <p data-aparece className="mt-8 max-w-2xl text-lg leading-relaxed text-slate-300">
             Una regla en todo el curso: <strong className="text-white">el asistente prepara y tú decides.</strong> Él te deja el borrador listo; tú
             lo revisas y tú lo mandas.
           </p>
-        </div>
+        </Aparece>
       </section>
 
       {/* 3 · Las 5 lecciones */}
-      <section className="mx-auto max-w-xl px-4 py-12" aria-labelledby="lecciones">
+      <section className="mx-auto max-w-2xl px-4 py-16 sm:px-6" aria-labelledby="lecciones">
         <Antetitulo>Las 5 lecciones</Antetitulo>
         <h2 id="lecciones" className="mt-2 font-serif text-3xl leading-tight text-white">
           Una lección al día, con una tarea de 15 minutos
         </h2>
-        <ol className="mt-6 space-y-4">
-          {LECCIONES.map((l) => (
-            <li key={l.dia} className="flex gap-4">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#2175a1] text-base font-bold text-white" aria-hidden>
-                {l.dia}
-              </span>
-              <div>
-                <p className="text-lg font-semibold text-white">
-                  <span className="sr-only">Día {l.dia}: </span>
-                  {l.titulo}
-                </p>
-                <p className="mt-0.5 text-lg leading-relaxed text-slate-300">{l.texto}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+        <Armado className="relative mt-8">
+          {/* Línea que se dibuja de arriba abajo al entrar en pantalla */}
+          <span className="a-linea absolute bottom-6 left-5 top-5 w-0.5 -translate-x-1/2 bg-gradient-to-b from-[#5fb2dd] via-[#2175a1] to-[#FF3D8B]" aria-hidden />
+          <ol className="relative space-y-8">
+            {LECCIONES.map((l, k) => (
+              <li key={l.dia} className="a-pieza flex gap-5" style={{ '--i': k * 2 } as React.CSSProperties}>
+                <span
+                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-base font-bold text-white ring-4 ring-[#0f172a] ${l.dia === 5 ? 'bg-[#C2185B]' : 'bg-[#2175a1]'}`}
+                  aria-hidden
+                >
+                  {l.dia}
+                </span>
+                <div className="pt-1">
+                  <p className="text-xl font-semibold text-white">
+                    <span className="sr-only">Día {l.dia}: </span>
+                    {l.titulo}
+                  </p>
+                  <p className="mt-1 text-lg leading-relaxed text-slate-300">{l.texto}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </Armado>
       </section>
 
       {/* 4 · Quién te escribe */}
       <section className="border-y border-white/[0.06] bg-[#13233b]" aria-labelledby="quien">
-        <div className="mx-auto flex max-w-xl flex-col gap-5 px-4 py-12 sm:flex-row sm:items-start">
+        <Aparece className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
+          <div data-aparece className="flex flex-col gap-6 sm:flex-row sm:items-start">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/fotos/alvaro-portrait.webp"
             alt="Álvaro Villena"
             width={96}
             height={96}
-            className="h-24 w-24 shrink-0 rounded-full object-cover ring-2 ring-[#2175a1]/60"
+            className="h-28 w-28 shrink-0 rounded-full object-cover shadow-[0_0_50px_-8px_rgba(95,178,221,0.7)] ring-2 ring-[#5fb2dd]/60"
           />
           <div>
             <Antetitulo>Quién te escribe</Antetitulo>
@@ -164,7 +199,33 @@ export default function CursoPorCorreoPage() {
               dar el primer paso, con tus reglas y sin programar.
             </p>
           </div>
-        </div>
+          </div>
+        </Aparece>
+      </section>
+
+      {/* 4b · Resultados (Álvaro, 30-nov): mismas cifras, nota y citas que ya están publicadas en el home. No son de alumnos del
+          curso y se dice. Sin nombres de médicos ni clínicas. */}
+      <section className="bg-[#0b1324]" aria-labelledby="resultados">
+        <Aparece>
+          <div className="mx-auto max-w-5xl px-4 pb-4 pt-16 sm:px-6">
+            <Antetitulo>Resultados</Antetitulo>
+            <h2 id="resultados" className="mt-2 font-serif text-3xl leading-tight text-white sm:text-4xl">
+              Lo que pasa en mis negocios y con mis clientes
+            </h2>
+            <ul className="mt-8 grid gap-4 md:grid-cols-3">
+              {CIFRAS.map((x) => (
+                <li key={x.cifra} data-aparece className="rounded-2xl border border-white/10 bg-[#0f172a] p-5">
+                  <strong className="block font-serif text-[2rem] font-normal leading-[1.05] text-[#5fb2dd] md:text-[2.4rem]">{x.cifra}</strong>
+                  <span className="mt-2 block text-lg font-semibold leading-tight text-white">{x.resto}</span>
+                </li>
+              ))}
+            </ul>
+            <p data-aparece className="mt-5 max-w-4xl text-base leading-snug text-slate-300">
+              {CIFRAS_NOTA} Tampoco son resultados de alumnos: el curso recién parte.
+            </p>
+          </div>
+          <Testimonios nombres={['SAT Car Wash', 'LPEM Producciones']} fondo="bg-transparent border-transparent" />
+        </Aparece>
       </section>
 
       {/* 5 · Preguntas frecuentes */}
@@ -189,16 +250,21 @@ export default function CursoPorCorreoPage() {
       </section>
 
       {/* 6 · Formulario repetido abajo */}
-      <section className="mx-auto max-w-xl px-4 pb-14" aria-labelledby="final">
-        <div className="rounded-3xl border border-[#FF3D8B]/30 bg-gradient-to-b from-[#FF3D8B]/10 to-transparent px-4 py-7 sm:px-6">
-          <h2 id="final" className="font-serif text-3xl leading-tight text-white">
-            Empieza hoy con la bienvenida
-          </h2>
-          <p className="mt-2 text-lg leading-relaxed text-slate-300">5 lecciones en 5 días, directo a tu correo. Sin costo.</p>
-          <div className="mt-5">
-            <FormularioCurso posicion="abajo" />
+      <section className="relative isolate overflow-hidden" aria-labelledby="final">
+        <HeroFondo />
+        <Aparece className="mx-auto max-w-xl px-4 pb-20 pt-16 sm:px-6">
+          <div data-aparece className="curso-borde rounded-3xl p-px">
+            <div className="rounded-[calc(1.5rem-1px)] bg-[#0d1728]/95 px-4 py-7 sm:px-6">
+              <h2 id="final" className="font-serif text-3xl leading-tight text-white">
+                Empieza hoy con la bienvenida
+              </h2>
+              <p className="mt-2 text-lg leading-relaxed text-slate-300">5 lecciones en 5 días, directo a tu correo. Sin costo.</p>
+              <div className="mt-5">
+                <FormularioCurso posicion="abajo" />
+              </div>
+            </div>
           </div>
-        </div>
+        </Aparece>
       </section>
 
       <footer className="border-t border-white/[0.06] px-4 py-6 text-center text-base text-slate-400">

@@ -6,6 +6,7 @@ import { ArrowRight, BarChart3, Calendar, Clock, Compass, FileText, Inbox, Megap
 import { useTranslation } from '@/lib/i18n';
 import { NOTA_IVA, PRECIOS_AGENTES, PRECIO_CTO_USD, TEXTO_PRECIO_AGENTES, uf, usd } from '@/lib/precios';
 import HeroFondo from '@/components/HeroFondo';
+import { CIFRAS, CIFRAS_NOTA } from '@/lib/cifras';
 import { FAQ_HOME } from '@/lib/faq';
 import AgenteTrabajando from '@/components/AgenteTrabajando';
 import AsistenteDibujo from '@/components/AsistenteDibujo';
@@ -117,17 +118,6 @@ const COPY = {
  * Límites: cifras de sus negocios en proporciones, sin nombres de clientes, sin precio del taller. No se tocaron el muro
  * de logos, la cita de Jooycar ni «+8 años» (decisiones pendientes de Álvaro).
  */
-// 24-nov-2026 18:13 (Álvaro: «en los resultados deja solo los títulos […] minimalista y enfocar el mensaje»): cada cifra es
-// un título corto (cifra grande + pocas palabras) y TODOS los límites que la hacen honesta van juntos en la nota de abajo.
-// Si se cambia una cifra, se cambia también su línea en CIFRAS_NOTA: ningún calificador se pierde, solo se mueve.
-const CIFRAS = [
-  { cifra: 'Casi el triple', resto: 'de proyectos' },
-  { cifra: '46 de cada 100', resto: 'mensajes llegan de noche' },
-  { cifra: 'Cerca de 6 de cada 100', resto: 'chats terminan en reserva' },
-];
-const CIFRAS_NOTA =
-  'Proyectos: Ewaffle, mi empresa de cursos en línea para empresas, de 2025 a 2026, mientras empezaba a trabajar con asistentes a diario. Mensajes de noche: de 21:00 a 9:00, en uno de los negocios que acompañamos con Fidelidapp. Reservas: conversaciones por WhatsApp en 5 negocios que usan Fidelidapp con nuestro acompañamiento. Los dos últimos: 30 días al 17 de noviembre. Sin nombres. No son una promesa de lo que vas a obtener.';
-
 const MINI_CASOS: { nombre: string; logo?: string; lineas: string[] }[] = [
   {
     nombre: 'Ewaffle, mi empresa de cursos en línea para empresas',
