@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { fraunces } from '@/lib/productos/fuente';
 import { SITE_URL } from '@/lib/productos/seo';
-import { CIFRAS, CIFRAS_NOTA } from '@/lib/cifras';
 import Testimonios from '@/app/lista/Testimonios';
 import AsistenteDibujo from '@/components/AsistenteDibujo';
 import HeroFondo from '@/components/HeroFondo';
@@ -54,6 +53,13 @@ const LECCIONES: { dia: number; titulo: string; texto: string }[] = [
   { dia: 3, titulo: 'Cuándo te pasa la conversación', texto: 'Escribes las reglas de lo que siempre decides tú.' },
   { dia: 4, titulo: 'Ponlo a prueba', texto: 'Le haces preguntas reales y preguntas trampa, y corriges la hoja.' },
   { dia: 5, titulo: 'Suéltale de a poco', texto: 'Lo usas con tres casos reales y decides qué le sumas después.' },
+];
+
+// 30-nov (Álvaro): sin la nota larga; cada cifra lleva su contexto en la propia tarjeta. «6 de cada 100» sale; entra el dato de
+// reservas gestionadas automáticamente cuando haya fuente.
+const RESULTADOS = [
+  { cifra: 'Casi el triple', resto: 'de proyectos en Ewaffle, mi empresa, de 2025 a 2026' },
+  { cifra: '46 de cada 100', resto: 'mensajes llegan de noche en un negocio que acompaño' },
 ];
 
 const PREGUNTAS: { p: string; r: React.ReactNode }[] = [
@@ -212,17 +218,14 @@ export default function CursoPorCorreoPage() {
             <h2 id="resultados" className="mt-2 font-serif text-3xl leading-tight text-white sm:text-4xl">
               Lo que pasa en mis negocios y con mis clientes
             </h2>
-            <ul className="mt-8 grid gap-4 md:grid-cols-3">
-              {CIFRAS.map((x) => (
+            <ul className="mt-8 grid gap-4 md:grid-cols-2">
+              {RESULTADOS.map((x) => (
                 <li key={x.cifra} data-aparece className="rounded-2xl border border-white/10 bg-[#0f172a] p-5">
                   <strong className="block font-serif text-[2rem] font-normal leading-[1.05] text-[#5fb2dd] md:text-[2.4rem]">{x.cifra}</strong>
                   <span className="mt-2 block text-lg font-semibold leading-tight text-white">{x.resto}</span>
                 </li>
               ))}
             </ul>
-            <p data-aparece className="mt-5 max-w-4xl text-base leading-snug text-slate-300">
-              {CIFRAS_NOTA} Tampoco son resultados de alumnos: el curso recién parte.
-            </p>
           </div>
           <Testimonios nombres={['SAT Car Wash', 'LPEM Producciones']} fondo="bg-transparent border-transparent" />
         </Aparece>
