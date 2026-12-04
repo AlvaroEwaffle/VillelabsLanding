@@ -1,5 +1,6 @@
 import type { BlogPost } from './blog-posts';
 import { figurasNiveles } from './blog-figuras-niveles';
+import { notaToqueHumano } from './blog-nota-toque-humano';
 
 /*
  * Blog de la marca «Álvaro Villena IA».
@@ -42,6 +43,7 @@ export const ctaNovedades = (
 const ACTUALIZADO = '2026-11-21';
 
 export const notasMarca: BlogPost[] = [
+  notaToqueHumano,
   {
     slug: 'antes-de-conectar-ia-a-whatsapp',
     seo: {

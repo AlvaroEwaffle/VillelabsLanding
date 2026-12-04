@@ -4,6 +4,7 @@ import { useId, useState } from 'react';
 import { registrarLead } from '@/lib/productos/leads';
 import { correoValido } from '@/lib/productos/esqueleto/parcial';
 import type { BlogPost } from '@/lib/blog-posts';
+import FormularioCurso from '@/app/curso-por-correo/FormularioCurso';
 
 // Cierre de las notas del blog (21-nov-2026, audio de Álvaro 00:05): «en el blog no llevemos a taller, llevemos a capturar
 // e-mail… déjame tu nombre y tu e-mail si te interesa tener más novedades… si te interesa te mando el detalle por e-mail».
@@ -89,7 +90,11 @@ export default function NovedadesPorCorreo({ slug, cta }: { slug: string; cta: N
         <p className="mt-3 text-white/70 font-light leading-relaxed">{cta.texto}</p>
         {cta.detalle ? <p className="mt-3 text-sm text-white/60 leading-relaxed">{cta.detalle}</p> : null}
 
-        {estado === 'listo' ? (
+        {cta.cursoCorreo ? (
+          <div className="mt-6">
+            <FormularioCurso posicion="blog" boton={cta.boton} />
+          </div>
+        ) : estado === 'listo' ? (
           <div role="status" className="mt-6 rounded-xl border border-white/10 bg-white/[0.04] p-4">
             <p className="text-base text-white">Listo{nombre.trim() ? `, ${nombre.trim().split(/\s+/)[0]}` : ''}. Te escribo al correo.</p>
             <p className="mt-2 text-[15px] leading-snug text-slate-300">

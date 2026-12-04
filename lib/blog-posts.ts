@@ -18,7 +18,7 @@ export interface BlogPost {
    * Llamado único de la nota. Si está, BlogPostPage no muestra los llamados genéricos (WhatsApp / diagnóstico / contacto).
    * 21-nov-2026: ya no es un link a /lista sino el formulario de nombre + correo (components/blog/NovedadesPorCorreo.tsx).
    */
-  cta?: { kicker: string; titulo: string; texto: string; detalle?: string; boton: string };
+  cta?: { kicker: string; titulo: string; texto: string; detalle?: string; boton: string; /** Caja del curso por correo en vez de novedades (2-dic-2026). */ cursoCorreo?: boolean };
   /** Fecha ISO de la última reescritura (21-nov-2026: notas en primera persona). Va a dateModified, og:modified_time y al sitemap. */
   actualizado?: string;
   /** SEO (20-nov-2026): <title> corto (≤ 48 caracteres, la plantilla suma « | Villelab»), meta description de 140–160 e imagen OG 1200×630. */

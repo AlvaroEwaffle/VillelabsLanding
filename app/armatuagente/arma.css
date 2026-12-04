@@ -1,0 +1,49 @@
+/* /armatuagente · todo vive bajo .arma */
+.arma{--a:#050b1f;--b:#0a1533;--card:#0c1738;--row:#13224e;--bd:#2b4686;--cel:#7dd3fc;--pk:#ff3d8b;--tx:#eef4ff;--su:#a9bbd6}
+.arma{position:fixed;inset:0;background:radial-gradient(60% 50% at 60% 30%,#1c3a86 0,transparent 70%),radial-gradient(40% 30% at 0 100%,#4a1238 0,transparent 70%),linear-gradient(var(--b),var(--a));color:var(--tx);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.arma:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#31435f 1px,transparent 1.5px);background-size:28px 28px;opacity:.5;pointer-events:none}
+.arma .app{position:relative;max-width:720px;height:100%;margin:auto;display:flex;flex-direction:column;padding:0 16px env(safe-area-inset-bottom)}
+.arma header{display:flex;align-items:center;gap:12px;padding:14px 0 10px}
+.arma header img{width:52px;height:52px;image-rendering:pixelated}
+.arma h1{font-size:19px;line-height:1.2;margin:0}
+.arma header p{margin:2px 0 0;font-size:14px;color:var(--su)}
+.arma .re{margin-left:auto;background:none;border:1px solid var(--bd);color:var(--su);border-radius:10px;padding:8px 10px;font:inherit;font-size:14px;cursor:pointer;min-height:44px}
+.arma .pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-bottom:10px;font-size:13px;color:var(--su)}
+.arma .pasos div{border-top:4px solid var(--bd);padding-top:5px}
+.arma .pasos .on{border-color:var(--pk);color:var(--tx);font-weight:600}
+.arma .log{flex:1;overflow-y:auto;padding:8px 2px 14px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.arma .m{max-width:86%;padding:11px 14px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.arma .bot{align-self:flex-start;background:var(--row);border:1px solid var(--bd);border-bottom-left-radius:4px}
+.arma .yo{align-self:flex-end;background:var(--pk);color:#1a0410;border-bottom-right-radius:4px}
+.arma .esc i{display:inline-block;width:7px;height:7px;margin-right:4px;background:var(--cel);animation:arma-p 1s infinite}
+.arma .esc i:nth-child(2){animation-delay:.15s}
+.arma .esc i:nth-child(3){animation-delay:.3s}
+.arma .car{display:inline-block;width:2px;height:1.05em;margin:0 -2px 0 0;vertical-align:-.16em;background:var(--cel);animation:arma-p .8s steps(2) infinite}
+.arma .oc{visibility:hidden}
+.arma .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.arma .ops{display:flex;flex-wrap:wrap;gap:8px}
+.arma .ops button{background:none;border:1px solid var(--pk);color:#ffb3cf;border-radius:999px;padding:9px 14px;font:inherit;font-size:15px;cursor:pointer;min-height:44px}
+.arma .fin{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;display:grid;gap:12px}
+.arma .fin pre{margin:0;max-height:240px;overflow:auto;white-space:pre-wrap;font:13px/1.45 ui-monospace,Menlo,monospace;background:#071029;border-radius:10px;padding:12px;color:#cfe0f8}
+.arma .bt{display:block;text-align:center;text-decoration:none;background:var(--pk);color:#1a0410;font:inherit;font-weight:700;border:0;border-radius:999px;padding:13px 18px;cursor:pointer;min-height:48px;width:100%}
+.arma .bt.s{background:none;border:1px solid var(--cel);color:var(--cel)}
+.arma .f{display:flex;gap:8px;padding:8px 0 6px}
+.arma textarea{flex:1;resize:none;min-height:50px;max-height:140px;border-radius:14px;border:2px solid #64748b;background:#ffffff1a;color:var(--tx);font:inherit;padding:11px 14px}
+.arma textarea:focus{outline:2px solid var(--cel);border-color:var(--cel)}
+.arma .f button{border:0;border-radius:14px;background:var(--pk);color:#1a0410;font:inherit;font-weight:700;padding:0 18px;min-height:50px;cursor:pointer}
+.arma button:disabled{opacity:.5}
+.arma :focus-visible{outline:2px solid var(--cel);outline-offset:2px}
+.arma .mail{display:flex;flex-wrap:wrap;gap:8px}
+.arma .mail input{flex:1 1 200px;min-height:50px;border-radius:14px;border:2px solid #64748b;background:#ffffff1a;color:var(--tx);font:inherit;padding:0 14px}
+.arma .mail button{border:0;border-radius:14px;background:var(--pk);color:#1a0410;font:inherit;font-weight:700;padding:0 18px;min-height:50px;cursor:pointer}
+.arma .mail .err{flex-basis:100%}
+.arma .nota{font-size:12.5px;color:var(--su);text-align:center;margin:0 0 10px}
+.arma .err{color:#ffb3cf}
+@keyframes arma-p{50%{opacity:.2}}
+@media (prefers-reduced-motion:reduce){.arma .esc i,.arma .car{animation:none}
+}
+.arma .err a{color:var(--cel);text-decoration:underline}
+.arma h1{font-weight:700}
+.arma button:not(:disabled){cursor:pointer}
+.arma .nota a,.arma .uso a{text-decoration:underline}
+.arma .uso{flex-basis:100%;margin:0;font-size:13px;color:var(--su)}

@@ -38,7 +38,11 @@ export type ProductoLead =
   | 'lista-taller'
   | 'blog-novedades'
   | 'diagnostico'
-  | 'curso-correo';
+  | 'curso-correo'
+  /** Funnel v1.1 (3-dic-2026), prueba A/B del lead magnet: «lm-taller» pidió el taller grabado en /taller (armatuagente.cl/taller). */
+  | 'lm-taller'
+  /** «lm-armatuagente»: dejó el correo en armatuagente.cl/prospeccion para que le mande su asistente (y el curso por correo). */
+  | 'lm-armatuagente';
 
 export interface DatosLead {
   nombre: string;

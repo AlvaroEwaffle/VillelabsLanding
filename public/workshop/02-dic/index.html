@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cómo lanzar tu primer asistente de prospección para WhatsApp · Álvaro Villena</title>
+<meta name="description" content="Cómo lanzar tu primer asistente de prospección para WhatsApp: la presentación del live abierto del 2 de diciembre de 2026, en 4 mini módulos con teoría y práctica.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#070b18">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%23070b18'/%3E%3Crect x='1' y='1' width='6' height='4' fill='%232175a1'/%3E%3Crect x='2' y='2' width='4' height='2' fill='%23070b18'/%3E%3Crect x='3' y='5' width='2' height='1' fill='%232175a1'/%3E%3Crect x='2' y='6' width='4' height='1' fill='%235fb2dd'/%3E%3Crect x='6' y='0' width='1' height='1' fill='%23ff3d8b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#070b18; --navy2:#111a2e; --navy3:#1e2c48; --blue:#5fb2dd; --blue2:#7ec1e8; --blue3:#2175a1; --pink:#ff3d8b; --pink2:#ff8fbd; --white:#f1f5f9; --muted:#94a3b8;
+  --px:"Silkscreen", monospace; --ps:"Press Start 2P", monospace; --sans:"Inter", system-ui, sans-serif;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--navy)}
+body{font-family:var(--sans);color:var(--white)}
+.slide{width:1920px;height:1080px;position:relative;overflow:hidden;page-break-after:always;break-after:page;
+  background:
+    radial-gradient(circle at 80% 20%, rgba(33,117,161,.28), transparent 45%),
+    radial-gradient(circle at 10% 90%, rgba(15,23,42,.9), transparent 50%),
+    var(--navy);
+  padding:90px 130px 130px;display:flex;flex-direction:column;justify-content:center;}
+/* pixel stars */
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(var(--blue),var(--blue)), linear-gradient(#cbd5e1,#cbd5e1), linear-gradient(var(--blue3),var(--blue3)),
+    linear-gradient(#cbd5e1,#cbd5e1), linear-gradient(var(--blue),var(--blue)), linear-gradient(var(--pink),var(--pink));
+  background-size:10px 10px,8px 8px,10px 10px,6px 6px,8px 8px,8px 8px;
+  background-repeat:no-repeat;
+  background-position:1500px 60px, 1700px 30px, 90px 60px, 1840px 520px, 60px 980px, 960px 40px;
+  opacity:.8}
+/* footer */
+.foot{position:absolute;left:130px;right:130px;bottom:48px;display:flex;justify-content:space-between;align-items:center;
+  font-family:var(--px);font-weight:400;font-size:20px;color:var(--muted);letter-spacing:1px}
+.foot .brand{color:var(--blue2)}
+.foot .clip{color:var(--white);background:var(--blue3);padding:8px 12px}
+/* pixel bar under footer */
+.slide::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;
+  background:repeating-linear-gradient(90deg,var(--blue3) 0 32px,var(--navy2) 32px 48px,var(--blue) 48px 64px,var(--navy2) 64px 80px)}
+.kicker{font-family:var(--px);font-weight:400;font-size:28px;color:var(--blue);letter-spacing:2px;margin-bottom:34px}
+h1{font-family:var(--px);font-weight:400;line-height:1.35;font-size:62px;letter-spacing:1px}
+h1 .p{color:var(--pink)}
+h2{font-family:var(--sans);font-weight:800;font-size:92px;line-height:1.05;letter-spacing:-2px}
+h2 .p{color:var(--pink)}
+.lead{font-size:44px;line-height:1.35;color:var(--white);font-weight:400;margin-top:40px;max-width:1300px}
+.lead b{color:var(--blue2);font-weight:600}
+.muted{color:var(--muted)}
+.mark{display:inline-block;align-self:flex-start;font-family:var(--sans);font-weight:800;font-size:28px;color:var(--navy);background:#ffd84d;padding:10px 16px;margin-top:30px}
+/* pixel box */
+.box{background:var(--navy2);position:relative;padding:40px 44px;
+  box-shadow: 0 -4px 0 0 var(--navy3), 0 4px 0 0 var(--navy3), -4px 0 0 0 var(--navy3), 4px 0 0 0 var(--navy3);}
+.box.pink{box-shadow:0 -4px 0 0 var(--blue3),0 4px 0 0 var(--blue3),-4px 0 0 0 var(--blue3),4px 0 0 0 var(--blue3), 0 0 60px rgba(95,178,221,.18)}
+.row{display:flex;gap:56px}
+.col{flex:1}
+.photo{display:block;object-fit:contain;position:relative;z-index:1;flex:none}
+.num{font-family:var(--px);font-weight:400;color:var(--blue);font-size:30px}
+.step{display:flex;align-items:flex-start;gap:28px;margin:0 0 30px}
+.step .n{font-family:var(--px);font-weight:400;font-size:36px;background:var(--blue3);color:var(--white);width:62px;height:62px;flex:none;display:flex;align-items:center;justify-content:center}
+.step .t{font-size:40px;line-height:1.25;padding-top:6px}
+.step .t b{color:var(--blue2);font-weight:600}
+.task{margin-top:24px;font-size:30px;line-height:1.35;color:var(--white)}
+.task .lbl{font-family:var(--px);font-size:18px;color:var(--navy);background:var(--pink2);padding:8px 12px;margin-right:14px;vertical-align:4px}
+.url{font-family:var(--px);font-weight:400;font-size:38px;color:var(--blue2);margin-top:18px}
+.quote{font-family:var(--px);font-weight:400;font-size:54px;line-height:1.5;color:var(--blue2)}
+/* chess */
+.chess{display:grid;grid-template-columns:repeat(8,1fr);width:440px;height:440px;
+  box-shadow:0 -6px 0 0 var(--blue3),0 6px 0 0 var(--blue3),-6px 0 0 0 var(--blue3),6px 0 0 0 var(--blue3)}
+.chess i{display:block}
+.chess i.d{background:#16213a} .chess i.l{background:var(--blue)}
+.chess i.k{position:relative}
+.chess i.k::after{content:"";position:absolute;inset:4px;background:var(--white);
+  clip-path:polygon(40% 0,60% 0,60% 15%,75% 15%,75% 30%,60% 30%,60% 50%,80% 70%,80% 100%,20% 100%,20% 70%,40% 50%,40% 30%,25% 30%,25% 15%,40% 15%)}
+.chess i.q::after{content:"";position:absolute;inset:6px;background:var(--navy);
+  clip-path:polygon(10% 10%,30% 40%,50% 5%,70% 40%,90% 10%,80% 100%,20% 100%)}
+.chess i.q{position:relative}
+/* folder tree */
+.tree{font-family:"SF Mono",Menlo,monospace;font-size:38px;line-height:1.6;color:var(--white)}
+.tree .f{color:var(--blue2)} .tree .c{color:var(--muted);font-family:var(--sans);font-size:28px}
+/* table */
+table{border-collapse:collapse;width:100%;font-size:36px}
+th{background:var(--blue3);color:var(--white);font-family:var(--px);font-size:28px;font-weight:400;padding:22px 20px;text-align:left}
+td{border:4px solid var(--navy3);padding:22px 20px;color:var(--muted)}
+/* sprite */
+.sprite{image-rendering:pixelated}
+.big-arrow{font-family:var(--px);font-weight:400;color:var(--blue);font-size:60px}
+.tile .cap{font-family:var(--px);font-weight:400;font-size:24px;color:var(--blue2);margin-top:30px;text-align:center;line-height:1.5}
+.chip{display:inline-block;font-family:var(--px);font-weight:400;font-size:24px;padding:14px 18px;margin:0 14px 18px 0;background:var(--navy2);color:var(--muted);
+  box-shadow:0 -4px 0 0 var(--navy3),0 4px 0 0 var(--navy3),-4px 0 0 0 var(--navy3),4px 0 0 0 var(--navy3)}
+.chip.on{background:var(--blue3);color:var(--white);box-shadow:0 -4px 0 0 var(--blue),0 4px 0 0 var(--blue),-4px 0 0 0 var(--blue),4px 0 0 0 var(--blue)}
+
+.photo.real{border:4px solid var(--blue3);box-shadow:0 0 60px rgba(95,178,221,.18);object-fit:cover}
+.card{padding:32px 30px}
+.card p{font-size:30px;line-height:1.35;margin-top:20px;color:var(--white)}
+.card p b{color:var(--blue2);font-weight:600}
+.sheet{background:var(--navy2);padding:34px 40px;box-shadow:0 -4px 0 0 var(--blue3),0 4px 0 0 var(--blue3),-4px 0 0 0 var(--blue3),4px 0 0 0 var(--blue3)}
+.sh-t{font-family:"SF Mono",Menlo,monospace;font-size:28px;color:var(--blue2);margin-bottom:22px}
+.sh-r{display:flex;gap:22px;align-items:flex-start;font-size:34px;line-height:1.3;padding:18px 0;border-top:2px solid var(--navy3)}
+.sh-r span{font-family:var(--px);background:var(--blue3);color:var(--white);width:46px;height:46px;flex:none;display:flex;align-items:center;justify-content:center;font-size:26px}
+.sh-r em{color:var(--muted);font-style:normal}
+.code{background:#050914;padding:30px 36px;box-shadow:0 -4px 0 0 var(--navy3),0 4px 0 0 var(--navy3),-4px 0 0 0 var(--navy3),4px 0 0 0 var(--navy3)}
+.code-t{font-family:var(--px);font-size:22px;color:var(--blue);margin-bottom:16px;letter-spacing:1px}
+.code pre{font-family:"SF Mono",Menlo,monospace;font-size:28px;line-height:1.45;color:var(--white);white-space:pre}
+.code pre i{color:var(--blue2);font-style:normal}
+.bubble{font-size:32px;line-height:1.35;padding:20px 26px;border-radius:18px;max-width:640px;margin-bottom:18px}
+.bubble i{color:var(--blue2);font-style:normal}
+.bubble.in{background:var(--navy2);border:2px solid var(--navy3);color:var(--white)}
+.bubble.out{background:#123a52;color:var(--white);margin-left:auto}
+.trap{display:flex;align-items:center;gap:30px;margin-top:30px}
+.trap .bubble.out{margin:0;width:760px;max-width:none}
+.trap .arrow,.flow .arrow{font-family:var(--px);color:var(--blue);font-size:48px}
+.trap .exp{font-size:34px;color:var(--white)} .trap .exp b{color:var(--blue2)}
+td.w{color:var(--white)}
+.flow{display:flex;align-items:stretch;gap:26px}.flow .arrow{align-self:center}.fl{display:flex;flex-direction:column;justify-content:center}
+.fl{flex:1;font-size:40px;font-weight:800;text-align:center;padding:40px 20px}
+.fl small{display:block;font-size:26px;font-weight:400;color:var(--muted);margin-top:10px}
+.browser{background:var(--navy2);box-shadow:0 -4px 0 0 var(--navy3),0 4px 0 0 var(--navy3),-4px 0 0 0 var(--navy3),4px 0 0 0 var(--navy3)}
+.browser .bar{display:flex;align-items:center;gap:10px;padding:16px 20px;background:#0b1222}
+.browser .bar i{width:16px;height:16px;background:var(--navy3);display:block}
+.browser .bar span{margin-left:16px;font-family:"SF Mono",Menlo,monospace;font-size:24px;color:var(--muted);background:#050914;padding:6px 16px;flex:1}
+.qr{width:300px;height:300px;margin:50px auto 20px;background:
+  conic-gradient(from 90deg at 30% 30%,#f1f5f9 25%,transparent 0) 0 0/60px 60px,
+  repeating-linear-gradient(90deg,#f1f5f9 0 20px,transparent 20px 40px),
+  #050914;
+  box-shadow:0 0 0 14px #f1f5f9;image-rendering:pixelated;opacity:.9}
+.cap2{text-align:center;font-size:26px;color:var(--muted);padding:20px 0 34px}
+.phone{width:700px;background:#0b1222;padding:30px;border-radius:36px;border:4px solid var(--navy3)}
+.ph-t{font-family:var(--px);font-size:20px;color:var(--blue);margin-bottom:20px}
+.phone .bubble{font-size:28px;max-width:520px}
+.loop{position:relative;width:640px;height:640px;flex:none}
+.loop::before{content:"";position:absolute;inset:90px;border:6px dashed var(--blue3);border-radius:50%}
+.lc{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--px);font-size:40px;color:var(--pink)}
+.lp{position:absolute;width:300px;background:var(--navy2);border:3px solid var(--blue3);padding:16px 18px;font-size:26px;line-height:1.3;text-align:center}
+.l1{top:0;left:170px}.l2{top:250px;right:-40px;width:250px}.l3{bottom:0;left:170px}.l4{top:240px;left:-40px;width:250px}
+.li2{list-style:none;margin-top:24px}
+.li2 li{font-size:32px;line-height:1.35;margin-bottom:20px;padding-left:34px;position:relative}
+.li2 li::before{content:"";position:absolute;left:0;top:14px;width:14px;height:14px;background:var(--blue)}
+.li2 li b{color:var(--blue2);font-weight:600}
+
+.agenda .ag{display:flex;gap:40px;align-items:baseline;padding:22px 0;border-top:2px solid var(--navy3)}
+.agenda .t{font-family:var(--px);font-size:34px;color:var(--blue);width:150px;flex:none}
+.agenda .d{font-size:40px;color:var(--white)} .agenda .d b{color:var(--blue2);font-weight:600}
+.stat{display:flex;align-items:baseline;gap:22px;margin-top:22px}
+.stat b{font-family:var(--px);font-weight:400;font-size:56px;color:var(--white);min-width:240px}
+.stat span{font-size:32px;color:var(--muted)}
+.fix{margin-top:30px;font-size:26px;line-height:1.4;color:var(--white);background:var(--navy2);padding:18px 24px;border-left:6px solid var(--blue3)}
+.fix .code-t{display:block;margin-bottom:6px!important}
+.stat2{font-size:34px;line-height:1.3;color:var(--muted);margin-top:26px}.stat2 b{display:block;font-family:var(--px);font-weight:400;font-size:48px;color:var(--white);margin-bottom:4px}
+pre.mini{font-family:"SF Mono",Menlo,monospace;font-size:24px;line-height:1.4;color:var(--white);margin-top:16px;white-space:pre}
+
+.personal{display:flex;align-items:flex-end;gap:70px;height:100%}
+.personal .txt{flex:1;align-self:center}
+.personal .ph{flex:none;display:flex;flex-direction:column;justify-content:flex-end;height:100%;padding-top:300px}
+.quote2{font-size:46px;line-height:1.3;font-weight:600;color:var(--white);margin-top:34px;border-left:8px solid var(--blue3);padding-left:30px}
+.quote2 b{color:var(--blue2)}
+.big{font-family:var(--px);font-size:120px;line-height:1.05;color:var(--white);margin-top:40px}
+.big-sub{font-size:44px;color:var(--blue2);margin-top:18px;font-weight:600}
+.res-ctx{font-size:36px;line-height:1.35;color:var(--white);margin-top:46px;max-width:1400px}
+.res-ctx b{color:var(--blue2);font-weight:600}
+.res-note{font-size:28px;color:var(--muted);margin-top:40px}
+
+.guide{position:absolute;z-index:2;border-radius:50%;border:5px solid var(--blue3);box-shadow:0 0 50px rgba(95,178,221,.25);object-fit:cover;background:#16213a}
+.guide.p{top:70px;right:130px;width:230px;height:230px}
+.guide.t{top:60px;right:130px;width:150px;height:150px;border-width:4px}
+
+/* v6 */
+.res{display:flex;align-items:center;gap:70px;height:100%}
+.res .big{font-size:110px}
+.res .big-sub{max-width:1100px}
+.res .res-ctx{max-width:1100px}
+.ico{flex:none;width:460px;padding:30px}
+.ico svg{display:block;width:100%;height:auto}
+.p4 .box{padding:30px 30px}
+.p4 .lead{font-size:25px;margin-top:16px;line-height:1.38}
+.p4 .num{font-size:24px}
+.p4 pre.mini{font-size:22px}
+.gracias{align-items:center;text-align:center}
+.g-av{width:380px;height:380px;border-radius:50%;border:6px solid var(--blue3);box-shadow:0 0 90px rgba(95,178,221,.35);display:block}
+.g-t{font-family:var(--ps);font-size:120px;line-height:1.2;margin-top:56px;color:var(--white);text-shadow:8px 8px 0 var(--blue3)}
+.g-s{margin-top:34px;max-width:none}
+.g-urls{margin-top:40px;font-family:var(--px);font-size:46px;color:var(--blue2);display:flex;gap:30px;align-items:center}
+.g-urls i{color:var(--pink);font-style:normal}
+html,body{margin:0;height:100%;background:#03060f;overflow:hidden}
+#vp{position:fixed;inset:0;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#deck{position:absolute;top:0;left:0;width:1920px;height:1080px;transform-origin:0 0}
+#deck>.slide{position:absolute;top:0;left:0;page-break-after:auto;break-after:auto;opacity:0;visibility:hidden;transform:translateX(40px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1),visibility 0s linear .55s}
+#deck>.slide.active{opacity:1;visibility:visible;transform:none;transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1),visibility 0s}
+#deck>.slide.past{transform:translateX(-40px)}
+.anim{opacity:0;transform:translateY(22px)}
+.slide.in .anim{animation:rise .6s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i,0)*85ms + 120ms)}
+@keyframes rise{to{opacity:1;transform:none}}
+#ui{position:fixed;right:18px;bottom:16px;display:flex;align-items:center;gap:8px;z-index:10;font-family:Silkscreen,monospace;font-size:14px;color:#94a3b8}
+#ui button{width:34px;height:34px;border:1px solid #1e2c48;background:rgba(17,26,46,.8);color:#7ec1e8;font-size:20px;line-height:1;cursor:pointer;border-radius:6px;padding:0}
+#ui button:hover{border-color:#2175a1;color:#fff}
+#count{min-width:64px;text-align:center}
+#prog{position:fixed;left:0;top:0;height:3px;background:#5fb2dd;z-index:11;transition:width .45s ease;box-shadow:0 0 10px rgba(95,178,221,.6)}
+#hint{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);font-family:Inter,sans-serif;font-size:12px;color:#64748b;z-index:9;transition:opacity 1s;pointer-events:none;white-space:nowrap}
+@media (prefers-reduced-motion: reduce){
+  #deck>.slide,#deck>.slide.active{transition:none;transform:none}
+  .anim{opacity:1;transform:none}.slide.in .anim{animation:none}
+  #prog{transition:none}
+}
+/* portrait: reflow at 1080 wide */
+body.portrait #vp{overflow-y:auto;overflow-x:hidden}
+body.portrait #deck{width:900px}
+body.portrait #deck>.slide{width:900px;height:auto;padding:230px 60px 280px;justify-content:flex-start}
+body.portrait .slide>div[style*="display:flex"]{flex-direction:column;height:auto!important;gap:40px!important}
+body.portrait #hint{display:none}
+body.portrait #ui{right:auto;left:50%;transform:translateX(-50%);bottom:12px}
+body.portrait .agenda .d{font-size:34px}
+body.portrait .slide .row,body.portrait .personal{flex-direction:column;align-items:stretch!important;height:auto!important;gap:40px!important}
+body.portrait .personal .ph{padding-top:0;height:auto;align-items:center}
+body.portrait .slide .row>img.photo,body.portrait .personal .ph img{height:auto!important;width:62%;align-self:center}
+body.portrait .slide .row>div[style*="flex:none"]{align-self:center!important;margin:0!important}
+body.portrait .slide .row>div[style*="flex:none"] img{width:360px!important;height:360px!important}
+body.portrait .flow{flex-direction:column}
+body.portrait .flow .arrow{transform:rotate(90deg)}
+body.portrait .box,.sheet,.code,.browser{width:auto}
+body.portrait .sheet,body.portrait .box[style*="width"],body.portrait .browser{width:auto!important}
+body.portrait .loop{align-self:center;transform:none!important}
+body.portrait h2{font-size:80px!important}
+body.portrait .big{font-size:90px}
+body.portrait .lead{max-width:none}
+body.portrait .trap{flex-direction:column;align-items:flex-start}
+body.portrait .trap .bubble.out{width:auto}
+body.portrait .code pre{white-space:pre-wrap}
+body.portrait .guide.p,body.portrait .guide.t{top:50px;right:60px;width:140px;height:140px}
+body.portrait .foot{left:60px;right:60px;bottom:170px}
+body.portrait .res{flex-direction:column;align-items:stretch;height:auto;gap:40px}
+body.portrait .ico{align-self:center;width:420px}
+body.portrait .url[style]{font-size:52px!important;word-break:break-all}
+body.portrait .g-t{font-size:84px}
+body.portrait .g-urls{flex-direction:column;gap:10px;font-size:40px}
+body.portrait .g-urls i{display:none}
+body.portrait .gracias{padding-top:300px}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div id="vp"><div id="deck">
+
+<!-- 1 PORTADA -->
+<section class="slide">
+  <div style="display:flex;height:100%;align-items:center;gap:70px">
+    <div style="flex:1">
+      <div class="kicker">ÁLVARO VILLENA IA</div>
+      <h1 style="font-family:var(--ps);font-size:54px;line-height:1.45">Cómo lanzar<br>tu primer<br><span class="p">asistente</span><br><span class="p">de prospección</span><br>para WhatsApp</h1>
+      <div class="lead" style="margin-top:46px">Live abierto · 2-dic-2026 · 17:00<br><span class="muted" style="font-size:34px">En vivo · la previa del curso que estoy armando</span></div>
+    </div>
+    <div style="flex:none;align-self:flex-start;margin-top:40px">
+      <img src="assets/avatar.jpg" alt="avatar de Álvaro" style="width:440px;height:440px;border-radius:50%;border:6px solid var(--blue3);box-shadow:0 0 80px rgba(95,178,221,.3);display:block">
+    </div>
+  </div>
+  <div class="foot"><span class="brand">villelab.com</span><span>EN VIVO</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">60 MINUTOS · EN VIVO</div>
+  <h2>La <span class="p">agenda</span></h2>
+  <div class="agenda" style="margin-top:44px">
+    <div class="ag"><span class="t">2:00</span><span class="d"><b>Módulo 1</b> · Qué es un asistente de prospección → tus reglas en una hoja</span></div>
+    <div class="ag"><span class="t">15:00</span><span class="d"><b>Módulo 2</b> · La estructura de tu asistente → armatuagente.cl/leads</span></div>
+    <div class="ag"><span class="t">28:00</span><span class="d"><b>Módulo 3</b> · WhatsApp Web y tu número → tu primer mensaje de prueba</span></div>
+    <div class="ag"><span class="t">44:00</span><span class="d"><b>Módulo 4</b> · La vuelta que se repite → déjala andando, con permiso</span></div>
+    <div class="ag"><span class="t">55:00</span><span class="d">Lo que viene y tu feedback</span></div>
+  </div>
+  <div class="lead" style="font-size:32px;margin-top:36px">Cada módulo: <b>mi historia · un resultado · la idea · la hacemos juntos.</b></div>
+  <div class="foot"><span class="brand">Álvaro Villena IA</span><span>AGENDA</span></div>
+</section>
+
+<!-- M1 PERSONAL -->
+<section class="slide">
+  <img class="guide p" src="assets/avatar.jpg" alt="avatar de Álvaro">
+  <div class="personal">
+    <div class="txt">
+      <div class="kicker">MÓDULO 1 · PERSONAL</div>
+      <h2 style="font-size:84px">Hola, soy <span class="p">Álvaro.</span></h2>
+      <div class="quote2">Con mis primeros asistentes <b>no sabía delegar</b>: tenía que estar muy encima. Lo que me ayudó fue escribir las reglas antes de encenderlo.</div>
+      <div class="lead" style="font-size:30px;margin-top:34px"><span class="muted">Probé Cursor, ChatGPT, Codex, Gemini y Antigravity.</span><br>Me quedé con <b>Claude en la terminal</b>, por la libertad.</div>
+    </div>
+    <div class="ph"><img class="photo real" src="assets/foto-camisa-rosa.jpg" alt="Álvaro" style="height:620px"></div>
+  </div>
+  <div class="foot"><span class="brand">Álvaro Villena IA</span><span></span></div>
+</section>
+
+<!-- M1 RESULTADOS -->
+<section class="slide">
+  <div class="res">
+    <div class="col">
+      <div class="kicker">MÓDULO 1 · RESULTADOS</div>
+      <div class="big">CASI EL TRIPLE</div>
+      <div class="big-sub">de proyectos en mi agencia · 2025 → nov-2026</div>
+      <div class="res-ctx">Con asistentes que <b>preparan</b> el trabajo de cada día y reglas claras de qué pueden hacer y qué no.</div>
+      <div class="res-note">Resultados de mis negocios, no una promesa de lo que vas a lograr.</div>
+    </div>
+    <div class="ico box pink"><svg viewBox="0 0 400 320" shape-rendering="crispEdges">
+      <line x1="30" y1="270" x2="370" y2="270" stroke="#1e2c48" stroke-width="6"/>
+      <rect x="60" y="200" width="70" height="70" fill="#1e2c48"/>
+      <rect x="165" y="140" width="70" height="130" fill="#2175a1"/>
+      <rect x="270" y="60" width="70" height="210" fill="#7ec1e8"/>
+      <path d="M70 175 L190 115 L262 60" fill="none" stroke="#ff3d8b" stroke-width="8"/>
+      <path d="M262 60 L236 62 M262 60 L254 84" stroke="#ff3d8b" stroke-width="8"/>
+      <text x="95" y="304" text-anchor="middle" font-family="Silkscreen" font-size="20" fill="#94a3b8">2025</text>
+      <text x="305" y="304" text-anchor="middle" font-family="Silkscreen" font-size="20" fill="#94a3b8">NOV-26</text>
+    </svg></div>
+  </div>
+  <div class="foot"><span class="brand">Álvaro Villena IA</span><span></span></div>
+</section>
+
+<!-- M1 TEORIA -->
+<section class="slide">
+  <img class="guide t" src="assets/avatar.jpg" alt="avatar de Álvaro">
+  <div class="kicker">MÓDULO 1 · TEORÍA</div>
+  <h2 style="font-size:80px">Qué es un asistente<br>de <span class="p">prospección</span></h2>
+  <div class="row" style="margin-top:44px;gap:34px">
+    <div class="box col"><div class="num">LOOP</div><div class="lead" style="font-size:30px;margin-top:18px"><b>La rutina:</b> revisa quién te contestó.</div></div>
+    <div class="box col"><div class="num">MONITOR</div><div class="lead" style="font-size:30px;margin-top:18px"><b>Vigila</b> los chats y te avisa.</div></div>
+    <div class="box col"><div class="num">CALENDARIO</div><div class="lead" style="font-size:30px;margin-top:18px"><b>Cuándo</b> trabaja: días y horas.</div></div>
+    <div class="box pink col"><div class="num">LÍMITES</div><div class="lead" style="font-size:30px;margin-top:18px"><b>Qué regala</b> y qué nunca promete.</div></div>
+  </div>
+  <div class="tree" style="font-size:30px;margin-top:40px"><span class="f">mi-asistente/</span> reglas.md · mensajes.md · calendario.md · <span class="f">memoria/</span></div>
+  <div class="lead" style="font-size:32px;margin-top:20px">No es envío masivo. Tú mandas el primer mensaje; él <b>sigue a quien te contesta</b>, con tus reglas.</div>
+  <div class="foot"><span class="brand">Álvaro Villena IA</span><span></span></div>
+</section>
+
+<!-- M1 PRACTICA -->
+<section class="slide">
+  <div class="row" style="align-items:center;height:100%;gap:70px">
+    <div class="col">
+      <div class="kicker">MÓDULO 1 · PRÁCTICA</div>
+      <h2 style="font-size:84px">Tus reglas<br>en <span class="p">una hoja</span></h2>
+      <div class="lead" style="font-size:34px">Todavía <b>no abrimos Claude.</b> Solo una hoja: papel o un documento en blanco. Escríbela como para alguien nuevo que prospecta contigo el primer día.</div>
+      <div class="fix" style="font-size:28px;margin-top:40px"><span class="code-t" style="margin:0">MI REGLA</span>Mira el perfil antes de escribir y prueba con 30 contactos: de ahí suelen salir 2 o 3 interesados.</div>
+    </div>
+    <div class="sheet" style="width:800px">
+      <div class="sh-t">reglas.md</div>
+      <div class="sh-r"><span>1</span><div>A quién le escribes <em>(tu cliente ideal)</em></div></div>
+      <div class="sh-r"><span>2</span><div>Qué le regalas <em>(una guía, un artículo)</em></div></div>
+      <div class="sh-r"><span>3</span><div>Lo que nunca promete <em>(precios, resultados, plazos)</em></div></div>
+      <div class="sh-r"><span>4</span><div>Cuándo te pasa la conversación</div></div>
+      <div class="sh-r"><span>5</span><div>Sigue únicamente a quien contesta · <em>nada masivo</em></div></div>
+    </div>
+  </div>
+  <div class="foot"><span class="brand">Álvaro Villena IA</span><span>MÓDULO 1 · MANOS</span></div>
+</section>
+
+<!-- M2 PERSONAL -->
+<section class="slide">
+  <img class="guide p" src="assets/avatar.jpg" alt="avatar de Álvaro">
+  <div class="personal">
+    <div class="txt">
+      <div class="kicker">MÓDULO 2 · PERSONAL</div>
+      <h2 style="font-size:84px">Mirar antes <span class="p">de escribir</span></h2>
+      <div class="quote2">Mi asistente escribe mis borradores. Lo que más le corrijo: <b>que suene a mí</b>.</div>
+      <div class="lead" style="font-size:30px;margin-top:34px">En prospección, lo que hoy me funciona es <b>mirar el perfil</b> antes de escribir: su Instagram, su link, lo que sepamos del negocio. Un mensaje para esa persona, no para todos.</div>
+    </div>
+    <div class="ph"><img class="photo real" src="assets/foto-20.jpg" alt="Álvaro" style="height:620px"></div>
+  </div>
+  <div class="foot"><span class="brand">Álvaro Villena IA</span><span></span></div>
+</section>
+
+<!-- M2 RESULTADOS -->
+<section class="slide">
+  <div class="res">
+    <div class="col">
+      <div class="kicker">MÓDULO 2 · RESULTADOS</div>
+      <div class="big">2 H → 20 MIN</div>
+      <div class="big-sub">para armar una propuesta</div>
+      <div class="res-ctx">Dediqué una hora a dejar fijos <b>un formato de propuesta y un formato de precio</b>. Es la misma idea de la estructura: lo que está escrito, el asistente lo repite bien.</div>
+      <div class="res-note">Resultados de mis negocios, no una promesa de lo que vas a lograr.</div>
+    </div>
+    <div class="ico box pink"><svg viewBox="0 0 400 320">
+      <circle cx="200" cy="150" r="112" fill="#0b1222" stroke="#1e2c48" stroke-width="16"/>
+      <path d="M200 38 A112 112 0 0 1 297 206" fill="none" stroke="#7ec1e8" stroke-width="16"/>
+      <rect x="186" y="10" width="28" height="18" fill="#2175a1"/>
+      <line x1="200" y1="150" x2="200" y2="74" stroke="#f1f5f9" stroke-width="10"/>
+      <line x1="200" y1="150" x2="262" y2="186" stroke="#ff3d8b" stroke-width="10"/>
+      <rect x="190" y="140" width="20" height="20" fill="#f1f5f9"/>
+      <text x="200" y="304" text-anchor="middle" font-family="Silkscreen" font-size="26" fill="#7ec1e8">20 MIN</text>
+    </svg></div>
+  </div>
+  <div class="foot"><span class="brand">Álvaro Villena IA</span><span></span></div>
+</section>
+
+<!-- M2 TEORIA -->
+<section class="slide">
+  <img class="guide t" src="assets/avatar.jpg" alt="avatar de Álvaro">
+  <div class="kicker">MÓDULO 2 · TEORÍA</div>
+  <h2>La estructura de <span class="p">tu asistente</span></h2>
+  <div class="row" style="margin-top:44px;gap:50px">
+    <div class="col">
+      <ul class="li2" style="margin-top:0">
+        <li><b>1 · Tú mandas el primer mensaje:</b> pide permiso, con una frase de su perfil</li>
+        <li><b>2 · Si dice que sí:</b> le regala algo útil</li>
+        <li><b>3 · Si no contesta:</b> un seguimiento corto</li>
+        <li><b>4 · «Baja»:</b> no le escribe más</li>
+        <li><b>5 · Nunca promete</b> precios, resultados ni plazos</li>
+        <li><b>6 · Si hay interés:</b> te pasa la conversación</li>
+      </ul>
+    </div>
+    <div class="box pink" style="width:680px;align-self:flex-start">
+      <div class="num">EL PRIMER MENSAJE</div>
+      <div class="bubble out" style="margin-top:24px;font-size:28px;max-width:none">Hola <i>[nombre]</i>, vi <i>[algo de su perfil]</i>. Tengo una guía corta sobre <i>[tema]</i>. ¿Te la mando? Si prefieres que no te escriba, responde «baja».</div>
+      <div class="lead" style="font-size:28px;margin-top:10px">Cuando alguien muestra interés, te deja una línea <b>AVISO:</b> con quién y qué pidió.</div>
+    </div>
+  </div>
+  <div class="foot"><span class="brand">Álvaro Villena IA</span><span></span></div>
+</section>
+
+<!-- M2 PRACTICA -->
+<section class="slide">
+  <div class="kicker">MÓDULO 2 · PRÁCTICA · EN VIVO</div>
+  <h2>Arma tu estructura <span class="p">ahora</span></h2>
+  <div class="url" style="font-size:76px;margin-top:40px;color:var(--white)">armatuagente.cl/<span style="color:var(--pink)">leads</span></div>
+  <div class="row" style="margin-top:50px;gap:30px;align-items:stretch">
+    <div class="box col"><div class="num">1 · ENTRA</div><div class="lead" style="font-size:30px;margin-top:16px">Abre el link <b>desde tu computador.</b></div></div>
+    <div class="box col"><div class="num">2 · 3 PREGUNTAS</div><div class="lead" style="font-size:30px;margin-top:16px">Respóndelas con <b>tu hoja</b> del módulo 1 al lado.</div></div>
+    <div class="box pink col"><div class="num">3 · DESCARGA</div><div class="lead" style="font-size:30px;margin-top:16px">Descargas <b>tu archivo</b> y lo guardas en tu carpeta <b>mi-asistente/</b></div></div>
+  </div>
+  <div class="fix"><span class="code-t" style="margin:0">REVÍSALO ANTES DE SEGUIR</span> ¿Dice a quién le escribe, qué regala, qué nunca promete y cuándo te pasa la conversación? Si falta algo, agrégalo al archivo.</div>
+  <div class="foot"><span class="brand">Álvaro Villena IA</span><span>MÓDULO 2 · MANOS</span></div>
+</section>
+
+<!-- M3 PERSONAL -->
+<section class="slide">
+  <img class="guide p" src="assets/avatar.jpg" alt="avatar de Álvaro">
+  <div class="personal">
+    <div class="txt">
+      <div class="kicker">MÓDULO 3 · PERSONAL</div>
+      <h2 style="font-size:84px">Sudor y <span class="p">lágrimas</span></h2>
+      <div class="quote2">Aprender a prospectar me ha costado <b>sudor y lágrimas</b>. Pagué mentorías y programas.</div>
+      <div class="lead" style="font-size:30px;margin-top:34px">Lo único firme que aprendí: <b>probar siempre</b> y personalizar. Y no quemar lo que te costó construir: por eso hoy partes con <b>un número de prueba.</b></div>
+    </div>
+    <div class="ph"><img class="photo real" src="assets/foto-30.jpg" alt="Álvaro" style="height:620px"></div>
+  </div>
+  <div class="foot"><span class="brand">Álvaro Villena IA</span><span></span></div>
+</section>
+
+<!-- M3 RESULTADOS -->
+<section class="slide">
+  <div class="res">
+    <div class="col">
+      <div class="kicker">MÓDULO 3 · RESULTADOS</div>
+      <div class="big">84 %</div>
+      <div class="big-sub">de los chats se resolvió sin que nadie escribiera a mano · primera respuesta en 14 segundos</div>
+      <div class="res-ctx">En un negocio de lavado de autos, con la <b>versión gestionada de Fidelidapp</b>: la que armamos y cuidamos nosotros.</div>
+      <div class="res-note">30 días al 17-nov-2026 · resultados de mis negocios, no una promesa de lo que vas a lograr.</div>
+    </div>
+    <div class="ico box pink"><svg viewBox="0 0 400 320" shape-rendering="crispEdges">
+      <rect x="24" y="30" width="230" height="150" fill="#123a52" stroke="#2175a1" stroke-width="6"/>
+      <polygon points="60,177 60,222 105,177" fill="#123a52" stroke="#2175a1" stroke-width="6"/>
+      <rect x="63" y="172" width="38" height="10" fill="#123a52"/>
+      <path d="M82 104 L122 142 L198 70" fill="none" stroke="#7ec1e8" stroke-width="16" shape-rendering="auto"/>
+      <circle cx="300" cy="222" r="74" fill="#111a2e" stroke="#7ec1e8" stroke-width="8" shape-rendering="auto"/>
+      <rect x="288" y="130" width="24" height="16" fill="#7ec1e8"/>
+      <text x="300" y="236" text-anchor="middle" font-family="Silkscreen" font-size="38" fill="#f1f5f9">14 S</text>
+    </svg></div>
+  </div>
+  <div class="foot"><span class="brand">Álvaro Villena IA</span><span></span></div>
+</section>
+
+<!-- M3 TEORIA -->
+<section class="slide">
+  <img class="guide t" src="assets/avatar.jpg" alt="avatar de Álvaro">
+  <div class="kicker">MÓDULO 3 · TEORÍA</div>
+  <h2 style="font-size:82px">Cómo funciona en <span class="p">WhatsApp Web</span></h2>
+  <div class="flow" style="margin-top:44px">
+    <div class="box fl">Tu estructura<small>el archivo del módulo 2</small></div><div class="arrow">→</div>
+    <div class="box fl">Claude<small>extensión de Chrome</small></div><div class="arrow">→</div>
+    <div class="box fl">WhatsApp Web<small>en Chrome</small></div><div class="arrow">→</div>
+    <div class="box fl">Número<small>de prueba</small></div>
+  </div>
+  <div class="row" style="margin-top:46px;gap:44px">
+    <div class="col">
+      <div class="code-t">REGLAS PARA CUIDAR TU NÚMERO</div>
+      <ul class="li2" style="margin-top:10px">
+        <li>Un <b>número de prueba</b>, no el principal</li>
+        <li>El primer mensaje <b>lo mandas tú</b>, personalizado</li>
+        <li>Él atiende <b>a quien contestó</b> · nunca inicia conversaciones</li>
+        <li><b>Nada masivo</b> · «baja» se respeta siempre</li>
+      </ul>
+    </div>
+    <div class="box pink" style="width:600px;align-self:flex-start">
+      <div class="num">HOY · CON PERMISO</div>
+      <div class="quote" style="font-size:38px;margin-top:18px">Él escribe.<br>Tú apruebas el envío.</div>
+    </div>
+  </div>
+  <div class="foot"><span class="brand">Álvaro Villena IA</span><span></span></div>
+</section>
+
+<!-- M3 PRACTICA -->
+<section class="slide">
+  <div class="kicker">MÓDULO 3 · PRÁCTICA · EN VIVO</div>
+  <h2>Tu primer <span class="p">mensaje de prueba</span></h2>
+  <div class="row p4" style="margin-top:40px;gap:28px;align-items:stretch">
+    <div class="box col">
+      <div class="num">A · EXTENSIÓN</div>
+      <div class="lead">Instala la <b>extensión de Claude para Chrome</b> desde la tienda de Chrome. Entra con tu plan de pago y fíjala en la barra.</div>
+    </div>
+    <div class="box col">
+      <div class="num">B · WHATSAPP WEB</div>
+      <div class="lead">Abre <b>web.whatsapp.com</b>. En el teléfono de prueba: Ajustes → Dispositivos vinculados → Vincular. <b>Escanea.</b></div>
+    </div>
+    <div class="box col">
+      <div class="num">C · PEGA LA ORDEN</div>
+<pre class="mini">Una sola vuelta:
+1. Solo chats sin leer.
+2. Usa mi estructura.
+   Pídeme permiso
+   antes de enviar.
+3. Si hay interés o
+   dudas: avísame.
+4. Nunca inicies
+   conversaciones.</pre>
+    </div>
+    <div class="box pink col">
+      <div class="num">D · ESCRÍBELE</div>
+      <div class="bubble out" style="font-size:24px;margin:16px 0 10px;max-width:none">Sí, mándame la guía</div>
+      <div class="lead">Debe mandar tu regalo: <b>apruébalo.</b> Luego «¿Cuánto cobras?» → no promete, <b>te avisa.</b> Y «baja» → no escribe más.</div>
+    </div>
+  </div>
+  <div class="foot"><span class="brand">Álvaro Villena IA</span><span></span></div>
+</section>
+
+<!-- M4 PERSONAL -->
+<section class="slide">
+  <img class="guide p" src="assets/avatar.jpg" alt="avatar de Álvaro">
+  <div class="personal">
+    <div class="txt">
+      <div class="kicker">MÓDULO 4 · PERSONAL</div>
+      <h2 style="font-size:84px">La constancia <span class="p">es el secreto</span></h2>
+      <div class="quote2">Volví a clases de tenis: 90 minutos, exigencia alta. <b>La constancia es el secreto.</b></div>
+      <div class="lead" style="font-size:30px;margin-top:30px">Con la prospección pasa igual: de a pasitos, todos los días. Hoy tengo cinco asistentes en mi día a día:</div><div style="margin-top:20px"><span class="chip">CONTENIDO</span><span class="chip on">PROSPECCIÓN</span><span class="chip">REUNIONES</span><span class="chip">PROPUESTAS</span><span class="chip">FACTURAS</span></div>
+    </div>
+    <div class="ph"><img class="photo real" src="assets/foto-tenis-alvaro.jpg" alt="Álvaro en la cancha de tenis" style="height:620px"></div>
+  </div>
+  <div class="foot"><span class="brand">Álvaro Villena IA</span><span></span></div>
+</section>
+
+<!-- M4 RESULTADOS -->
+<section class="slide">
+  <div class="res">
+    <div class="col">
+      <div class="kicker">MÓDULO 4 · RESULTADOS</div>
+      <div class="big">4 DE CADA 10</div>
+      <div class="big-sub">propuestas que mando se cierran · mi agencia, 2025 → nov-2026</div>
+      <div class="res-ctx">Como todas siguen el mismo formato, <b>puedo hacerles seguimiento</b> sin que se me pierda ninguna.</div>
+      <div class="res-ctx">Y este año <b>tripliqué las ventas</b> contra el año pasado.</div>
+      <div class="res-note">Resultados de mis negocios, no una promesa de lo que vas a lograr.</div>
+    </div>
+    <div class="ico box pink"><svg viewBox="0 0 400 320" shape-rendering="crispEdges">
+      <rect x="24" y="50" width="56" height="56" fill="#7ec1e8"/><rect x="96" y="50" width="56" height="56" fill="#7ec1e8"/>
+      <rect x="168" y="50" width="56" height="56" fill="#7ec1e8"/><rect x="240" y="50" width="56" height="56" fill="#7ec1e8"/>
+      <rect x="315" y="53" width="50" height="50" fill="none" stroke="#1e2c48" stroke-width="6"/>
+      <rect x="27" y="137" width="50" height="50" fill="none" stroke="#1e2c48" stroke-width="6"/><rect x="99" y="137" width="50" height="50" fill="none" stroke="#1e2c48" stroke-width="6"/>
+      <rect x="171" y="137" width="50" height="50" fill="none" stroke="#1e2c48" stroke-width="6"/><rect x="243" y="137" width="50" height="50" fill="none" stroke="#1e2c48" stroke-width="6"/>
+      <rect x="315" y="137" width="50" height="50" fill="none" stroke="#1e2c48" stroke-width="6"/>
+      <text x="200" y="280" text-anchor="middle" font-family="Silkscreen" font-size="40" fill="#f1f5f9">4 / 10</text>
+    </svg></div>
+  </div>
+  <div class="foot"><span class="brand">Álvaro Villena IA</span><span></span></div>
+</section>
+
+<!-- M4 TEORIA -->
+<section class="slide">
+  <img class="guide t" src="assets/avatar.jpg" alt="avatar de Álvaro">
+  <div class="row" style="align-items:center;height:100%;gap:60px">
+    <div class="col">
+      <div class="kicker">MÓDULO 4 · TEORÍA</div>
+      <h2 style="font-size:80px">La vuelta que <span class="p">se repite</span></h2>
+      <div class="lead" style="font-size:30px;margin-top:24px">Lo que hiciste fue una vuelta. El loop es <b>la misma vuelta, repetida.</b></div>
+      <div class="row" style="gap:30px;margin-top:30px">
+        <div class="col"><div class="code-t">LO QUE CUESTA</div><ul class="li2" style="margin-top:6px"><li style="font-size:26px">Plan de pago de Claude</li><li style="font-size:26px">Usa más del plan que un chat</li><li style="font-size:26px">Tu tiempo para aprobar</li></ul></div>
+        <div class="col"><div class="code-t">LO QUE NO HACE</div><ul class="li2" style="margin-top:6px"><li style="font-size:26px">Con el computador apagado</li><li style="font-size:26px">Envíos masivos</li><li style="font-size:26px">Iniciar conversaciones</li></ul></div>
+      </div>
+    </div>
+    <div class="loop" style="transform:scale(.9)">
+      <div class="lp l1">1 · Revisa los chats sin leer</div>
+      <div class="lp l2">2 · Responde lo que tu estructura permite</div>
+      <div class="lp l3">3 · Anota cada contacto en tu planilla</div>
+      <div class="lp l4">4 · Te pasa a quien muestra interés</div>
+      <div class="lc">LOOP</div>
+    </div>
+  </div>
+  <div class="foot"><span class="brand">Álvaro Villena IA</span><span></span></div>
+</section>
+
+<!-- M4 PRACTICA -->
+<section class="slide">
+  <div class="kicker">MÓDULO 4 · PRÁCTICA</div>
+  <h2>Déjala andando, <span class="p">con permiso</span></h2>
+  <div class="row" style="margin-top:34px;gap:44px;align-items:flex-start">
+    <div class="code" style="flex:1">
+      <div class="code-t">COPIA Y PEGA EN CLAUDE (EXTENSIÓN DE CHROME)</div>
+<pre style="font-size:25px">Pon un monitor en WhatsApp Web.
+Cada 15 segundos, revisa los chats sin leer.
+- Responde únicamente con lo que dice
+  mi archivo de reglas.
+- Pídeme permiso antes de enviar cada mensaje.
+- Si no puedes responder, avísame con
+  una línea AVISO: (quién y qué pidió).
+- Nunca inicies conversaciones.
+- Si alguien escribe «baja», no le escribas más.
+- Si WhatsApp muestra una advertencia,
+  detente y avísame.</pre>
+    </div>
+    <div class="col" style="flex:none;width:600px">
+      <div class="code-t">SI ALGO SE TRABA</div>
+      <table style="font-size:25px;margin-top:10px">
+        <tr><td class="w">No aparece la extensión</td><td class="w">Sigue en el chat</td></tr>
+        <tr><td class="w">Se desconecta WhatsApp Web</td><td class="w">Recarga una vez</td></tr>
+        <tr><td class="w">No encuentra el chat</td><td class="w">«Usa el filtro No leídos»</td></tr>
+        <tr><td class="w">Escribe algo fuera de tus reglas</td><td class="w">No lo apruebes</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="foot"><span class="brand">Álvaro Villena IA</span><span></span></div>
+</section>
+
+<!-- CIERRE FEEDBACK -->
+<section class="slide">
+  <div class="row" style="align-items:center;height:100%;gap:60px">
+    <div class="col">
+      <div class="kicker">CIERRE · LO QUE VIENE Y TU FEEDBACK</div>
+      <h2 style="font-size:80px">¿Qué te <span class="p">sirvió?</span></h2>
+      <div class="lead" style="font-size:34px;margin-top:26px">Esto fue la previa del curso que estoy armando. Cuéntame en el chat:<br>· el <b>contenido</b>: qué sumarías o sacarías<br>· el <b>formato</b>: largo, ritmo, demo</div>
+      <div class="row" style="gap:30px;margin-top:40px">
+        <div class="box pink col" style="padding:28px 30px"><div class="num" style="font-size:22px">CURSO POR CORREO · SIN COSTO</div><div class="url" style="font-size:24px;margin-top:16px">villelab.com/curso-por-correo</div></div>
+        <div class="box col" style="padding:28px 30px"><div class="num" style="font-size:22px">EL CURSO, PRIMERA VERSIÓN</div><div style="margin-top:14px"><span class="chip on" style="font-size:20px">1 · CLAUDE</span><span class="chip on" style="font-size:20px">2 · PROSPECCIÓN</span></div></div>
+      </div>
+      <div class="lead" style="font-size:30px;margin-top:20px">Escribe «yo» si quieres saber cuándo sale.</div>
+    </div>
+    <img class="photo real" src="assets/foto-23.jpg" alt="Álvaro" style="height:820px">
+  </div>
+  <div class="foot"><span class="brand">villelab.com</span><span>FEEDBACK</span></div>
+</section>
+
+<!-- GRACIAS -->
+<section class="slide gracias">
+  <img class="g-av" src="assets/avatar.jpg" alt="avatar de Álvaro">
+  <h1 class="g-t">GRACIAS</h1>
+  <div class="lead g-s">Gracias por estar. <b>De a pasitos.</b></div>
+  <div class="g-urls"><span>villelab.com</span><i>·</i><span>armatuagente.cl</span></div>
+  <div class="foot"><span class="brand">Álvaro Villena IA</span><span>EN VIVO · 2-DIC-2026</span></div>
+</section>
+
+
+</div></div>
+<div id="ui"><button id="pv" aria-label="Lámina anterior">‹</button><span id="count">1 / 19</span><button id="nx" aria-label="Lámina siguiente">›</button></div>
+<div id="hint">← → para avanzar · F pantalla completa</div>
+<script>
+(function(){
+var deck=document.getElementById('deck'),vp=document.getElementById('vp');
+var slides=[].slice.call(deck.querySelectorAll('.slide')),n=slides.length,cur=0;
+var SEL='.kicker,h1,h2,.lead,.quote2,.big,.big-sub,.res-ctx,.res-note,.box,.step,.ag,.sh-r,.code,.bubble,.trap,.fl,.arrow,.li2 li,.chip,table,.stat2,.lp,.lc,.tree,.photo,.guide,.fix,.sheet,.browser,.phone,.code-t,.url,.ico,.g-av,.g-t,.g-s,.g-urls';
+slides.forEach(function(sl){var i=0;sl.querySelectorAll(SEL).forEach(function(el){if(el.parentElement.closest('.anim'))return;el.classList.add('anim');el.style.setProperty('--i',Math.min(i++,14));});});
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function layout(){
+  var w=innerWidth,h=innerHeight,portrait=w<h*0.9;
+  document.body.classList.toggle('portrait',portrait);
+  if(portrait){var s=w/900;slides.forEach(function(x){x.style.minHeight=(h/s)+'px'});var sh=slides[cur].offsetHeight;deck.style.height=sh+'px';deck.style.transform='scale('+s+')';}
+  else{slides.forEach(function(x){x.style.minHeight=''});var s=Math.min(w/1920,h/1080);deck.style.height='1080px';deck.style.transform='translate('+((w-1920*s)/2)+'px,'+((h-1080*s)/2)+'px) scale('+s+')';}
+}
+function go(i,push){
+  i=Math.max(0,Math.min(n-1,i));
+  slides.forEach(function(sl,k){sl.classList.toggle('active',k===i);sl.classList.toggle('past',k<i);if(k!==i)sl.classList.remove('in');});
+  var a=slides[i];a.classList.remove('in');void a.offsetWidth;a.classList.add('in');
+  cur=i;document.getElementById('count').textContent=(i+1)+' / '+n;
+  document.getElementById('prog').style.width=((i+1)/n*100)+'%';
+  if(push!==false){history.replaceState(null,'','#'+(i+1));}
+  vp.scrollTop=0;layout();
+}
+function next(){go(cur+1)}function prev(){go(cur-1)}
+addEventListener('keydown',function(e){
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();next();}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev();}
+  else if(e.key==='Home'){go(0)}else if(e.key==='End'){go(n-1)}
+  else if(e.key==='f'||e.key==='F'){if(!document.fullscreenElement){document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}
+});
+vp.addEventListener('click',function(e){if(e.target.closest('a'))return;if(e.clientX>innerWidth/2)next();else prev();});
+document.getElementById('nx').onclick=function(e){e.stopPropagation();next()};
+document.getElementById('pv').onclick=function(e){e.stopPropagation();prev()};
+var tx=0,ty=0;
+vp.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+vp.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.2){dx<0?next():prev();}},{passive:true});
+addEventListener('hashchange',function(){var k=parseInt(location.hash.slice(1),10);if(k&&k-1!==cur)go(k-1,false);});
+addEventListener('resize',layout);
+var start=parseInt(location.hash.slice(1),10);go(start?start-1:0,!!start);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
+setTimeout(function(){var h=document.getElementById('hint');if(h)h.style.opacity=0;},4000);
+})();
+</script>
+</body>
+</html>

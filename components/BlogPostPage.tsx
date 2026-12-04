@@ -112,7 +112,7 @@ export default function BlogPostPage({ post }: BlogPostPageProps) {
         {/* Header */}
         <motion.div
           className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8"
-          initial="hidden"
+          initial={false}
           animate="visible"
           variants={containerVariants}
         >
@@ -175,9 +175,8 @@ export default function BlogPostPage({ post }: BlogPostPageProps) {
         {/* Content - first half */}
         <motion.div
           className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.1 }}
+          initial={false}
+          animate="visible"
           variants={containerVariants}
         >
           <motion.div

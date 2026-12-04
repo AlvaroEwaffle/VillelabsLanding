@@ -33,6 +33,7 @@ Actualizado el 13 de noviembre de 2026. Los precios de abajo son los que muestra
 - [Sobre mí](https://villelab.com/sobre-mi): formación, trayectoria y equipo.
 - [Proyectos](https://villelab.com/work)
 - [Blog](https://villelab.com/blog)
+  - [Prospección en frío con agentes de IA: los errores que me costaron oportunidades](https://villelab.com/blog/prospeccion-en-frio-agentes-ia): tres preguntas para revisar un mensaje en frío antes de enviarlo (se lee en diez segundos, muestra un resultado, pide un paso chico), con el antes, el después y el texto para enseñárselas a tu agente.
   - [¿Qué tiene que saber la IA antes de responder el WhatsApp de tu negocio?](https://villelab.com/blog/antes-de-conectar-ia-a-whatsapp): la hoja de un asistente de IA (lo que puede decir, lo que no y qué hace cuando no sabe), cómo la uso con mis agentes y cómo probarla en un chat antes de usarla con clientes.
   - [¿Por qué sientes que la IA te responde cada vez peor?](https://villelab.com/blog/ia-responde-peor-chat-largo): por qué un chat largo mezcla reglas viejas con las vigentes y cómo pasar a un chat nuevo con un resumen revisado.
   - [¿Sirve pedirle a la IA que revise lo que ella misma escribió?](https://villelab.com/blog/ia-revisa-lo-que-escribio): una prueba con una clínica de ejemplo y cómo revisar en un chat limpio (rol, qué es grave, máximo cinco observaciones, la frase exacta).

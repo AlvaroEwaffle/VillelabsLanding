@@ -17,7 +17,7 @@ import { correoValido } from '@/lib/productos/esqueleto/parcial';
 // registrarLead deja el lead en la cola local y avisa a Slack igual. Por eso, si hay conexión, se muestra el éxito.
 // Los correos del curso NO salen desde aquí: los programa la secuencia (ver ~/.claude/marca-alvaro/curso-correo/PLAN.md).
 
-type Posicion = 'arriba' | 'abajo';
+type Posicion = 'arriba' | 'abajo' | 'blog';
 
 function visita(): { src: string; prueba: boolean } {
   try {
@@ -66,7 +66,7 @@ export default function FormularioCurso({ posicion, boton = 'Quiero las 5 leccio
         nombre: 'Sin nombre',
         correo: correo.trim(),
         producto: 'curso-correo',
-        detalles: { origen: 'curso-correo', posicion, src },
+        detalles: { origen: posicion === 'blog' ? 'blog' : 'curso-correo', posicion, src },
         avisoDetallesPrimero: true,
       });
     }
