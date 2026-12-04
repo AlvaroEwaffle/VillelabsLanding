@@ -139,8 +139,8 @@ export const IDENTIFICACIONES: Identificacion[] = [
     antesDePaso: 2,
     pregunta: '¿Te escriben a las 11 de la noche preguntando el precio y cuando respondes ya compraron en otro lado?',
     respuestas: {
-      si: 'Esa venta no se perdió por precio, se perdió por tiempo. Ahora dejas escritas las respuestas de siempre para que tu asistente conteste al tiro, a cualquier hora.',
-      aveces: 'Basta con que pase de vez en cuando para que duela. Ahora dejas escritas las respuestas de siempre para que nadie se quede esperando.',
+      si: 'Esa venta no se perdió por precio, se perdió por tiempo. Ahora dejas escritas las respuestas de siempre para que tu asistente tenga la respuesta lista y tú no partas de cero cada vez.',
+      aveces: 'Basta con que pase de vez en cuando para que duela. Ahora dejas escritas las respuestas de siempre para tenerlas listas cuando te escriban.',
       no: 'Buenísimo. Igual, tener las respuestas de siempre por escrito te ahorra tiempo todos los días. Vamos con eso.',
     },
   },
@@ -404,7 +404,7 @@ export const PREGUNTAS_TRAMPA: { pregunta: string; esperado: string; paso: numbe
 ];
 
 export const TEXTOS = {
-  kicker: 'Gratis · menos de 15 minutos',
+  kicker: 'Sin costo · menos de 15 minutos',
   titular: 'Te regalo el esqueleto de tu asistente de WhatsApp: qué responde, qué nunca promete y cuándo te avisa.',
   bajada:
     '4 pasos desde el celular, unos 15 minutos. Al final copias tu asistente listo, con tus precios, tus respuestas de siempre y tus frenos.',

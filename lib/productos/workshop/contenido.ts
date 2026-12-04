@@ -186,7 +186,7 @@ export const NOTAS: Nota[] = [
 export const PASO_CURSO = {
   titulo: `Curso «${CURSO.nombre}»`,
   descripcion:
-    'Tu primer CRM y ERP en Google Sheets: juntas tus clientes, pedidos, atención, cobranza y caja en una planilla, con un tablero que revisas los lunes. Cerca de 1 h 30 de lecciones y unas 6 horas de práctica, a tu ritmo. Sin pagar software.',
+    'Tu primer CRM y ERP en Google Sheets: juntas tus clientes, pedidos, atención, cobranza y caja en una planilla, con un tablero que revisas los lunes. Cerca de 1 h 45 de lecciones y unas 7 a 8 horas de práctica, a tu ritmo. Sin pagar software.',
   href: LINKS.curso,
   cta: 'Ver el curso',
   evento: 'siguiente_paso_curso',
@@ -208,11 +208,12 @@ export const GRATIS_GRABACION = {
   evento: 'siguiente_paso_grabacion',
 };
 
+// 18-nov-2026 (revisor): el próximo en vivo es el taller pagado del 2-dic → grupo de WhatsApp vía /lista. Antes «45 minutos, gratis» → /workshop.
 export const GRATIS_PROXIMO_WORKSHOP = {
-  titulo: 'Inscríbete al próximo en vivo',
-  descripcion: '45 minutos, gratis. Traes tu esqueleto y lo vemos funcionando con tus preguntas.',
-  href: LINKS.workshop,
-  cta: 'Reservar mi cupo',
+  titulo: 'Taller en vivo el miércoles 2 de diciembre',
+  descripcion: 'Taller pagado, 17:00 de Chile. Entra al grupo de WhatsApp y te aviso cuando abran las inscripciones.',
+  href: '/lista?src=grabacion',
+  cta: 'Unirme al grupo',
   evento: 'siguiente_paso_workshop',
 };
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useSyncExternalStore } from 'react';
+import { useEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { BarChart3, Check, Clock, FileText, Inbox, PauseCircle } from 'lucide-react';
 
@@ -18,7 +18,7 @@ type Lang = 'es' | 'en';
 
 const COPY = {
   es: {
-    cabecera: 'Agente · tu bandeja',
+    cabecera: 'Asistente de Álvaro · tu bandeja',
     estado: { trabajando: 'Trabajando', esperando: 'Esperando tu OK', alDia: 'Al día' },
     tareas: [
       { titulo: 'Correo de un cliente', nota: 'Pregunta por plazos' },
@@ -30,8 +30,10 @@ const COPY = {
     enEspera: 'En espera',
     enviada: 'Enviada',
     freno: { kicker: 'Freno', pregunta: '¿Envío la propuesta?', razon: 'Compromete plata → te pregunto.', aprobar: 'Aprobar', revisar: 'Revisar', ok: 'Aprobaste → la envío.' },
-    sinFreno: 'Sin preguntas pendientes. Lo que compromete plata, alcance o fechas, te lo pregunta antes.',
-    pie: (n: number) => `${n} de 4 tareas listas · 1 pregunta para ti`,
+    // 24-nov-2026 (lectura de «Rodrigo»): el panel decía a la vez «Sin preguntas pendientes» y «1 pregunta para ti».
+    // Ahora el pie cuenta la pregunta solo mientras el freno está esperando respuesta.
+    sinFreno: 'Lo que compromete plata, lo prometido o una fecha, te lo pregunta antes.',
+    pie: (n: number, pregunta: boolean) => `${n} de 4 tareas listas · ${pregunta ? '1 pregunta para ti' : 'sin preguntas pendientes'}`,
   },
   en: {
     cabecera: 'Agent · your inbox',
@@ -47,7 +49,7 @@ const COPY = {
     enviada: 'Sent',
     freno: { kicker: 'Brake', pregunta: 'Send the proposal?', razon: 'It commits money → I ask you first.', aprobar: 'Approve', revisar: 'Review', ok: 'You approved → sending it.' },
     sinFreno: 'No questions pending. Anything that commits money, scope or dates gets asked first.',
-    pie: (n: number) => `${n} of 4 tasks done · 1 question for you`,
+    pie: (n: number, pregunta: boolean) => `${n} of 4 tasks done · ${pregunta ? '1 question for you' : 'no questions pending'}`,
   },
 };
 
@@ -80,7 +82,8 @@ const subRM = (cb: () => void) => {
 };
 const leerRM = () => window.matchMedia(RM).matches;
 
-export default function AgenteTrabajando({ lang = 'es', compacto = false }: { lang?: Lang; compacto?: boolean }) {
+// `avatar` (25-nov-2026): dibujo del asistente de Álvaro a la izquierda de la cabecera, asomándose sobre el borde del panel.
+export default function AgenteTrabajando({ lang = 'es', compacto = false, avatar }: { lang?: Lang; compacto?: boolean; avatar?: ReactNode }) {
   const c = COPY[lang];
   const [idx, setIdx] = useState(0);
   // Con reduced-motion se muestra el cuadro final, quieto (snapshot de servidor: false).
@@ -101,15 +104,18 @@ export default function AgenteTrabajando({ lang = 'es', compacto = false }: { la
     <div
       className={`relative w-full min-w-0 rounded-2xl border border-white/10 bg-slate-900/70 p-4 text-left shadow-[0_0_60px_-20px_rgba(33,117,161,0.6)] backdrop-blur-sm sm:p-5 ${compacto ? 'max-w-md' : 'max-w-lg'}`}
       role="img"
-      aria-label={lang === 'en' ? 'Demo: an agent processes four tasks and asks before sending a proposal.' : 'Demostración: un agente procesa cuatro tareas y pregunta antes de enviar una propuesta.'}
+      aria-label={lang === 'en' ? 'Demo: an assistant processes four tasks and asks before sending a proposal.' : 'Demostración: el asistente de Álvaro responde un correo, arma una propuesta, hace un seguimiento y prepara un reporte, y pregunta antes de enviar la propuesta.'}
     >
       {/* Cabecera */}
-      <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="flex items-end gap-3">
+      {avatar ? <div className="-mt-14 w-24 shrink-0">{avatar}</div> : null}
+      <div className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-2">
         <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent">{c.cabecera}</p>
         <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider ${esperando ? 'border-amber-400/40 text-amber-200' : 'border-white/10 text-slate-300'}`}>
           <span className={`h-1.5 w-1.5 rounded-full ${esperando ? 'bg-amber-400' : q.activa === 4 ? 'bg-emerald-400' : 'bg-accent'} ${quieto || q.activa === 4 ? '' : 'animate-pulse'}`} />
           {estado}
         </span>
+      </div>
       </div>
 
       {/* Tareas */}
@@ -204,7 +210,7 @@ export default function AgenteTrabajando({ lang = 'es', compacto = false }: { la
 
       {/* Pie */}
       <div className="mt-2 flex items-center justify-between gap-3 border-t border-white/5 pt-3">
-        <p className="font-mono text-[10px] uppercase tracking-wider text-slate-500">{c.pie(listas)}</p>
+        <p className="font-mono text-[10px] uppercase tracking-wider text-slate-500">{c.pie(listas, esperando)}</p>
         <div className="flex gap-1" aria-hidden="true">
           {c.tareas.map((_, i) => (
             <span key={i} className={`h-1 w-5 rounded-full transition-colors duration-300 ${i < listas ? 'bg-emerald-400' : i === q.activa ? 'bg-accent' : 'bg-white/10'}`} />

@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, Clock, Gift, RotateCcw, Save } from 'lucide-react';
 import {
+  EJEMPLO,
+  EJEMPLOS_RUBRO,
   IDENTIFICACIONES,
   MIN_FAQS,
   OPCIONES_RESPUESTA,
@@ -38,9 +40,11 @@ import {
   DiagramaSinConReglas,
 } from '@/components/productos/diagramas/esqueleto';
 import { Kicker, botonPrimario, botonSecundario, claseInput } from './ui';
-import { EXP14 } from '@/lib/productos/esqueleto/exp14';
+import { EXP22, RETADOR_EXP22 } from '@/lib/productos/esqueleto/exp22';
 import { cancelarParcial, campoParcial, correoValido, pasoParcial } from '@/lib/productos/esqueleto/parcial';
 import { VideoMarco } from '@/components/productos/VideoProducto';
+import { registrarEvento } from '@/lib/productos/eventos';
+import FranjaTaller from './FranjaTaller';
 
 // Secuencia: antes de cada paso, una pantalla corta «¿Te pasa esto?».
 type Pantalla = { tipo: 'id'; paso: number; ident: Identificacion } | { tipo: 'paso'; paso: number };
@@ -71,6 +75,46 @@ const DIAGRAMA_PASO: Record<number, () => React.ReactNode> = {
 };
 
 const avanceInicial = (): Avance => ({ esqueleto: esqueletoVacio(), pantalla: 0, respuestas: {}, terminadoEn: null });
+
+// 14-nov-2026 · retomar desde el correo de bienvenida. El avance vive en el navegador donde se empezó (no hay guardado de
+// respuestas en el servidor); si el correo se abre en otro navegador (p. ej. llegó por el de Instagram y abre el correo en
+// Chrome), la página parte vacía. Lo que sí se evita es volver a pedirle el correo: el link de la secuencia del esqueleto
+// (utm_source=email · utm_campaign=esqueleto, ver ~/.claude/marca-alvaro/secuencias/correos.mjs) marca este navegador como
+// «ya dejó su correo». No carga ni muestra datos de nadie: solo salta el formulario de correo (portada de la B y final de la A).
+const CLAVE_CORREO_DADO = 'villelab:esqueleto:correo-dado:v1';
+function vieneDelCorreo(): boolean {
+  try {
+    const q = new URLSearchParams(window.location.search);
+    if (q.get('utm_source') === 'email' && /^esqueleto/.test(q.get('utm_campaign') ?? '')) {
+      window.localStorage.setItem(CLAVE_CORREO_DADO, '1');
+      return true;
+    }
+    return window.localStorage.getItem(CLAVE_CORREO_DADO) === '1';
+  } catch {
+    return false;
+  }
+}
+
+// 14-nov-2026 · medición por paso: cada pantalla del recorrido avisa al hilo de la visita en Slack («🧭 esqueleto · …»), sin
+// datos personales (solo el número de paso y segundos). Así se lee en qué pantalla exacta se cae la gente.
+function nombrePantalla(p: Pantalla | null, pidiendoDatos: boolean, resultado: boolean): string | null {
+  if (pidiendoDatos) return 'datos de contacto';
+  if (resultado) return 'resultado';
+  if (!p) return null;
+  return p.tipo === 'id' ? `pregunta antes del paso ${p.paso}` : `paso ${p.paso}`;
+}
+const avisarPaso = (detalle: string) => registrarEvento('paso', { detalle: `esqueleto · ${detalle}` });
+type Posicion = 'arriba' | 'final' | 'barra';
+const DESDE: Record<Posicion, string> = { arriba: 'arriba', final: 'el final', barra: 'la barra fija' };
+// Variable del dataLayer (sin evento propio): GTM la tiene a mano cuando llega el esqueleto_inicio que se empuja después.
+function posicionAlDataLayer(posicion: Posicion) {
+  try {
+    window.dataLayer = window.dataLayer ?? [];
+    window.dataLayer.push({ esqueleto_posicion: posicion });
+  } catch {
+    /* nunca rompe la página */
+  }
+}
 
 function Progreso({ paso, antes }: { paso: number; antes?: boolean }) {
   const info = PASOS[paso - 1];
@@ -218,62 +262,17 @@ function DatosContacto({ onListo, onVolver }: { onListo: (l: Lead) => void; onVo
   );
 }
 
-/**
- * EXP-14 · B · correo en la primera pantalla (12-nov-2026). Nombre + correo bajo el título; al enviar, el lead se registra
- * ahí mismo (Fidelidapp + Slack) y la persona entra al paso 1. Quien ya lo dejó antes no lo vuelve a ver.
- * Correo a medias: si escribe un correo válido y no toca el botón, se guarda igual (paso 0 = portada).
- */
-function PortadaCorreo({ onListo, deshabilitado }: { onListo: (l: Lead) => void; deshabilitado: boolean }) {
-  const [nombre, setNombre] = useState('');
-  const [correo, setCorreo] = useState('');
-  const [error, setError] = useState('');
-  const [enviando, setEnviando] = useState(false);
-  return (
-    <form
-      noValidate
-      onSubmit={(e) => {
-        e.preventDefault();
-        if (!nombre.trim()) return setError('Escribe tu nombre.');
-        if (!correoValido(correo)) return setError('Revisa tu correo: parece que le falta algo.');
-        setError('');
-        setEnviando(true);
-        cancelarParcial();
-        onListo({ nombre: nombre.trim(), correo: correo.trim(), whatsapp: '', fecha: new Date().toISOString() });
-      }}
-      onBlur={() => campoParcial({ nombre, correo, whatsapp: '' }, 0)}
-      className="mt-4 grid gap-3 sm:max-w-md"
-    >
-      <label htmlFor="portada-nombre" className="sr-only">
-        Tu nombre
-      </label>
-      <input id="portada-nombre" autoComplete="given-name" placeholder="Tu nombre" value={nombre} onChange={(e) => setNombre(e.target.value)} className={claseInput} />
-      <label htmlFor="portada-correo" className="sr-only">
-        Tu correo
-      </label>
-      <input
-        id="portada-correo"
-        type="email"
-        inputMode="email"
-        autoComplete="email"
-        placeholder="Tu correo"
-        value={correo}
-        onChange={(e) => setCorreo(e.target.value)}
-        className={claseInput}
-      />
-      {error ? (
-        <p role="alert" className="text-sm text-orange-300">
-          {error}
-        </p>
-      ) : null}
-      <button type="submit" disabled={deshabilitado || enviando} className={botonPrimario}>
-        {TEXTOS.boton} <ArrowRight className="h-4 w-4" />
-      </button>
-      <p className="text-xs text-slate-400">
-        Gratis, sin tarjeta. Lo armas aquí mismo, en unos 15 minutos, y lo copias o descargas. Usamos tu correo para mandarte contenido útil para tu negocio; te puedes dar de baja cuando quieras. Guardamos lo que escribes para no perder tu avance.
-      </p>
-    </form>
-  );
-}
+// 16-nov-2026 · rubro limpio para el lead. Los botones de rubro del paso 1 llenan «Rubro» con su ejemplo («Estudio contable»,
+// «Distribuidora de insumos de aseo»…) aunque la persona nunca abra ese campo (va plegado en «Agregar más detalle»). Si el
+// rubro que llega es idéntico a un ejemplo, no lo editó: no se manda como etiqueta rubro: a Fidelidapp (ensuciaba el dato:
+// el 15-nov dos registros reales quedaron con rubros del ejemplo). El esqueleto en sí no cambia.
+const RUBROS_DE_EJEMPLO = new Set([EJEMPLO.rubro, ...EJEMPLOS_RUBRO.map((r) => r.datos.rubro)].map((r) => r.trim().toLowerCase()));
+const paraLead = (e: Esqueleto): Esqueleto => (RUBROS_DE_EJEMPLO.has(e.rubro.trim().toLowerCase()) ? { ...e, rubro: '' } : e);
+
+// EXP-19 (16-nov-2026) · titular que seguía al anuncio X14, solo en la B: cerrada el 18-nov 17:00 (queda A, sale del código).
+// EXP-22 (18-nov-2026) · ver lib/productos/esqueleto/exp22.ts. Retador 1: «Armar» va directo al paso 1 (sin la pregunta «¿Te
+// pasa esto?» de antes del paso 1). Retador 2: bajada «cuándo te pasa la conversación». RETADOR_EXP22 elige cuál corre como B.
+const saltaPregunta1 = () => RETADOR_EXP22 === 1 && EXP22.variante() === 'B';
 
 export default function EsqueletoApp() {
   const [avance, setAvance] = useState<Avance>(avanceInicial);
@@ -284,12 +283,24 @@ export default function EsqueletoApp() {
   const [avisoFaqs, setAvisoFaqs] = useState(false);
   // Pantalla donde quedó la persona al volver (se muestra la entrada con «Seguir donde quedé»).
   const [pantallaGuardada, setPantallaGuardada] = useState(0);
+  // Llegó por el link del correo del esqueleto (o ya llegó antes por ahí en este navegador): no se le vuelve a pedir el correo.
+  const [correoDado, setCorreoDado] = useState(false);
   const arriba = useRef<HTMLDivElement>(null);
+  // Barra fija «Siguiente» (14-nov-2026): visible en celular mientras la navegación del paso no está a la vista y no hay
+  // un campo con el teclado abierto.
+  const navPaso = useRef<HTMLElement>(null);
+  const [navDebajo, setNavDebajo] = useState(false);
+  const [escribiendo, setEscribiendo] = useState(false);
+  // Barra fija de la portada (17-nov-2026): botones «Armar» de arriba y del final, para saber cuándo ninguno está a la vista.
+  const botonArriba = useRef<HTMLDivElement>(null);
+  const botonFinal = useRef<HTMLDivElement>(null);
+  const [arribaQuedoAtras, setArribaQuedoAtras] = useState(false);
+  const [finalMasAbajo, setFinalMasAbajo] = useState(true);
   const { esqueleto, pantalla } = avance;
 
-  // EXP-14: si se llegó navegando dentro del sitio el script en línea no corrió; se asigna aquí. Aviso a GA4 una vez.
+  // EXP-22: si se llegó navegando dentro del sitio el script en línea no corrió; se asigna aquí. Aviso a GA4 una vez.
   useEffect(() => {
-    EXP14.avisar(EXP14.asignar());
+    EXP22.avisar(EXP22.asignar());
   }, []);
 
   /* eslint-disable react-hooks/set-state-in-effect -- lectura única de localStorage al montar */
@@ -300,6 +311,7 @@ export default function EsqueletoApp() {
       setPantallaGuardada(guardado.pantalla);
     }
     setLead(cargarLead());
+    setCorreoDado(vieneDelCorreo());
     setCargado(true);
   }, []);
   /* eslint-enable react-hooks/set-state-in-effect */
@@ -350,23 +362,100 @@ export default function EsqueletoApp() {
     if (pasoActual > 0) pasoParcial(pasoActual);
   }, [pasoActual]);
 
+  // Medición por paso: «vista» una vez por pantalla y carga de página; «completado» con los segundos que tomó.
+  const vistas = useRef(new Set<string>());
+  const desde = useRef(0);
+  const pantallaActual = nombrePantalla(actual, pidiendoDatos, pantalla === RESULTADO);
+  useEffect(() => {
+    if (!pantallaActual) return;
+    desde.current = Date.now();
+    if (vistas.current.has(pantallaActual)) return;
+    vistas.current.add(pantallaActual);
+    const participio = pantallaActual.startsWith('pregunta') ? 'vista' : pantallaActual === 'datos de contacto' ? 'vistos' : 'visto';
+    avisarPaso(`${pantallaActual} ${participio}`);
+  }, [pantallaActual]);
+  const segundos = () => Math.max(0, Math.round((Date.now() - desde.current) / 1000));
+
   const faltanFaqs = Math.max(0, MIN_FAQS - faqsCompletas(esqueleto).length);
 
-  const siguiente = () => {
+  // Barra fija: se muestra mientras la navegación del paso está más abajo de la pantalla (no cuando ya quedó atrás, para
+  // no tapar el pie de página).
+  const esPaso = actual?.tipo === 'paso' && !pidiendoDatos;
+  useEffect(() => {
+    const el = navPaso.current;
+    if (!esPaso || !el || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(([e]) => setNavDebajo(!e.isIntersecting && e.boundingClientRect.top > 0), { threshold: 0 });
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      setNavDebajo(false);
+    };
+  }, [esPaso, pantalla]);
+  useEffect(() => {
+    const campo = (t: EventTarget | null) => t instanceof HTMLElement && t.matches('input, textarea, select, [contenteditable="true"]');
+    const enFoco = (e: FocusEvent) => setEscribiendo(campo(e.target));
+    // focusout llega antes de que el foco caiga en el campo siguiente: se mira document.activeElement en el turno siguiente.
+    const fuera = () => setTimeout(() => setEscribiendo(campo(document.activeElement)), 0);
+    document.addEventListener('focusin', enFoco);
+    document.addEventListener('focusout', fuera);
+    return () => {
+      document.removeEventListener('focusin', enFoco);
+      document.removeEventListener('focusout', fuera);
+    };
+  }, []);
+
+  // Barra fija de la portada (17-nov-2026, común a A y B de EXP-19): aparece solo cuando el botón de arriba ya salió por
+  // arriba de la pantalla y el del final todavía no llega; se esconde apenas uno de los dos está a la vista y, pasado el
+  // del final, no vuelve (para no tapar el pie de página).
+  useEffect(() => {
+    const a = botonArriba.current;
+    const f = botonFinal.current;
+    if (pantalla !== 0 || !a || !f || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(
+      (entradas) => {
+        for (const e of entradas) {
+          if (e.target === a) setArribaQuedoAtras(!e.isIntersecting && e.boundingClientRect.top < 0);
+          else setFinalMasAbajo(!e.isIntersecting && e.boundingClientRect.top > 0);
+        }
+      },
+      { threshold: 0 },
+    );
+    io.observe(a);
+    io.observe(f);
+    return () => {
+      io.disconnect();
+      setArribaQuedoAtras(false);
+      setFinalMasAbajo(true);
+    };
+  }, [pantalla, cargado]);
+  const barraPortada = pantalla === 0 && cargado && arribaQuedoAtras && finalMasAbajo && !escribiendo;
+
+  const siguiente = (desdeBarra = false) => {
     if (actual?.tipo === 'paso' && actual.paso === 2 && faltanFaqs > 0) {
       setAvisoFaqs(true);
+      avisarPaso(`paso 2: aviso «faltan ${faltanFaqs} de ${MIN_FAQS} preguntas»`);
+      // Desde la barra fija el aviso queda abajo, junto al botón del paso: se lleva la pantalla hasta él.
+      if (desdeBarra) requestAnimationFrame(() => navPaso.current?.scrollIntoView({ block: 'center' }));
       return;
     }
+    if (actual) avisarPaso(`${nombrePantalla(actual, false, false)} ${actual.tipo === 'id' ? 'respondida' : 'completado'} en ${segundos()} s${desdeBarra ? ' (barra fija)' : ''}`);
     if (actual?.tipo === 'paso') eventos.paso(actual.paso);
     if (pantalla < SECUENCIA.length) return irA(pantalla + 1);
-    if (lead) return mostrarResultado();
+    if (lead || correoDado) return mostrarResultado();
     setPidiendoDatos(true);
     requestAnimationFrame(subir);
   };
 
-  const empezar = () => {
+  // «Armar mi esqueleto» está en tres lugares de la portada (17-nov-2026): arriba, al final y en la barra fija del celular.
+  // Los tres disparan lo mismo que antes (clic «Armar mi esqueleto» en el hilo de Slack, esqueleto_inicio en el dataLayer)
+  // y además dicen desde dónde: «🧭 esqueleto · portada: «Armar mi esqueleto» desde arriba|el final|la barra fija» en el
+  // hilo, y esqueleto_posicion (arriba · final · barra) en el dataLayer justo antes de esqueleto_inicio.
+  const empezar = (posicion: Posicion) => {
+    posicionAlDataLayer(posicion);
+    avisarPaso(`portada: «${TEXTOS.boton}» desde ${DESDE[posicion]}`);
     eventos.inicio();
-    irA(1);
+    // EXP-22 retador 1 (B): directo al paso 1, sin la pregunta de antes.
+    irA(saltaPregunta1() ? pantallaDePaso(1) : 1);
   };
 
   const deCero = () => {
@@ -375,17 +464,8 @@ export default function EsqueletoApp() {
     setPantallaGuardada(0);
   };
 
-  // EXP-14 · B: el correo se deja en la portada → se registra ahí y se entra al paso 1 (siguiente() ya no lo vuelve a pedir).
-  const alDejarCorreoEnPortada = (l: Lead) => {
-    guardarLead(l);
-    setLead(l);
-    void enviarLead(l, esqueleto);
-    eventos.inicio();
-    irA(1);
-  };
-
-  const botonesPortada = (
-    <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+  const botonesPortada = (posicion: Exclude<Posicion, 'barra'>) => (
+    <div ref={posicion === 'arriba' ? botonArriba : botonFinal} className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
       {pantallaGuardada > 0 ? (
         <>
           <button type="button" onClick={() => irA(pantallaGuardada)} className={botonPrimario}>
@@ -396,7 +476,7 @@ export default function EsqueletoApp() {
           </button>
         </>
       ) : (
-        <button type="button" onClick={empezar} disabled={!cargado} className={botonPrimario}>
+        <button type="button" onClick={() => empezar(posicion)} disabled={!cargado} className={botonPrimario}>
           {TEXTOS.boton} <ArrowRight className="h-4 w-4" />
         </button>
       )}
@@ -413,17 +493,24 @@ export default function EsqueletoApp() {
       <div ref={arriba} className="relative mx-auto max-w-3xl scroll-mt-24 px-4 pb-24 pt-28 sm:px-6 md:pt-36">
         {pantalla === 0 ? (
           <section className="py-6 sm:py-10">
-            {/* Hero · EXP-14 (12-nov-2026, 17:00): A control (ex A de EXP-11, botón «Armar mi esqueleto»; el correo al final) ·
-                B correo en la primera pantalla. Mismo título en las dos; el CSS muestra lo que toca según <html data-exp14>
-                (script en línea antes de pintar). Sin JS se ve A. */}
+            {/* Hero · EXP-14 cerrada el 16-nov-2026 17:00: ganó A (correo al final; B «correo en la primera pantalla» se retiró).
+                EXP-19 (titular del anuncio X14) cerrada el 18-nov: queda A. EXP-22 retador 2 cambia solo la bajada. Sin JS se ve A. */}
             <p className="inline-flex items-center gap-2 rounded-full border border-[#5fb2dd]/40 bg-[#5fb2dd]/10 px-3 py-1 text-xs font-medium uppercase tracking-[0.18em] text-[#5fb2dd]">
               <Gift className="h-3.5 w-3.5" /> {TEXTOS.kicker}
             </p>
             <h1 className="mt-4 font-serif text-[2.1rem] leading-[1.1] text-white sm:text-5xl lg:text-[3.1rem]">Tu asistente de WhatsApp, escrito en 15 minutos</h1>
-            <p className="mt-4 max-w-2xl text-lg text-slate-200 sm:text-xl">Qué responde, qué nunca promete y cuándo te avisa. Gratis, sin tarjeta.</p>
-            {/* A · control; en la B solo si ya dejó su correo antes o tiene un avance guardado. */}
-            <div className="exp14-A">{botonesPortada}</div>
-            <div className="exp14-B">{lead || pantallaGuardada > 0 ? botonesPortada : <PortadaCorreo deshabilitado={!cargado} onListo={alDejarCorreoEnPortada} />}</div>
+            <p className="mt-4 max-w-2xl text-lg text-slate-200 sm:text-xl">
+              {RETADOR_EXP22 === 2 ? (
+                <>
+                  <span className="exp22-A">Qué responde, qué nunca promete y cuándo te avisa.</span>
+                  <span className="exp22-B">Qué responde, qué nunca promete y cuándo te pasa la conversación.</span>
+                </>
+              ) : (
+                'Qué responde, qué nunca promete y cuándo te avisa.'
+              )}{' '}
+              Sin costo, sin tarjeta.
+            </p>
+            {botonesPortada('arriba')}
             <p className="mt-3 inline-flex items-center gap-1.5 text-sm text-slate-400">
               <Save className="h-4 w-4" /> {TEXTOS.guardar}
             </p>
@@ -444,7 +531,9 @@ export default function EsqueletoApp() {
             </ol>
             <ul className="mt-10 space-y-2 border-t border-white/10 pt-6 text-sm text-slate-300">
               {[
-                'Te vas con tu asistente escrito: lo pruebas gratis en Claude o ChatGPT y después lo conectas a tu WhatsApp (te muestro cómo).',
+                // 15-nov-2026 (corrección de verdad, común a A y B de EXP-14): antes «…y después lo conectas a tu WhatsApp (te muestro cómo)».
+                // El esqueleto no se conecta a nada: el asistente prepara la respuesta y la persona la revisa y la envía.
+                'Te vas con tu asistente escrito: lo pegas gratis en Claude o ChatGPT, le pasas lo que te escribe tu cliente y te prepara la respuesta; tú la revisas y la envías por WhatsApp.',
                 '5 preguntas trampa para probarlo antes de usarlo con clientes.',
                 'En cada campo, un ejemplo listo: Grano Norte, una tostaduría de café inventada.',
               ].map((x) => (
@@ -454,6 +543,37 @@ export default function EsqueletoApp() {
               ))}
             </ul>
             <DiagramaRecorrido />
+
+            {/* 17-nov-2026 (común a A y B de EXP-19): el mismo botón al final de la portada. 8 de las 11 visitas interesadas del
+                16-nov bajaron más de la mitad sin tener a la vista el único botón, que estaba arriba. */}
+            <div className="mt-10 border-t border-white/10 pt-6">
+              {botonesPortada('final')}
+              <p className="mt-3 inline-flex items-center gap-1.5 text-sm text-slate-400">
+                <Save className="h-4 w-4" /> {TEXTOS.guardar}
+              </p>
+            </div>
+
+            {/* 18-nov-2026 (común a A y B de EXP-19, detrás de TALLER.franjaEsqueleto): salida al grupo del taller en vivo para quien
+                llegó al final sin armarlo. Va debajo del último «Armar», así no compite con el botón principal. */}
+            <FranjaTaller lugar="portada" className="mt-10" />
+
+            {/* Barra fija de la portada: solo en celular, mismas clases que la barra «Siguiente» de los pasos (sin CSS nuevo, que
+                se comparte con /curso mientras corre EXP-16). Deja libre el chat del chibi (sube a 5.5rem en /esqueleto). */}
+            {barraPortada ? (
+              <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#0f172a]/95 px-4 pb-[calc(env(safe-area-inset-bottom)+0.75rem)] pt-3 backdrop-blur sm:hidden">
+                <div className="mx-auto flex max-w-3xl items-center gap-3">
+                  {pantallaGuardada > 0 ? (
+                    <button type="button" onClick={() => irA(pantallaGuardada)} className={`${botonPrimario} flex-1`}>
+                      Seguir donde quedé <ArrowRight className="h-4 w-4" />
+                    </button>
+                  ) : (
+                    <button type="button" onClick={() => empezar('barra')} className={`${botonPrimario} flex-1`}>
+                      {TEXTOS.boton} <ArrowRight className="h-4 w-4" />
+                    </button>
+                  )}
+                </div>
+              </div>
+            ) : null}
           </section>
         ) : (
           <div className="space-y-8">
@@ -465,7 +585,7 @@ export default function EsqueletoApp() {
                   onListo={(l) => {
                     guardarLead(l);
                     setLead(l);
-                    void enviarLead(l, esqueleto);
+                    void enviarLead(l, paraLead(esqueleto));
                     mostrarResultado();
                   }}
                 />
@@ -479,6 +599,8 @@ export default function EsqueletoApp() {
                   <p className="mt-3 text-slate-300">
                     {lead ? `Listo, ${lead.nombre}. ` : ''}Esta es la estructura de tu asistente de WhatsApp, armada con lo que sabes de tu negocio.
                   </p>
+                  {/* 14-nov-2026 (revisor): con la barra fija se puede seguir sin tocar el ejemplo por rubro; que no se lleve precios ajenos. */}
+                  <p className="mt-2 text-sm text-slate-400">Si cargaste un ejemplo por rubro, cambia esos precios y datos por los tuyos antes de probarlo.</p>
                 </header>
                 <DiagramaProbarAjustar />
                 <Resultado esqueleto={esqueleto} terminadoEn={avance.terminadoEn} irAPaso={irAPaso} />
@@ -495,7 +617,7 @@ export default function EsqueletoApp() {
                   ident={actual.ident}
                   respuesta={avance.respuestas[actual.ident.id]}
                   responder={(r) => setAvance((a) => ({ ...a, respuestas: { ...a.respuestas, [actual.ident.id]: r } }))}
-                  seguir={siguiente}
+                  seguir={() => siguiente()}
                   volver={() => irA(pantalla - 1)}
                 />
               </>
@@ -516,8 +638,9 @@ export default function EsqueletoApp() {
                 </header>
                 {DIAGRAMA_PASO[infoPaso.n]?.()}
                 <Paso esqueleto={esqueleto} cambiar={cambiar} />
-                <nav className="flex flex-col-reverse gap-3 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between" aria-label="Navegación de pasos">
-                  <button type="button" onClick={() => irA(pantalla - 1)} className={botonSecundario}>
+                <nav ref={navPaso} className="flex flex-col-reverse gap-3 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between" aria-label="Navegación de pasos">
+                  {/* EXP-22 retador 1 (B): sin la pregunta de antes del paso 1, «Atrás» en el paso 1 vuelve a la portada. */}
+                  <button type="button" onClick={() => irA(infoPaso.n === 1 && saltaPregunta1() ? 0 : pantalla - 1)} className={botonSecundario}>
                     <ArrowLeft className="h-4 w-4" /> Atrás
                   </button>
                   <div className="flex flex-col gap-2 sm:items-end">
@@ -527,7 +650,7 @@ export default function EsqueletoApp() {
                         asistente te va a pasar casi todo a ti. Toca las sugerencias de arriba: se agregan con un clic y solo escribes la respuesta.
                       </p>
                     ) : null}
-                    <button type="button" onClick={siguiente} className={botonPrimario}>
+                    <button type="button" onClick={() => siguiente()} className={botonPrimario}>
                       {esUltimoPaso ? 'Ver el esqueleto de mi asistente' : 'Siguiente'} <ArrowRight className="h-4 w-4" />
                     </button>
                     <span className="inline-flex items-center justify-center gap-1.5 text-xs text-slate-500">
@@ -535,6 +658,22 @@ export default function EsqueletoApp() {
                     </span>
                   </div>
                 </nav>
+                {/* Barra fija (14-nov-2026, común a A y B de EXP-14): el paso 1 mide ~6 pantallas en un celular de 360 px y el botón
+                    quedaba ~3 pantallas más abajo de los ejemplos por rubro. Solo en celular; se esconde con el teclado abierto y
+                    cuando el botón del paso ya está a la vista o quedó atrás. */}
+                {navDebajo && !escribiendo ? (
+                  <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#0f172a]/95 px-4 pb-[calc(env(safe-area-inset-bottom)+0.75rem)] pt-3 backdrop-blur sm:hidden">
+                    <div className="mx-auto flex max-w-3xl items-center gap-3">
+                      <span className="shrink-0 text-xs leading-tight text-slate-400">
+                        Paso {infoPaso.n} de {PASOS.length}
+                        <br />~{infoPaso.minutos} min
+                      </span>
+                      <button type="button" onClick={() => siguiente(true)} className={`${botonPrimario} flex-1`}>
+                        {esUltimoPaso ? 'Ver mi esqueleto' : 'Siguiente'} <ArrowRight className="h-4 w-4" />
+                      </button>
+                    </div>
+                  </div>
+                ) : null}
               </>
             ) : null}
           </div>

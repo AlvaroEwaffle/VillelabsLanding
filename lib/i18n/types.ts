@@ -317,12 +317,14 @@ export interface TranslationDictionary {
       talkOnWhatsApp: string;
       retakeDiagnostic: string;
       resultIntro: string;
+      otherServicesHeading: string;
+      otherServicesLink: string;
       categories: {
-        ai_agents: { title: string; description: string };
-        custom_software: { title: string; description: string };
-        loyalty_program: { title: string; description: string };
-        website: { title: string; description: string };
-        consulting: { title: string; description: string };
+        ai_agents: { title: string; description: string; resumen: string; href: string };
+        custom_software: { title: string; description: string; resumen: string; href: string };
+        loyalty_program: { title: string; description: string; resumen: string; href: string };
+        website: { title: string; description: string; resumen: string; href: string };
+        consulting: { title: string; description: string; resumen: string; href: string };
       };
       questions: {
         text: string;

@@ -1,7 +1,7 @@
 'use client';
 
 /*
- * Piezas compartidas de los módulos 1–6 del curso «El sistema de tu negocio: tu primer CRM y ERP en Google Sheets»
+ * Piezas compartidas de los módulos 1–7 del curso «El sistema de tu negocio: tu primer CRM y ERP en Google Sheets»
  * (v1.0 «Tu negocio de punta a punta», 8-nov-2026; v1.1 con el enfoque CRM/ERP, mismo día).
  * Mismo formato que el módulo 0 (Modulo0Content.tsx, que no se tocó): una lección por pantalla, la página
  * en el hash (#leccion-2, #cierre) y en localStorage, checklist «Antes de seguir», video pendiente con su
@@ -17,6 +17,8 @@ import {
   AREAS,
   CLAVES_STORAGE,
   MODULOS,
+  MODULOS_EN_ORDEN,
+  ORDEN_RECOMENDADO,
   OPCIONES_DIAGNOSTICO,
   PREGUNTAS,
   semaforoDe,
@@ -30,8 +32,10 @@ import type { ImagenApoyo } from '@/lib/productos/apoyo';
 import { Foto, Kicker, PuntoSemaforo, VideoProximamente } from './piezas';
 import { VideoMarco } from '@/components/productos/VideoProducto';
 import { VIDEOS_CURSO } from '@/lib/productos/curso/videos';
-import { DescargaPlantilla } from './Plantilla';
-import { PROMPTS_CURSO, PROMPTS_POR_LECCION } from '@/lib/productos/curso/prompts';
+import { SigueConTuPlanilla } from './Plantilla';
+import { AVISO_PROMPTS, PROMPTS_CURSO, PROMPTS_POR_LECCION } from '@/lib/productos/curso/prompts';
+import { HUECOS_POR_MODULO } from '@/lib/productos/curso/datos-negocio';
+import { BloquePrompt } from './DatosNegocio';
 
 // ─── Tipos y constantes ───────────────────────────────────────────────────
 
@@ -241,25 +245,42 @@ export function BloqueCopiar({ titulo, texto, nota, className = 'mt-6' }: { titu
 /**
  * «Prompt para tu IA» (12-nov-2026): los prompts del curso dentro de cada lección, con botón copiar.
  * `leccion` = «m1-l1» (módulo 1, lección 1); los textos viven en lib/productos/curso/prompts.ts.
+ * 13-nov-2026: el módulo 7 trae su propio aviso (AVISO_PROMPTS.m7: probado en Claude, no «la versión gratis sirve») y cada
+ * prompt puede decir dónde va (PromptCurso.nota).
  */
 export function PromptsIA({ leccion, className = 'mt-8' }: { leccion: string; className?: string }) {
   const ids = PROMPTS_POR_LECCION[leccion] ?? [];
   if (!ids.length) return null;
+  const aviso = AVISO_PROMPTS[leccion.split('-')[0]];
+  // 13-nov-2026: si el módulo tiene mapa de huecos (hoy solo el 7), los prompts salen rellenados con «Los datos de tu negocio».
+  const huecos = HUECOS_POR_MODULO[leccion.split('-')[0]];
   return (
     <section aria-label="Prompt para tu IA" className={className}>
       <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#5fb2dd]">Prompt para tu IA</p>
       <p className="mt-2 text-sm text-slate-300">
-        Cópialo en ChatGPT o Claude (la versión gratis sirve) y cambia lo que está entre [corchetes] por los datos de tu negocio. Lo que te devuelva es un borrador: léelo y corrígelo antes de usarlo.
+        {aviso ?? 'Cópialo en ChatGPT o Claude (la versión gratis sirve) y cambia lo que está entre [corchetes] por los datos de tu negocio. Lo que te devuelva es un borrador: léelo y corrígelo antes de usarlo.'}
       </p>
       {ids.map((id) => {
         const pr = PROMPTS_CURSO[id];
+        if (pr && huecos) {
+          return (
+            <BloquePrompt
+              key={id}
+              titulo={`Prompt ${pr.id} · ${pr.titulo}`}
+              texto={pr.texto}
+              huecos={huecos}
+              className="mt-3"
+              nota={pr.nota ?? 'No pegues datos sensibles (RUT, claves, cuentas bancarias). Si no te sirve, escribe «hazlo más corto» o «hazlo más simple».'}
+            />
+          );
+        }
         return pr ? (
           <BloqueCopiar
             key={id}
             titulo={`Prompt ${pr.id} · ${pr.titulo}`}
             texto={pr.texto}
             className="mt-3"
-            nota="No pegues datos sensibles (RUT, claves, cuentas bancarias). Si no te sirve, escribe «hazlo más corto» o «hazlo más simple»."
+            nota={pr.nota ?? 'No pegues datos sensibles (RUT, claves, cuentas bancarias). Si no te sirve, escribe «hazlo más corto» o «hazlo más simple».'}
           />
         ) : null;
       })}
@@ -576,7 +597,8 @@ export function NavModulos({ actual, className = '' }: { actual: number; classNa
   return (
     <nav aria-label="Módulos del curso" className={`flex flex-wrap items-center gap-1.5 ${className}`}>
       <span className="mr-1 font-mono text-[10px] uppercase tracking-[0.18em] text-slate-500">Módulos</span>
-      {MODULOS.map((m) => (
+      {/* 15-nov-2026: orden recomendado (0, 7, 1 … 6), con el número de siempre. */}
+      {MODULOS_EN_ORDEN.map((m) => (
         <Link
           key={m.numero}
           href={rutaModulo(m.numero)}
@@ -593,11 +615,17 @@ export function NavModulos({ actual, className = '' }: { actual: number; classNa
   );
 }
 
+/** Módulo anterior y siguiente en el orden recomendado (ORDEN_RECOMENDADO: 0 → 7 → 1 → … → 6), no por número. Los números visibles no cambian (plan B del temario, 15-nov-2026). */
+function vecinos(actual: number) {
+  const i = (ORDEN_RECOMENDADO as readonly number[]).indexOf(actual);
+  return { anterior: i > 0 ? MODULOS_EN_ORDEN[i - 1] : undefined, siguiente: i >= 0 ? MODULOS_EN_ORDEN[i + 1] : undefined };
+}
+
 /** Pie con los enlaces al módulo anterior y al siguiente. */
 export function PieModulos({ actual }: { actual: number }) {
-  const anterior = MODULOS.find((m) => m.numero === actual - 1);
-  const siguiente = MODULOS.find((m) => m.numero === actual + 1);
+  const { anterior, siguiente } = vecinos(actual);
   return (
+    <>
     <div className="mt-10 flex flex-col-reverse gap-3 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
       {anterior ? (
         <Link href={rutaModulo(anterior.numero)} className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/15 px-5 text-center text-sm text-slate-300 hover:border-white/30">
@@ -612,6 +640,15 @@ export function PieModulos({ actual }: { actual: number }) {
         </Link>
       ) : null}
     </div>
+    {/* Pack (13-nov-2026): los módulos 1–7 son solo de compradores; desde aquí, sus bonos (planilla lista y Guía). */}
+    {actual >= 1 ? (
+      <p className="mt-4 text-center text-sm sm:text-right">
+        <Link href="/curso/bonos" className="inline-flex min-h-[44px] items-center text-[#5fb2dd] underline underline-offset-2 hover:text-white">
+          Tus bonos: la planilla lista y la Guía
+        </Link>
+      </p>
+    ) : null}
+    </>
   );
 }
 
@@ -747,9 +784,9 @@ export function CierreModulo({
         <>
           <Subtitulo>4 · Tu planilla: {hoja}</Subtitulo>
           <p className="mt-2 text-slate-300">
-            Lo de esta semana vive en tu planilla del sistema, la misma que abriste en el módulo 0. Si todavía no la tienes, o te falta una hoja, descárgala aquí y copia la hoja que necesitas.
+            Lo de esta semana vive en tu planilla del sistema, la del módulo 0. Aquí llenas: {hoja}.
           </p>
-          <DescargaPlantilla className="mt-4" titulo="La planilla de tu sistema" />
+          <SigueConTuPlanilla className="mt-3" />
         </>
       ) : null}
       <PieModulos actual={numero} />
@@ -805,6 +842,7 @@ export function ModuloCurso({
   textoIrCierre?: string;
 }) {
   const modulo = MODULOS.find((m) => m.numero === numero)!;
+  const anteriorEnOrden = vecinos(numero).anterior?.numero ?? 0;
   const montado = useMontado();
   const [checks, setChecks] = usePersistido(claveModulo(numero, 'checklist'), CHECKS_VACIOS);
   const [paginaGuardada, setPaginaGuardada] = usePersistido(claveModulo(numero, 'pagina'), PAGINA_INICIAL);
@@ -849,11 +887,11 @@ export function ModuloCurso({
       <div className="mod-no-print sticky top-0 z-20 border-b border-white/10 bg-[#0f172a]/95 backdrop-blur">
         <div className="mx-auto flex max-w-3xl items-center gap-2 px-4 py-3 sm:gap-3 sm:px-6">
           <Link
-            href={rutaModulo(numero - 1)}
-            aria-label={`Volver al módulo ${numero - 1}`}
+            href={rutaModulo(anteriorEnOrden)}
+            aria-label={`Volver al módulo ${anteriorEnOrden}`}
             className="-ml-2 inline-flex min-h-[32px] shrink-0 items-center gap-1 rounded-full px-2 text-sm text-slate-400 hover:text-white"
           >
-            <ArrowLeft className="h-4 w-4" aria-hidden /> <span className="font-mono text-xs">M{numero - 1}</span>
+            <ArrowLeft className="h-4 w-4" aria-hidden /> <span className="font-mono text-xs">M{anteriorEnOrden}</span>
           </Link>
           <nav aria-label="Lecciones" className="flex min-w-0 flex-1 items-center justify-center gap-1 sm:gap-1.5">
             {lecciones.map((l, i) => {

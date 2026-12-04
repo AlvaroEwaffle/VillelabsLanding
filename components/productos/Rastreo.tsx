@@ -9,7 +9,8 @@ import { usePathname } from 'next/navigation';
 import { eventosActivos, registrarEvento, registrarLectura } from '@/lib/productos/eventos';
 import { capturarUtm } from '@/lib/productos/utm';
 
-const IGNORAR = /^\/reels(\/|$)/;
+// 18-nov-2026: /lista es una puerta al grupo del taller, no una visita: mide su propio clic («🧭 lista · src=…», app/lista).
+const IGNORAR = /^\/(reels|lista)(\/|$)/;
 const HITOS = [25, 50, 75, 100];
 
 // GA4 vía GTM-M7MHWVJ8: los eventos quedan en el dataLayer y GTM decide qué hacer con ellos.
@@ -37,7 +38,11 @@ export default function Rastreo() {
     if (primera.current) {
       primera.current = false;
       const q = new URLSearchParams(location.search);
-      const utm = [q.get('utm_source'), q.get('utm_campaign')].filter(Boolean).join(' / ');
+      const base = [q.get('utm_source'), q.get('utm_campaign')].filter(Boolean).join(' / ');
+      // 14-nov-2026 (EXP-16): el anuncio va entre paréntesis, «meta / curso-nov26 (anuncio v17-m0-hero)», sin « · » para no
+      // correr los campos del mensaje que leen los scripts (dispositivo y lugar). real.mjs lo separa por anuncio.
+      const anuncio = (q.get('utm_content') || '').replace(/[()·]/g, '').trim().slice(0, 40);
+      const utm = base && anuncio ? `${base} (anuncio ${anuncio})` : base;
       registrarEvento('visita', { ref: document.referrer, utm: utm || (q.get('gclid') ? 'Google Ads' : '') });
     } else {
       registrarEvento('pagina');

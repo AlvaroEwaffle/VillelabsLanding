@@ -171,7 +171,7 @@ export const onRequestPost = async ({ request, env }: Ctx): Promise<Response> =>
   let texto = '';
   switch (tipo) {
     case 'visita':
-      texto = `👀 *Nueva visita* a \`${ruta}\` · desde ${fuente(limpio(d.ref, 200), limpio(d.utm, 60))} · ${disp} · ${lugar}`;
+      texto = `👀 *Nueva visita* a \`${ruta}\` · desde ${fuente(limpio(d.ref, 200), limpio(d.utm, 120))} · ${disp} · ${lugar}`;
       break;
     case 'pagina':
       texto = `→ pasó a \`${ruta}\``;
@@ -206,8 +206,12 @@ export const onRequestPost = async ({ request, env }: Ctx): Promise<Response> =>
     }
     case 'lead': {
       const det = (d.datos && typeof d.datos === 'object' ? d.datos : {}) as Record<string, unknown>;
+      // 3-dic-2026 (auditoría del Funnel v1.1): en los registros lm-* y live-* caben 12 datos en vez de 6. Con 6, los propios
+      // (origen, src, canal, hilo, k) dejaban fuera utm_campaign y utm_content, y este aviso es la única huella de quien ya
+      // estaba en la cuenta (Fidelidapp responde 400 y no guarda las etiquetas). El resto de los productos sigue con 6.
+      const tope = /^(lm|live)-/.test(limpio(d.detalle, 30)) ? 12 : 6;
       const partes = Object.entries(det)
-        .slice(0, 6)
+        .slice(0, tope)
         .map(([k, v]) => `${limpio(k, 20)}: ${limpio(v, 60)}`)
         .filter((s) => !s.endsWith(': '));
       texto = `🎯 *Nuevo registro* en ${limpio(d.detalle, 30)} · ${limpio(d.nombre, 60)} · ${limpio(d.correo, 80)}${partes.length ? ` · ${partes.join(' · ')}` : ''}`;
@@ -244,6 +248,7 @@ export const onRequestPost = async ({ request, env }: Ctx): Promise<Response> =>
         utm_source: limpio(utm.utm_source, 80),
         utm_medium: limpio(utm.utm_medium, 80),
         utm_campaign: limpio(utm.utm_campaign, 80),
+        utm_content: limpio(utm.utm_content, 80),
         sid,
         fecha: new Date().toISOString(),
       },

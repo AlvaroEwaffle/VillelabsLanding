@@ -5,12 +5,12 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, Calendar } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { useTranslation } from '@/lib/i18n';
-import { DISCOVERY_CALL_URL } from '@/lib/scheduling';
 
 /*
  * Popup de salida (3-nov-2026). Antes ofrecía un «Checklist de Diagnóstico Digital» que no existía:
  * el email no se guardaba ni llegaba a nadie. Ahora invita a la reunión de descubrimiento.
- * El clic al enlace de agenda emite booking_click (ConversionClickTracker) con ubicación exit_popup.
+ * 24-nov-2026 (Álvaro: «debería llevar a una página interna»): el botón ya no sale a Capu; va a /agendar?ref=popup,
+ * que tiene el agendador embebido. El clic emite cta_click «agendar» (ConversionClickTracker) con ubicación exit_popup.
  */
 const SESSION_KEY = 'villelabs_exit_popup_shown';
 // 10-nov (Álvaro: «aparece demasiado rápido, a los 2 segundos»): el popup de salida no puede abrirse antes
@@ -28,7 +28,7 @@ export default function ExitIntentPopup() {
   const pathname = usePathname();
   const mountedAt = useRef<number>(Date.now());
   // Sin popup en la asesoría ni en los productos digitales (esqueleto, workshop, curso): ya tienen su propia oferta.
-  const isSuppressedRoute = ['/asesoria', '/esqueleto', '/workshop', '/curso', '/reels', '/cotizador'].includes(pathname);
+  const isSuppressedRoute = ['/asesoria', '/esqueleto', '/workshop', '/curso', '/reels', '/cotizador', '/agendar'].includes(pathname);
 
   const alreadyShown = useCallback(() => {
     try {
@@ -222,9 +222,7 @@ export default function ExitIntentPopup() {
 
                 <a
                   ref={ctaRef}
-                  href={DISCOVERY_CALL_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="/agendar?ref=popup"
                   data-track-location="exit_popup"
                   onClick={closePopup}
                   className="flex w-full items-center justify-center gap-2 bg-rosa hover:bg-[#ff5c9f] text-white px-6 py-3 rounded-xl font-semibold text-sm transition-all duration-200 border border-rosa/30 hover:border-rosa/50"

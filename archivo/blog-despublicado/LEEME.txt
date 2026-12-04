@@ -1,0 +1,3 @@
+20-nov-2026: páginas de las 14 notas viejas del blog que Álvaro despublicó. Están fuera de app/, así que Next no genera su página.
+El texto de cada nota sigue en lib/blog-posts.ts (NOTAS_DESPUBLICADAS). Para republicar una: sacarla de ese conjunto,
+mover su carpeta de vuelta a app/(main)/blog/<slug>/ y borrar sus 2 líneas en public/_redirects.

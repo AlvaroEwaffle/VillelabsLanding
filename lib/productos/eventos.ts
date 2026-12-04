@@ -4,8 +4,8 @@
 // Solo corre en villelab.com y sus previews: en localhost no se envía nada (como GTM).
 // Nunca lanza ni bloquea la página: si falla, se pierde ese evento y listo.
 
-import { EXP13 } from './curso/exp13';
-import { EXP14 } from './esqueleto/exp14';
+import { EXP21 } from './curso/exp21';
+import { EXP22 } from './esqueleto/exp22';
 import { EXP12 } from './guia/exp12';
 
 // «paso»: avance dentro de una herramienta (12-nov-2026, /cotizador: eligió trabajo, llegó al resultado, tocó agendar).
@@ -17,11 +17,15 @@ type Tipo = 'visita' | 'pagina' | 'clic' | 'video' | 'lead' | 'scroll' | 'tiempo
  */
 export function experimento(): { exp?: string; variante?: string } {
   if (typeof window === 'undefined') return {};
-  // 12-nov-2026 17:00: EXP-13 /curso · EXP-14 /esqueleto (dos variantes, 2-4 días) · EXP-12 /guia (versión única en curso).
+  // 12-nov-2026 17:00: EXP-14 /esqueleto (dos variantes, 2-4 días) · EXP-12 /guia (versión única en curso).
+  // 13-nov-2026: EXP-15 /curso «promesa automatizar» reemplaza a EXP-13 (cerrada: ganó B sin potencia).
   // Primero el de la página actual.
-  const todos = [EXP13, EXP14, EXP12];
+  // 14-nov-2026: EXP-16 /curso «lección 1 antes del correo» reemplaza a EXP-15 (cerrada sin conclusión; queda B fija para
+  // todos, sin script ni marca en los eventos, para que no compartan ?v= ni la etiqueta).
+  // 18-nov-2026 17:00: EXP-21 /curso reemplaza a EXP-16 (ganó B) y EXP-22 /esqueleto reemplaza a EXP-19 (sobre vl_exp14; queda A).
+  const todos = [EXP21, EXP22, EXP12];
   const p = location.pathname;
-  const actual = /^\/esqueleto(\/|$)/.test(p) ? EXP14 : /^\/guia(\/|$)/.test(p) ? EXP12 : EXP13;
+  const actual = /^\/esqueleto(\/|$)/.test(p) ? EXP22 : /^\/guia(\/|$)/.test(p) ? EXP12 : EXP21;
   const propio = [actual, ...todos.filter((e) => e !== actual)];
   for (const e of propio) {
     const v = e.variante();
@@ -41,6 +45,10 @@ const MAX_EVENTOS = 40;
 // Scroll y tiempo llevan su propio cupo, para no comerse el de clics/páginas/registros.
 const CLAVE_N_LECTURA = 'vl_eventos_lectura';
 const MAX_LECTURA = 50;
+// 14-nov-2026: los avances dentro de una herramienta («paso», p. ej. cada pantalla del esqueleto) también llevan su propio
+// cupo. Un esqueleto completo suma ~15 avances y ~30 clics: con un solo cupo de 40 se perdía el final del recorrido.
+const CLAVE_N_PASO = 'vl_eventos_paso';
+const MAX_PASO = 25;
 
 let cadena: Promise<unknown> = Promise.resolve();
 
@@ -85,9 +93,13 @@ export function sid(): string {
 /** Registra un evento. Los eventos de una visita salen en orden para que todos caigan en el mismo hilo. */
 export function registrarEvento(tipo: Tipo, extra: Record<string, unknown> = {}): void {
   if (!eventosActivos()) return;
-  const n = Number(leer(CLAVE_N) ?? '0');
-  if (n >= MAX_EVENTOS) return;
-  escribir(CLAVE_N, String(n + 1));
+  // El registro («lead») no pasa por ningún cupo: es el aviso que más importa y suele llegar al final de la visita.
+  if (tipo !== 'lead') {
+    const clave = tipo === 'paso' ? CLAVE_N_PASO : CLAVE_N;
+    const n = Number(leer(clave) ?? '0');
+    if (n >= (tipo === 'paso' ? MAX_PASO : MAX_EVENTOS)) return;
+    escribir(clave, String(n + 1));
+  }
 
   cadena = cadena
     .then(async () => {

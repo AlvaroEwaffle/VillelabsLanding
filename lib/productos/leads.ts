@@ -23,7 +23,28 @@ const CLAVE_COLA = 'villelab_leads_pendientes';
 /** «curso-lead»: dejó el correo en /curso sin comprar y partió por el esqueleto gratis (9-nov-2026). */
 /** «curso-modulo0»: dejó el correo en /curso para ver el módulo 0 gratis (11-nov-2026). */
 /** «cotizador-agentes»: pidió que le manden su cotización de agentes desde /cotizador (borrador 12-nov-2026). */
-export type ProductoLead = 'esqueleto' | 'workshop' | 'guia-1' | 'curso' | 'curso-lead' | 'curso-modulo0' | 'cotizador-agentes';
+/** «lista-taller»: pidió en /lista que le avisen por correo cuando abran las inscripciones del taller del 2-dic (19-nov-2026). */
+/** «blog-novedades»: dejó nombre y correo al final de una nota del blog para recibir novedades y el detalle del taller (21-nov-2026). */
+/** «diagnostico»: dejó correo y/o WhatsApp (nombre opcional) bajo el resultado de /diagnostic (24-nov-2026; desde el 25-nov, después del resultado). */
+/** «curso-correo»: se suscribió en /curso-por-correo al curso «5 días para armar tu primer asistente» (borrador 30-nov-2026). */
+export type ProductoLead =
+  | 'esqueleto'
+  | 'workshop'
+  | 'guia-1'
+  | 'curso'
+  | 'curso-lead'
+  | 'curso-modulo0'
+  | 'cotizador-agentes'
+  | 'lista-taller'
+  | 'blog-novedades'
+  | 'diagnostico'
+  | 'curso-correo'
+  /** Funnel v1.1 (3-dic-2026), prueba A/B del lead magnet: «lm-taller» pidió el taller grabado en /taller (armatuagente.cl/taller). */
+  | 'lm-taller'
+  /** «lm-armatuagente»: dejó el correo en armatuagente.cl/prospeccion para que le mande su asistente (y el curso por correo). */
+  | 'lm-armatuagente'
+  /** «live-16dic»: se inscribió en /live (armatuagente.cl/live) al live del miércoles 16-dic-2026, 17:00 de Chile (3-dic-2026). */
+  | 'live-16dic';
 
 export interface DatosLead {
   nombre: string;
@@ -32,6 +53,12 @@ export interface DatosLead {
   producto: ProductoLead;
   /** Detalles extra que quedan como etiquetas «clave:valor» (rubro, cargo, etc.). */
   detalles?: Record<string, string | undefined>;
+  /**
+   * En el aviso de Slack caben 6 datos (12 en los productos lm-* y live-*: functions/api/evento.ts). Con true van primero los
+   * `detalles` propios y después los UTM; sin esto (todos los demás productos) el orden sigue siendo UTM primero. Las etiquetas
+   * de Fidelidapp no cambian.
+   */
+  avisoDetallesPrimero?: boolean;
 }
 
 type Pendiente = { cuerpo: Record<string, string>; intentos: number; fecha: string };
@@ -95,14 +122,26 @@ function guardarCola(cola: Pendiente[]) {
 
 /** Registra un lead en Fidelidapp. Nunca lanza: si falla, lo deja en la cola local para reintentar. */
 export async function registrarLead(datos: DatosLead): Promise<boolean> {
-  if (typeof window === 'undefined' || !datos.correo?.trim()) return false;
+  if (typeof window === 'undefined') return false;
+  // 25-nov-2026 (/diagnostic): se puede dejar solo el WhatsApp. /api/landing/register exige correo, así que sin correo
+  // el contacto no entra a Fidelidapp, pero sí sale el aviso a Slack (con el número) y el Lead de Meta.
+  const soloWhatsapp = !datos.correo?.trim() && Boolean((datos.whatsapp ?? '').replace(/[^\d]/g, ''));
+  if (!datos.correo?.trim() && !soloWhatsapp) return false;
   // Los UTM de la visita (lib/productos/utm.ts) viajan en los detalles de todo lead, para atribuir por canal.
-  datos = { ...datos, detalles: { ...leerUtm(), ...datos.detalles } };
+  const propios = datos.detalles ?? {};
+  const utm = leerUtm();
+  datos = { ...datos, detalles: datos.avisoDetallesPrimero ? { ...propios, ...utm } : { ...utm, ...propios } };
   const cuerpo = armarCuerpo(datos);
   // Aviso al Slack de Villelabs (en el hilo de la visita), salga o no el registro en Fidelidapp.
-  registrarEvento('lead', { detalle: datos.producto, nombre: datos.nombre, correo: datos.correo, datos: datos.detalles ?? {} });
+  registrarEvento('lead', {
+    detalle: datos.producto,
+    nombre: datos.nombre,
+    correo: soloWhatsapp ? `WhatsApp ${(datos.whatsapp ?? '').replace(/[^\d+]/g, '')}` : datos.correo,
+    datos: datos.detalles ?? {},
+  });
   // Con utm_source=qa o navegador automatizado, eventoPixel no manda el Lead a Meta (lib/productos/pixel.ts).
   eventoPixel('Lead', { content_name: datos.producto });
+  if (soloWhatsapp) return true;
   const ok = await enviar(cuerpo);
   if (!ok) guardarCola([...leerCola(), { cuerpo, intentos: 1, fecha: new Date().toISOString() }]);
   // Si la red respondió, aprovecha de despachar lo que haya quedado pendiente de antes.

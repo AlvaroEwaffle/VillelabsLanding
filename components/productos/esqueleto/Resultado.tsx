@@ -2,13 +2,15 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, CalendarDays, Check, Copy, Download, ExternalLink, LayoutDashboard, Pencil, PlayCircle } from 'lucide-react';
+import { ArrowRight, CalendarDays, Check, Copy, Download, ExternalLink, LayoutDashboard, Pencil } from 'lucide-react';
 import { PASOS, PREGUNTAS_TRAMPA, TEXTOS, type Esqueleto } from '@/lib/productos/esqueleto/datos';
 import { completitud, generarEsqueleto, textoDescarga, type Semaforo } from '@/lib/productos/esqueleto/estructura';
 import { LINKS } from '@/lib/productos/links';
 import { CURSO, textoPrecio } from '@/lib/productos/curso/curso';
+import { PRECIO_GUIA } from '@/lib/productos/guia/venta';
 import SiguientePaso from '../SiguientePaso';
 import { botonPrimario, botonSecundario } from './ui';
+import FranjaTaller from './FranjaTaller';
 
 function empujar(event: string) {
   if (typeof window === 'undefined') return;
@@ -151,9 +153,10 @@ export default function Resultado({
         <h3 id="esqueleto-titulo" className="font-serif text-2xl text-white">
           El esqueleto de tu asistente
         </h3>
+        {/* 15-nov-2026 (corrección de verdad): sale «Antes de conectarlo a tu WhatsApp,» del texto de abajo. */}
         <p className="mt-2 text-sm text-slate-400">
-          Es lo que tu asistente tiene que saber, escrito con tus datos: qué responde, qué nunca promete y cuándo te avisa. Antes de
-          conectarlo a tu WhatsApp, pruébalo gratis en Claude o ChatGPT: son chats parecidos a WhatsApp donde pegas este texto y le
+          Es lo que tu asistente tiene que saber, escrito con tus datos: qué responde, qué nunca promete y cuándo te avisa. Pruébalo
+          gratis en Claude o ChatGPT: son chats parecidos a WhatsApp donde pegas este texto y le
           escribes como si fueras un cliente.
         </p>
         <pre className="mt-4 max-h-[420px] overflow-auto whitespace-pre-wrap break-words rounded-2xl border border-white/10 bg-black/40 p-4 font-mono text-[13px] leading-relaxed text-slate-200 sm:p-5">
@@ -231,7 +234,8 @@ export default function Resultado({
           ¿Lo quieres funcionando en tu WhatsApp?
         </h3>
         <p className="mt-2 text-base text-slate-200">
-          Este texto es lo que tu asistente necesita saber. Para que conteste solo en tu WhatsApp hay que conectarlo, y eso lo hace
+          {/* 18-nov-2026 (revisor, común a A y B de EXP-19): antes «Para que conteste solo en tu WhatsApp hay que conectarlo, y eso lo hace». */}
+          Este texto es lo que tu asistente necesita saber. Para que responda en tu WhatsApp con este texto, eso lo hace
           Fidelidapp: le cargas este mismo texto y responde por ti en tu número, desde $40.000 + IVA al mes. En 30 minutos lo
           dejamos conectado contigo y vemos si te conviene.
         </p>
@@ -243,7 +247,7 @@ export default function Resultado({
             onClick={() => empujar('esqueleto_click_agendar')}
             className={botonPrimario}
           >
-            <CalendarDays className="h-4 w-4" /> Conectarlo a mi WhatsApp (30 min)
+            <CalendarDays className="h-4 w-4" /> Verlo en mi WhatsApp (30 min)
           </a>
           <a
             href={LINKS.fidelidappWhatsapp}
@@ -254,9 +258,6 @@ export default function Resultado({
           >
             <ExternalLink className="h-4 w-4" /> Ver Fidelidapp
           </a>
-          <a href={LINKS.workshopGrabacion} onClick={() => empujar('esqueleto_click_grabacion')} className={botonSecundario}>
-            <PlayCircle className="h-4 w-4" /> Ver la grabación gratis
-          </a>
         </div>
       </section>
 
@@ -265,18 +266,21 @@ export default function Resultado({
         logro="Ya armaste el esqueleto de tu asistente"
         pago={{
           titulo: TEXTOS.cierreTitulo,
-          descripcion: `${TEXTOS.cierreGuia} $14.990, pago único, con garantía de 7 días.`,
+          // 18-nov-2026: el precio sale de PRECIO_GUIA (USD 17; antes «$14.990» escrito a mano).
+          descripcion: `${TEXTOS.cierreGuia} ${PRECIO_GUIA.texto}, pago único, con garantía de ${PRECIO_GUIA.garantiaDias} días.`,
           href: LINKS.guiaVenta,
           cta: 'Ver la guía',
           evento: 'esqueleto_click_guia',
         }}
         gratis={[
+          // 18-nov-2026 (revisor): sale «próximo workshop · 45 minutos, gratis» (/workshop ahora lleva al grupo del taller pagado).
+          // La grabación queda solo aquí: se quitó el botón «Ver la grabación gratis» del puente para no repetirla.
           {
-            titulo: 'Trabájalo en vivo en el próximo workshop',
-            descripcion: 'Trae tu esqueleto y lo revisamos juntos. 45 minutos, gratis.',
-            href: LINKS.workshop,
-            cta: 'Inscribirme',
-            evento: 'esqueleto_click_workshop',
+            titulo: 'Mira la grabación del último workshop',
+            descripcion: 'Que ningún cliente se te quede sin respuesta, paso a paso.',
+            href: LINKS.workshopGrabacion,
+            cta: 'Ver la grabación',
+            evento: 'esqueleto_click_grabacion',
           },
         ]}
       />
@@ -297,6 +301,9 @@ export default function Resultado({
           Ver el curso <ArrowRight className="h-4 w-4" aria-hidden />
         </Link>
       </section>
+
+      {/* 18-nov-2026: taller en vivo del 2-dic, al final del resultado (detrás de TALLER.franjaEsqueleto). */}
+      <FranjaTaller lugar="fin" />
     </div>
   );
 }

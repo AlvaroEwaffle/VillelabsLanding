@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { AUTOR, JsonLd, ORGANIZACION, SITE_URL, videoObject } from '@/lib/productos/seo';
 import EsqueletoApp from '@/components/productos/esqueleto/EsqueletoApp';
 import { fraunces } from '@/lib/productos/fuente';
-import { EXP14 } from '@/lib/productos/esqueleto/exp14';
+import { EXP22 } from '@/lib/productos/esqueleto/exp22';
 
 
 /*
@@ -10,6 +10,9 @@ import { EXP14 } from '@/lib/productos/esqueleto/exp14';
  * Ex /ficha (rehecho el 7-nov-2026 con el feedback de Álvaro). Base: VPM/Villelabs/productos-digitales/contenido-primeros-productos.html.
  * Eventos dataLayer: esqueleto_inicio, esqueleto_paso, esqueleto_completo, esqueleto_click_guia, exp14_variante.
  * EXP-14 (12-nov-2026, 17:00): dos variantes A/B, correo en la primera pantalla (lib/productos/esqueleto/exp14.ts) y correo a medias (lib/productos/esqueleto/parcial.ts).
+ * EXP-14 cerrada 16-nov-2026 17:00: ganó A (correo al final). EXP-19 (16-nov): misma mecánica vl_exp14; B = titular que sigue al
+ * anuncio X14, solo para utm_content=x14-esqueleto. EXP-19 cerrada 18-nov-2026 17:00: queda A (el titular X14 sale del código).
+ * EXP-22 (18-nov): clave nueva vl_exp22 (lib/productos/esqueleto/exp22.ts).
  */
 export const metadata: Metadata = {
   title: { absolute: 'Esqueleto de tu asistente de WhatsApp, gratis' },
@@ -21,11 +24,11 @@ export const metadata: Metadata = {
     locale: 'es_CL',
     siteName: 'Villelab',
     title: 'Te regalo el esqueleto de tu asistente de WhatsApp',
-    description: '4 pasos, 15 minutos y gratis: la base para que tu WhatsApp responda las preguntas de siempre sin inventar nada.',
+    description: 'Gratis, en 4 pasos y 15 minutos: deja escrito qué responde tu asistente, qué nunca promete y cuándo te pasa la conversación.',
     url: `${SITE_URL}/esqueleto`,
     images: [{ url: `${SITE_URL}/og/esqueleto.jpg`, width: 1200, height: 630, alt: 'Te regalo el esqueleto de tu asistente de WhatsApp' }],
   },
-  twitter: { card: 'summary_large_image', title: 'Te regalo el esqueleto de tu asistente de WhatsApp', description: '4 pasos, 15 minutos y gratis: la base para que tu WhatsApp responda las preguntas de siempre sin inventar nada.', images: [`${SITE_URL}/og/esqueleto.jpg`] },
+  twitter: { card: 'summary_large_image', title: 'Te regalo el esqueleto de tu asistente de WhatsApp', description: 'Gratis, en 4 pasos y 15 minutos: deja escrito qué responde tu asistente, qué nunca promete y cuándo te pasa la conversación.', images: [`${SITE_URL}/og/esqueleto.jpg`] },
 };
 
 const JSON_LD = [
@@ -55,8 +58,11 @@ const JSON_LD = [
 export default function EsqueletoPage() {
   return (
     <div className={fraunces.variable}>
-      {/* EXP-09: elige la variante del hero antes de pintarlo (constante propia del repo, sin datos de usuarios). */}
-      <script dangerouslySetInnerHTML={{ __html: EXP14.script }} />
+      {/* EXP-22 (18-nov-2026): elige la variante antes de pintar (constante propia del repo, sin datos de usuarios). */}
+      <script dangerouslySetInnerHTML={{ __html: EXP22.script }} />
+      {/* 13-nov-2026 (velocidad): el póster del video es el elemento más grande del primer pantallazo (LCP) en celular. Con el CSS
+          en línea el <video> queda más abajo en el HTML, así que el póster se pide desde el <head> con prioridad alta (React lo sube). */}
+      <link rel="preload" as="image" href="/videos/v02-esqueleto-bienvenida.webp" fetchPriority="high" />
       <JsonLd data={JSON_LD} />
       <EsqueletoApp />
     </div>

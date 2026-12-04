@@ -741,26 +741,38 @@ export const en: TranslationDictionary = {
       talkOnWhatsApp: 'Talk on WhatsApp',
       retakeDiagnostic: 'Retake diagnostic',
       resultIntro: 'We analyzed your answers and these are the solutions that would have the most impact on your business.',
+      otherServicesHeading: 'Other services that could help you later on',
+      otherServicesLink: 'Learn more',
       categories: {
         ai_agents: {
-          title: 'AI Agents & Automation',
-          description: 'Automate repetitive tasks and improve client communication with AI agents that work 24/7 for you.',
+          title: 'AI Assistants & Automation',
+          description: 'Automate repetitive tasks and improve client communication with AI assistants that follow your rules.',
+          resumen: 'Automate the tasks you repeat every day.',
+          href: '/agentes',
         },
         custom_software: {
           title: 'Custom Software',
           description: 'Replace spreadsheets and manual processes with a system designed for your business. Centralize information and give your team real tools.',
+          resumen: 'A system built for your business instead of spreadsheets.',
+          href: '/work',
         },
         loyalty_program: {
           title: 'Loyalty Program',
           description: 'Retain your current clients with a rewards and communication system that keeps them coming back. It costs 5x less to retain than to acquire.',
+          resumen: 'Keep your clients coming back.',
+          href: '/products/fidelidapp',
         },
         website: {
           title: 'Website that Converts',
           description: 'Having an online presence is not enough. You need a site designed to generate results: capture leads, showcase your value proposition, and convert visitors into clients.',
+          resumen: 'A site that explains what you do and brings in contacts.',
+          href: '/work',
         },
         consulting: {
           title: 'Strategic Consulting',
           description: 'We help you define a clear technology roadmap. We evaluate your operations, identify opportunities, and design a realistic implementation plan.',
+          resumen: 'A clear plan for where to start.',
+          href: '/consulting',
         },
       },
       questions: [

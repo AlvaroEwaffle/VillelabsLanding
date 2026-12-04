@@ -37,6 +37,11 @@ export default function ConversionClickTracker() {
       if (anchor.origin === window.location.origin && anchor.pathname.replace(/\/$/, '') === '/diagnostic') {
         trackCTAClick('agenda_diagnostico', location);
       }
+
+      // 24-nov-2026: /agendar es el agendador de Capu embebido; los enlaces internos que llevan ahí se miden como CTA.
+      if (anchor.origin === window.location.origin && anchor.pathname.replace(/\/$/, '') === '/agendar') {
+        trackCTAClick('agendar', location);
+      }
     };
 
     document.addEventListener('click', handleClick, { capture: true });

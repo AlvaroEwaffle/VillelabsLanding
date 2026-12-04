@@ -12,6 +12,7 @@ import {
 import type { BlogPost } from '@/lib/blog-posts';
 import { blogPosts } from '@/lib/blog-posts';
 import { useTranslation, getWhatsAppUrl } from '@/lib/i18n';
+import NovedadesPorCorreo from '@/components/blog/NovedadesPorCorreo';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://villelab.com';
 
@@ -39,22 +40,33 @@ interface BlogPostPageProps {
 
 export default function BlogPostPage({ post }: BlogPostPageProps) {
   const { t, language } = useTranslation();
+  // 20-nov-2026: tras despublicar las 14 notas viejas, bajo cualquier nota salen las otras notas publicadas (hoy 5, todas de la marca).
   const relatedPosts = blogPosts.filter((p) => p.slug !== post.slug);
 
   // Split content roughly in half for mid-article CTA
   const contentParts = splitContentAtMidpoint(post.content);
 
+  // Octubre: 26-oct-2026. Marzo: el blog solo dice «Marzo 2026», así que va año-mes (ISO 8601), sin inventar el día.
+  // 20-nov-2026: las notas con `isoDate` traen su día exacto.
+  const fecha = post.isoDate ?? (post.date.startsWith('Octubre') ? '2026-10-26' : '2026-03');
   const articleSchema = {
     '@context': 'https://schema.org',
-    '@type': 'Article',
+    // 20-nov-2026 (SEO): las notas con `seo` van como BlogPosting con imagen y url; las demás siguen como Article.
+    '@type': post.seo ? 'BlogPosting' : 'Article',
+    ...(post.seo
+      ? { url: `${SITE_URL}/blog/${post.slug}`, image: `${SITE_URL}${post.seo.image}`, articleSection: post.category }
+      : {}),
     headline: post.title,
     description: post.excerpt,
-    datePublished: '2026-03-01',
-    dateModified: '2026-03-01',
+    // 13-nov-2026 (AI SEO): fecha real (las notas de octubre decían marzo), idioma del artículo y autor enlazado a /sobre-mi.
+    datePublished: fecha,
+    dateModified: post.actualizado ?? fecha,
+    inLanguage: post.language === 'en' ? 'en' : 'es-CL',
     author: {
       '@type': 'Person',
-      name: 'Alvaro Villena',
-      url: SITE_URL,
+      '@id': `${SITE_URL}/#alvaro`,
+      name: 'Álvaro Villena',
+      url: `${SITE_URL}/sobre-mi`,
     },
     publisher: {
       '@type': 'Organization',
@@ -70,6 +82,19 @@ export default function BlogPostPage({ post }: BlogPostPageProps) {
     },
     keywords: post.keywords.join(', '),
   };
+  // 20-nov-2026: solo las notas que traen `faq` (blog de la marca) suman FAQPage; las demás quedan igual.
+  const faqSchema = post.faq?.length
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: post.faq.map((p) => ({
+          '@type': 'Question',
+          name: p.q,
+          acceptedAnswer: { '@type': 'Answer', text: p.a },
+        })),
+      }
+    : null;
+  const cta = post.cta;
 
   return (
     <>
@@ -78,12 +103,16 @@ export default function BlogPostPage({ post }: BlogPostPageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
       />
+      {faqSchema ? (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      ) : null}
 
-      <main className="pt-24 md:pt-32 pb-16 md:pb-24">
+      {/* El <html> dice «es» en todo el sitio (export estático): las notas en inglés declaran su idioma aquí. */}
+      <main lang={post.language === 'en' ? 'en' : 'es'} className="pt-24 md:pt-32 pb-16 md:pb-24">
         {/* Header */}
         <motion.div
           className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8"
-          initial="hidden"
+          initial={false}
           animate="visible"
           variants={containerVariants}
         >
@@ -115,6 +144,9 @@ export default function BlogPostPage({ post }: BlogPostPageProps) {
               <Calendar className="w-3 h-3" />
               {post.date}
             </span>
+            {post.cta ? (
+              <span className="inline-flex items-center gap-1.5 text-white/30 text-xs font-light">Por Álvaro Villena</span>
+            ) : null}
           </motion.div>
 
           {/* Title */}
@@ -143,19 +175,19 @@ export default function BlogPostPage({ post }: BlogPostPageProps) {
         {/* Content - first half */}
         <motion.div
           className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.1 }}
+          initial={false}
+          animate="visible"
           variants={containerVariants}
         >
           <motion.div
             variants={itemVariants}
             className="blog-content"
-            dangerouslySetInnerHTML={{ __html: contentParts[0] }}
+            dangerouslySetInnerHTML={{ __html: cta ? post.content : contentParts[0] }}
           />
         </motion.div>
 
-        {/* Mid-article CTA */}
+        {/* Mid-article CTA (las notas con `cta` propio no lo llevan: un solo llamado) */}
+        {!cta && (
         <motion.div
           className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 my-12"
           initial="hidden"
@@ -174,7 +206,7 @@ export default function BlogPostPage({ post }: BlogPostPageProps) {
               {t.blogPost.needHelpDescription}
             </p>
             <a
-              href={`https://wa.me/56920115198?text=${encodeURIComponent(language === 'es' ? 'Hola, leí tu blog y me gustaría hablar sobre mi sitio web.' : "Hi, I read your blog and I'd like to discuss my website.")}`}
+              href={`https://wa.me/56936642308?text=${encodeURIComponent(language === 'es' ? 'Hola, leí tu blog y me gustaría hablar sobre mi sitio web.' : "Hi, I read your blog and I'd like to discuss my website.")}`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-6 py-2.5 bg-rosa text-white text-sm font-semibold rounded-lg hover:bg-[#ff5c9f] transition-colors"
@@ -184,9 +216,10 @@ export default function BlogPostPage({ post }: BlogPostPageProps) {
             </a>
           </motion.div>
         </motion.div>
+        )}
 
         {/* Content - second half */}
-        {contentParts[1] && (
+        {!cta && contentParts[1] && (
           <motion.div
             className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8"
             initial="hidden"
@@ -202,7 +235,31 @@ export default function BlogPostPage({ post }: BlogPostPageProps) {
           </motion.div>
         )}
 
+        {/* Llamado propio de la nota: nombre + correo (21-nov-2026) */}
+        {cta ? <NovedadesPorCorreo slug={post.slug} cta={cta} /> : null}
+
+        {/* Preguntas frecuentes (solo notas con `faq`) */}
+        {post.faq?.length ? (
+          <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 mt-12" aria-labelledby="faq-nota">
+            <h2 id="faq-nota" className="text-white text-2xl font-light mb-4">
+              Preguntas frecuentes
+            </h2>
+            <div className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
+              {post.faq.map((f) => (
+                <details key={f.q} className="group py-1">
+                  <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-4 py-3 text-base text-white/85 [&::-webkit-details-marker]:hidden">
+                    <span>{f.q}</span>
+                    <span aria-hidden className="text-accent text-xl leading-none transition-transform group-open:rotate-45">+</span>
+                  </summary>
+                  <p className="pb-4 text-white/55 font-light leading-relaxed">{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        ) : null}
+
         {/* End CTA */}
+        {!cta && (
         <motion.div
           className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 mt-16"
           initial="hidden"
@@ -222,7 +279,7 @@ export default function BlogPostPage({ post }: BlogPostPageProps) {
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <a
-                href={`https://wa.me/56920115198?text=${encodeURIComponent(language === 'es' ? 'Hola, me gustaría un diagnóstico digital para mi sitio web.' : "Hi, I'd like a digital diagnostic for my website.")}`}
+                href={`https://wa.me/56936642308?text=${encodeURIComponent(language === 'es' ? 'Hola, me gustaría un diagnóstico digital para mi sitio web.' : "Hi, I'd like a digital diagnostic for my website.")}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-rosa text-white text-sm font-semibold rounded-lg hover:bg-[#ff5c9f] transition-colors"
@@ -239,6 +296,7 @@ export default function BlogPostPage({ post }: BlogPostPageProps) {
             </div>
           </motion.div>
         </motion.div>
+        )}
 
         {/* Related posts */}
         {relatedPosts.length > 0 && (
