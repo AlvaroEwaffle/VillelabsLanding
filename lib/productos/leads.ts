@@ -42,7 +42,9 @@ export type ProductoLead =
   /** Funnel v1.1 (3-dic-2026), prueba A/B del lead magnet: «lm-taller» pidió el taller grabado en /taller (armatuagente.cl/taller). */
   | 'lm-taller'
   /** «lm-armatuagente»: dejó el correo en armatuagente.cl/prospeccion para que le mande su asistente (y el curso por correo). */
-  | 'lm-armatuagente';
+  | 'lm-armatuagente'
+  /** «live-16dic»: se inscribió en /live (armatuagente.cl/live) al live del miércoles 16-dic-2026, 17:00 de Chile (3-dic-2026). */
+  | 'live-16dic';
 
 export interface DatosLead {
   nombre: string;
@@ -52,8 +54,9 @@ export interface DatosLead {
   /** Detalles extra que quedan como etiquetas «clave:valor» (rubro, cargo, etc.). */
   detalles?: Record<string, string | undefined>;
   /**
-   * En el aviso de Slack caben 6 datos (functions/api/evento.ts). Con true van primero los `detalles` propios y después
-   * los UTM; sin esto (todos los demás productos) el orden sigue siendo UTM primero. Las etiquetas de Fidelidapp no cambian.
+   * En el aviso de Slack caben 6 datos (12 en los productos lm-* y live-*: functions/api/evento.ts). Con true van primero los
+   * `detalles` propios y después los UTM; sin esto (todos los demás productos) el orden sigue siendo UTM primero. Las etiquetas
+   * de Fidelidapp no cambian.
    */
   avisoDetallesPrimero?: boolean;
 }

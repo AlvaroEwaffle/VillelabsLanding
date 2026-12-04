@@ -10,14 +10,17 @@ export const metadata: Metadata = {
   alternates: { canonical: '/armatuagente' },
 };
 
-// 3-dic-2026 (Funnel v1.1): armatuagente.cl/taller llega aquí como ?tema=taller (regla de Cloudflare) y se pasa a /taller, la mini
-// landing del taller grabado. Va en línea para que corra antes de pintar la conversación. Las demás rutas no cambian.
-const A_TALLER = `(function(){try{var q=new URLSearchParams(location.search);if(q.get('tema')!=='taller')return;q.delete('tema');location.replace('/taller'+(q.toString()?'?'+q.toString():''));}catch(e){}})();`;
+// 3-dic-2026 (Funnel v1.1): armatuagente.cl/taller y armatuagente.cl/live llegan aquí como ?tema=taller|live (regla de Cloudflare)
+// y se pasan a /taller (mini landing del taller grabado) o a /live (inscripción al live del 16-dic). Va en línea para que corra
+// antes de pintar la conversación. Conserva TODA la query original tal como llegó (utm_*, fbclid, src, qa…) menos `tema`, y el
+// #ancla: de eso dependen el canal del registro, las etiquetas utm-*, el píxel de Meta (fbclid) y el modo ?qa. Acepta /Taller,
+// /LIVE y /taller/ (tema en minúsculas y sin la barra final). Las demás rutas no cambian.
+const A_LANDING = `(function(){try{var q=new URLSearchParams(location.search);var t=(q.get('tema')||'').toLowerCase().replace(/\\/+$/,'');if(t!=='taller'&&t!=='live')return;var s=location.search.slice(1).split('&').filter(function(p){return p&&p.split('=')[0]!=='tema'}).join('&');location.replace('/'+t+(s?'?'+s:'')+location.hash);}catch(e){}})();`;
 
 export default function ArmaTuAgentePage() {
   return (
     <>
-      <script dangerouslySetInnerHTML={{ __html: A_TALLER }} />
+      <script dangerouslySetInnerHTML={{ __html: A_LANDING }} />
       <Arma />
     </>
   );

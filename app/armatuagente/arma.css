@@ -47,3 +47,4 @@
 .arma button:not(:disabled){cursor:pointer}
 .arma .nota a,.arma .uso a{text-decoration:underline}
 .arma .uso{flex-basis:100%;margin:0;font-size:13px;color:var(--su)}
+.arma .m a{color:var(--cel);font-weight:600;text-decoration:underline;text-underline-offset:2px}

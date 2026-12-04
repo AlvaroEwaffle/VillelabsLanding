@@ -1,6 +1,8 @@
 // Conversación de /armatuagente. Manda cada mensaje a /api/arma (hilo de Slack) y espera la respuesta del Haiku.
 import { registrarLead } from '@/lib/productos/leads';
 import { correoValido } from '@/lib/productos/esqueleto/parcial';
+import { origenVisita } from '@/lib/productos/origen';
+import { LIVE, liveVigente } from '@/lib/productos/live';
 import { CORREO_LISTO, CURSO, CURSO_APRENDER, LISTO_LM, PIDE_CORREO_LM, PREG, SALUDO, TEMAS, USO_LM, VUELTA, temaDeUrl } from './textos';
 
 type Msg = { de: 'yo' | 'bot'; texto: string };
@@ -73,9 +75,11 @@ function leer(): Estado {
 
 function visita() {
   const q = new URLSearchParams(location.search);
+  // src: va tal cual a /api/arma (encabezado del hilo 🧩 en Slack) y al registro del curso por correo de las otras rutas. No cambia.
   const src = (q.get('src') ?? q.get('utm_source') ?? 'directo').slice(0, 40) || 'directo';
-  const prueba = Boolean((navigator as Navigator & { webdriver?: boolean }).webdriver) || q.has('qa') || /^qa/i.test(src);
-  return { src, prueba };
+  // 3-dic-2026 (auditoría, sitio-1 / ads-1): canal (utm_source si viene; si no, src), subcanal y fbclid del registro
+  // lm-armatuagente, y el modo prueba (?qa, src=qa…, utm_source=qa… o navegador automatizado). Ver lib/productos/origen.ts.
+  return { src, ...origenVisita() };
 }
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, clase = '', texto = ''): HTMLElementTagNameMap[K] {
@@ -181,6 +185,16 @@ export function iniciar(raiz: HTMLElement): () => void {
     const lm = porCorreo();
     if (lm && e.correoListo) {
       log.append(el('div', 'm bot', LISTO_LM + (visita().prueba ? ' [prueba: no se registró nada]' : '')));
+      // 3-dic-2026 (auditoría, sitio-2): el siguiente paso de quien dejó su correo, hasta que termine el live del 16-dic.
+      if (liveVigente()) {
+        const d = el('div', 'm bot', `${LIVE.linea} `);
+        const a = el('a', '', LIVE.urlCorta);
+        a.href = LIVE.url;
+        a.target = '_blank'; // en otra pestaña: aquí queda el archivo para copiar o descargar
+        a.rel = 'noopener';
+        d.append(a);
+        log.append(d);
+      }
       return;
     }
     const d = el('div', 'm bot');
@@ -214,7 +228,7 @@ export function iniciar(raiz: HTMLElement): () => void {
         enviando = true;
         bt.disabled = true;
         const v = ver;
-        const { src, prueba } = visita();
+        const { src, canal, subcanal, fbclid, prueba } = visita();
         let ok = true;
         if (!prueba)
           ok = await registrarLead(
@@ -224,7 +238,8 @@ export function iniciar(raiz: HTMLElement): () => void {
                   nombre: 'Sin nombre',
                   correo: i.value.trim(),
                   producto: 'lm-armatuagente',
-                  detalles: { origen: 'armatuagente', src: 'lm-armatuagente', canal: src, hilo: e.t, k: e.k },
+                  // canal = utm_source de la URL si viene y, si no, su src. hilo y k van antes que subcanal, fbclid y los UTM.
+                  detalles: { origen: 'armatuagente', src: 'lm-armatuagente', canal, hilo: e.t, k: e.k, subcanal, fbclid },
                   avisoDetallesPrimero: true,
                 }
               : {

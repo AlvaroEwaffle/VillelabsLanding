@@ -4,29 +4,18 @@ import { useId, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { registrarLead } from '@/lib/productos/leads';
 import { correoValido } from '@/lib/productos/esqueleto/parcial';
+import { origenVisita } from '@/lib/productos/origen';
+import { LIVE, liveVigente } from '@/lib/productos/live';
 
 // Formulario de /taller (Funnel v1.1, brazo B de la prueba del lead magnet, 3-dic-2026).
 // Registro: el mismo camino que /curso-por-correo (lib/productos/leads.ts → Fidelidapp, cuenta «Alvaro Villena») con producto
-// «lm-taller» → etiquetas villelab-productos, producto:lm-taller, origen:taller, src:lm-taller, canal:<src de la URL> y los UTM.
+// «lm-taller» → etiquetas villelab-productos, producto:lm-taller, origen:taller, src:lm-taller, canal:<utm_source de la URL o, si no
+// viene, su src>, subcanal y fbclid si corresponde (lib/productos/origen.ts) y los UTM.
 // El correo del taller NO sale desde aquí: lo programa la secuencia «taller» de ~/.claude/marca-alvaro/secuencias/correos.mjs
 // (job de launchd cada 15 min; día 0 = el taller, después el curso por correo). Entra por la etiqueta o por el aviso de Slack
 // «Nuevo registro en lm-taller» (si el correo ya estaba en la cuenta, Fidelidapp responde 400 y la etiqueta no llega).
 // Con ?qa, ?src=qa…, utm_source=qa o navegador automatizado no registra: muestra el éxito simulado.
-
-function visita(): { canal: string; prueba: boolean } {
-  try {
-    const q = new URLSearchParams(window.location.search);
-    const canal = (q.get('src') ?? q.get('utm_source') ?? 'directo').slice(0, 40) || 'directo';
-    const prueba =
-      Boolean((navigator as Navigator & { webdriver?: boolean }).webdriver) ||
-      q.has('qa') ||
-      /^qa/i.test(q.get('src') ?? '') ||
-      /^qa/i.test(q.get('utm_source') ?? '');
-    return { canal, prueba };
-  } catch {
-    return { canal: 'directo', prueba: false };
-  }
-}
+// 3-dic-2026 (auditoría): el éxito suma la línea del live del 16-dic con el link a armatuagente.cl/live (hasta que termine el live).
 
 const claseInput =
   'block min-h-[56px] w-full rounded-xl border-2 border-[#64748b] bg-white/[0.12] px-4 text-xl text-white placeholder:text-slate-400 focus:border-[#7dd3fc] focus:outline-none focus:ring-2 focus:ring-[#7dd3fc]/40';
@@ -37,6 +26,8 @@ export default function FormularioTaller() {
   const [nombre, setNombre] = useState('');
   const [error, setError] = useState('');
   const [estado, setEstado] = useState<'editando' | 'enviando' | 'listo'>('editando');
+  // La línea del live del 16-dic se decide al enviar (no al pintar): deja de salir cuando el live terminó.
+  const [conLive, setConLive] = useState(false);
 
   const enviar = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -44,14 +35,14 @@ export default function FormularioTaller() {
     if (!correoValido(correo)) return setError('Revisa tu correo: parece que le falta algo.');
     setError('');
     setEstado('enviando');
-    const { canal, prueba } = visita();
+    const { canal, subcanal, fbclid, prueba } = origenVisita();
     let ok = true;
     if (!prueba) {
       ok = await registrarLead({
         nombre: nombre.trim().slice(0, 60) || 'Sin nombre',
         correo: correo.trim(),
         producto: 'lm-taller',
-        detalles: { origen: 'taller', src: 'lm-taller', canal },
+        detalles: { origen: 'taller', src: 'lm-taller', canal, subcanal, fbclid },
         avisoDetallesPrimero: true,
       });
     }
@@ -60,6 +51,7 @@ export default function FormularioTaller() {
       setEstado('editando');
       return setError('No se pudo enviar: parece que no tienes conexión. Revisa tu internet y vuelve a intentarlo.');
     }
+    setConLive(liveVigente());
     setEstado('listo');
     try {
       const w = window as Window & { dataLayer?: unknown[] };
@@ -77,6 +69,14 @@ export default function FormularioTaller() {
           Te llega en menos de media hora (si es de noche, a primera hora de la mañana). Si no lo ves, revisa Promociones o Spam y muévelo a tu
           bandeja principal.
         </p>
+        {conLive && (
+          <p className="mt-3 text-lg leading-relaxed text-slate-100">
+            {LIVE.linea}{' '}
+            <a href={LIVE.url} className="font-semibold text-[#7dd3fc] underline underline-offset-2 hover:text-white">
+              {LIVE.urlCorta}
+            </a>
+          </p>
+        )}
       </div>
     );
   }
