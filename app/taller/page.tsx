@@ -86,6 +86,11 @@ export default function TallerPage() {
         </section>
 
         <p className="mt-12 text-center text-base text-slate-400">
+          Arma tu Agente es un programa de{' '}
+          <a href="https://villelab.com/?utm_source=armatuagente&utm_medium=pie&utm_campaign=taller" className="underline underline-offset-2 hover:text-white">
+            Villelab
+          </a>
+          {' · '}
           <a href="/privacidad" className="underline underline-offset-2 hover:text-white">
             Privacidad
           </a>

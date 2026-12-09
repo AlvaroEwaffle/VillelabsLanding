@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { ArrowRight, Calendar, Compass, FileText, Inbox, Search, Shield, Users } from 'lucide-react';
 import { useTranslation } from '@/lib/i18n';
 import { PageHero, Seccion, CtaFinal } from '@/components/PageBits';
-import { NOTA_IVA, PRECIOS_AGENTES, PRECIO_CTO_USD, TEXTO_PRECIO_AGENTES, uf, usd } from '@/lib/precios';
+import { NOTA_IVA, PRECIOS_AGENTES, PRECIO_CTO_USD, TEXTO_PRECIO_AGENTES, usd } from '@/lib/precios';
 
 /*
  * Servicios (26-oct-2026): la oferta vigente son las tres formas de trabajar del home.
@@ -44,7 +44,7 @@ const COPY = {
           'Mantenimiento: ajustes, tareas nuevas, soporte al equipo y mejora todos los meses',
         ],
         precio: TEXTO_PRECIO_AGENTES.es,
-        nota: `Mantenimiento ${uf(PRECIOS_AGENTES.mantenimientoUF)} al mes con tu licencia de Claude, o ${uf(PRECIOS_AGENTES.mantenimientoConLicenciaUF)} con la licencia incluida.`,
+        nota: `Mantenimiento ${usd(PRECIOS_AGENTES.mantenimientoUsd)} al mes con tu licencia de Claude, o ${usd(PRECIOS_AGENTES.mantenimientoConLicenciaUsd)} con la licencia incluida.`,
         href: '/agentes',
         destacado: true,
       },
@@ -68,8 +68,8 @@ const COPY = {
     pasosBajada: 'Siempre en ese orden. Cada paso cierra antes de abrir el siguiente, y en cada uno decides si seguir.',
     pasos: [
       { n: '01', titulo: 'Reunión de descubrimiento', texto: 'Gratis, 30 minutos. Vemos qué tareas se repiten en tu equipo y con qué agente partir.', href: '/agentes#pasos', link: 'Qué incluye la reunión' },
-      { n: '02', titulo: 'Implementación', texto: `Desde ${uf(PRECIOS_AGENTES.implementacionUF)}. Lo conectamos a tus herramientas con permisos por persona. Cada una sale usándolo en una tarea real.`, href: '/agentes#pasos', link: 'Cómo es la implementación' },
-      { n: '03', titulo: 'Mantenimiento', texto: `Desde ${uf(PRECIOS_AGENTES.mantenimientoUF)} al mes. Lo mantenemos, sumamos tareas nuevas y lo mejoramos todos los meses.`, href: '/agentes#pasos', link: 'Qué incluye el mantenimiento' },
+      { n: '02', titulo: 'Implementación', texto: `Desde ${usd(PRECIOS_AGENTES.implementacionUsd)}. Lo conectamos a tus herramientas con permisos por persona. Cada una sale usándolo en una tarea real.`, href: '/agentes#pasos', link: 'Cómo es la implementación' },
+      { n: '03', titulo: 'Mantenimiento', texto: `Desde ${usd(PRECIOS_AGENTES.mantenimientoUsd)} al mes. Lo mantenemos, sumamos tareas nuevas y lo mejoramos todos los meses.`, href: '/agentes#pasos', link: 'Qué incluye el mantenimiento' },
     ],
     agentesKicker: 'Qué hace un agente',
     agentesTitulo: 'Tareas completas, no respuestas.',
@@ -140,8 +140,8 @@ const COPY = {
     pasosBajada: 'Always in that order. Each step closes before the next one opens, and at each one you decide whether to continue.',
     pasos: [
       { n: '01', titulo: 'Discovery call', texto: 'Free, 30 minutes. We look at which tasks repeat in your team and which agent to start with.', href: '/agentes#pasos', link: 'What the call includes' },
-      { n: '02', titulo: 'Setup', texto: `From ${uf(PRECIOS_AGENTES.implementacionUF)}. We connect it to your tools with per-person permissions. Everyone leaves using it on a real task.`, href: '/agentes#pasos', link: 'How setup works' },
-      { n: '03', titulo: 'Upkeep', texto: `From ${uf(PRECIOS_AGENTES.mantenimientoUF)} per month. We maintain it, add new tasks and improve it every month.`, href: '/agentes#pasos', link: 'What upkeep includes' },
+      { n: '02', titulo: 'Setup', texto: `From ${usd(PRECIOS_AGENTES.implementacionUsd)}. We connect it to your tools with per-person permissions. Everyone leaves using it on a real task.`, href: '/agentes#pasos', link: 'How setup works' },
+      { n: '03', titulo: 'Upkeep', texto: `From ${usd(PRECIOS_AGENTES.mantenimientoUsd)} per month. We maintain it, add new tasks and improve it every month.`, href: '/agentes#pasos', link: 'What upkeep includes' },
     ],
     agentesKicker: 'What an agent does',
     agentesTitulo: 'Complete tasks, not answers.',
