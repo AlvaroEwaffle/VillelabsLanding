@@ -17,7 +17,7 @@ import {
   Sunrise,
 } from 'lucide-react';
 import { DISCOVERY_CALL_URL } from '@/lib/scheduling';
-import { NOTA_IVA, PRECIOS_AGENTES, uf, usd } from '@/lib/precios';
+import { NOTA_IVA, PRECIOS_AGENTES, usd } from '@/lib/precios';
 import VslAgentes from '@/components/VslAgentes';
 import { FAQ_AGENTES } from '@/lib/faq';
 
@@ -48,7 +48,7 @@ const PASOS = [
   {
     n: '02',
     titulo: 'Implementación',
-    precio: `desde ${uf(PRECIOS_AGENTES.implementacionUF)} · una vez`,
+    precio: `desde ${usd(PRECIOS_AGENTES.implementacionUsd)} · una vez`,
     texto: 'Dejamos funcionando el primer agente, conectado a las herramientas que tu equipo ya usa.',
     incluye: [
       'Elegimos juntos la tarea con la que parte el agente',
@@ -61,8 +61,8 @@ const PASOS = [
   {
     n: '03',
     titulo: 'Mantenimiento',
-    precio: `desde ${uf(PRECIOS_AGENTES.mantenimientoUF)} al mes`,
-    texto: `${uf(PRECIOS_AGENTES.mantenimientoUF)} al mes si ya tienes tu licencia de Claude, o ${uf(PRECIOS_AGENTES.mantenimientoConLicenciaUF)} al mes con la licencia incluida: la ponemos nosotros.`,
+    precio: `desde ${usd(PRECIOS_AGENTES.mantenimientoUsd)} al mes`,
+    texto: `${usd(PRECIOS_AGENTES.mantenimientoUsd)} al mes si ya tienes tu licencia de Claude, o ${usd(PRECIOS_AGENTES.mantenimientoConLicenciaUsd)} al mes con la licencia incluida: la ponemos nosotros.`,
     incluye: [
       'Lo mantenemos funcionando día a día',
       'Lo ajustamos cuando cambia tu forma de trabajar',
@@ -113,7 +113,7 @@ const CASOS = [
 ];
 
 const NECESITAS = [
-  `La licencia de Claude. Si ya la tienen, el mantenimiento es de ${uf(PRECIOS_AGENTES.mantenimientoUF)} al mes; si no, la ponemos nosotros y el mantenimiento es de ${uf(PRECIOS_AGENTES.mantenimientoConLicenciaUF)} al mes.`,
+  `La licencia de Claude. Si ya la tienen, el mantenimiento es de ${usd(PRECIOS_AGENTES.mantenimientoUsd)} al mes; si no, la ponemos nosotros y el mantenimiento es de ${usd(PRECIOS_AGENTES.mantenimientoConLicenciaUsd)} al mes.`,
   'Acceso a las herramientas que usa el equipo: correo, calendario y planillas.',
   'Una persona que conozca bien la operación, para las conversaciones de la implementación.',
 ];
@@ -185,8 +185,8 @@ export default function AgentesContent() {
         </p>
         <ul className="mt-6 flex flex-col gap-2 text-sm text-slate-300 sm:flex-row sm:flex-wrap sm:gap-x-6">
           <li className="flex items-center gap-2"><Check className="h-4 w-4 text-accent" /> Reunión sin costo de 30 minutos</li>
-          <li className="flex items-center gap-2"><Check className="h-4 w-4 text-accent" /> Implementación desde {uf(PRECIOS_AGENTES.implementacionUF)}</li>
-          <li className="flex items-center gap-2"><Check className="h-4 w-4 text-accent" /> Mantenimiento desde {uf(PRECIOS_AGENTES.mantenimientoUF)} al mes</li>
+          <li className="flex items-center gap-2"><Check className="h-4 w-4 text-accent" /> Implementación desde {usd(PRECIOS_AGENTES.implementacionUsd)}</li>
+          <li className="flex items-center gap-2"><Check className="h-4 w-4 text-accent" /> Mantenimiento desde {usd(PRECIOS_AGENTES.mantenimientoUsd)} al mes</li>
         </ul>
         <p className="mt-3 text-xs text-slate-400">{NOTA_IVA.es}</p>
         <VslAgentes />
@@ -227,7 +227,7 @@ export default function AgentesContent() {
           ))}
         </ol>
         <p className="mt-6 max-w-3xl text-sm text-slate-400">
-          Precios en UF. {NOTA_IVA.es} Mantenimiento: {uf(PRECIOS_AGENTES.mantenimientoUF)} al mes si ya tienen su licencia de Claude, o {uf(PRECIOS_AGENTES.mantenimientoConLicenciaUF)} al mes con la licencia incluida.
+          Precios en dólares. {NOTA_IVA.es} Mantenimiento: {usd(PRECIOS_AGENTES.mantenimientoUsd)} al mes si ya tienen su licencia de Claude, o {usd(PRECIOS_AGENTES.mantenimientoConLicenciaUsd)} al mes con la licencia incluida.
         </p>
       </section>
 

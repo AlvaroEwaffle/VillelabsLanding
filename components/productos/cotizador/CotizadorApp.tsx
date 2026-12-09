@@ -18,7 +18,7 @@ import {
   Workflow,
 } from 'lucide-react';
 import { DISCOVERY_CALL_URL } from '@/lib/scheduling';
-import { NOTA_IVA, PRECIOS_AGENTES, uf } from '@/lib/precios';
+import { NOTA_IVA, PRECIOS_AGENTES, usd } from '@/lib/precios';
 import {
   LICENCIAS,
   PERSONAS,
@@ -344,7 +344,7 @@ export default function CotizadorApp() {
                 <div className="py-3">
                   <div className="flex items-baseline justify-between gap-3">
                     <dt className="text-slate-200">Implementación <span className="text-sm text-slate-400">(una vez)</span></dt>
-                    <dd className="shrink-0 whitespace-nowrap text-right text-lg font-semibold text-white">desde {uf(PRECIOS_AGENTES.implementacionUF)}</dd>
+                    <dd className="shrink-0 whitespace-nowrap text-right text-lg font-semibold text-white">desde {usd(PRECIOS_AGENTES.implementacionUsd)}</dd>
                   </div>
                   {soloOtro ? (
                     <p className="mt-1 text-sm text-slate-300">Para tu caso, el valor lo vemos en la reunión.</p>
@@ -355,11 +355,11 @@ export default function CotizadorApp() {
                   <dd className="mt-2 space-y-2">
                     <p className={`flex items-baseline justify-between gap-3 rounded-xl px-3 py-2 ${e.licencia === 'si' ? 'bg-white/10 ring-1 ring-[#5fb2dd]' : ''}`}>
                       <span className="text-sm text-slate-300">Con tu licencia de Claude</span>
-                      <span className="shrink-0 whitespace-nowrap font-semibold text-white">{uf(PRECIOS_AGENTES.mantenimientoUF)}/mes</span>
+                      <span className="shrink-0 whitespace-nowrap font-semibold text-white">{usd(PRECIOS_AGENTES.mantenimientoUsd)}/mes</span>
                     </p>
                     <p className={`flex items-baseline justify-between gap-3 rounded-xl px-3 py-2 ${e.licencia === 'no' ? 'bg-white/10 ring-1 ring-[#5fb2dd]' : ''}`}>
                       <span className="text-sm text-slate-300">Con una licencia de Claude incluida (la ponemos nosotros)</span>
-                      <span className="shrink-0 whitespace-nowrap font-semibold text-white">{uf(PRECIOS_AGENTES.mantenimientoConLicenciaUF)}/mes</span>
+                      <span className="shrink-0 whitespace-nowrap font-semibold text-white">{usd(PRECIOS_AGENTES.mantenimientoConLicenciaUsd)}/mes</span>
                     </p>
                     {e.licencia === 'nose' ? <p className="px-3 text-sm text-slate-400">Si no sabes si tienen licencia, lo vemos en la reunión.</p> : null}
                     {e.personas && e.personas !== '1-2' ? (

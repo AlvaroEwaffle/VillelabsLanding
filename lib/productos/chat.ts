@@ -4,7 +4,7 @@
 
 import { PRECIO_CURSO, textoPrecio } from './curso/curso';
 import { PRECIO_GUIA } from './guia/venta';
-import { NOTA_IVA, PRECIOS_AGENTES, uf } from '../precios';
+import { NOTA_IVA, PRECIOS_AGENTES, usd } from '../precios';
 
 export type Pregunta = { p: string; r: string };
 
@@ -70,7 +70,7 @@ const ESQUELETO: Pregunta[] = [
 const COTIZADOR: Pregunta[] = [
   {
     p: '¿Cuánto cuesta?',
-    r: `La reunión de 30 minutos no tiene costo. La implementación parte desde ${uf(PRECIOS_AGENTES.implementacionUF)} y el mantenimiento es de ${uf(PRECIOS_AGENTES.mantenimientoUF)} al mes si ya tienes licencia de Claude, o ${uf(PRECIOS_AGENTES.mantenimientoConLicenciaUF)} al mes con la licencia incluida. ${NOTA_IVA.es}`,
+    r: `La reunión de 30 minutos no tiene costo. La implementación parte desde ${usd(PRECIOS_AGENTES.implementacionUsd)} y el mantenimiento es de ${usd(PRECIOS_AGENTES.mantenimientoUsd)} al mes si ya tienes licencia de Claude, o ${usd(PRECIOS_AGENTES.mantenimientoConLicenciaUsd)} al mes con la licencia incluida. ${NOTA_IVA.es}`,
   },
   {
     p: '¿Qué es un agente?',

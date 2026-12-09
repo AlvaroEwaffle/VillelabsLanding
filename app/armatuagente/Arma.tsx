@@ -31,6 +31,8 @@ export default function Arma() {
         <p className="nota">
           Conversas con una IA y Álvaro puede leer la conversación. No escribas claves ni datos de tus clientes.{' '}
           <a href="/privacidad">Privacidad</a>
+          {' · Arma tu Agente es un programa de '}
+          <a href="https://villelab.com/?utm_source=armatuagente&utm_medium=pie&utm_campaign=arma">Villelab</a>
         </p>
       </div>
     </main>

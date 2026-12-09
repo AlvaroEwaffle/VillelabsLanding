@@ -16,7 +16,7 @@ import {
   Compass,
 } from 'lucide-react';
 import { getLenis } from '@/lib/lenis';
-import { NOTA_IVA, PRECIOS_AGENTES, PRECIO_CTO_USD, uf, usd } from '@/lib/precios';
+import { NOTA_IVA, PRECIOS_AGENTES, PRECIO_CTO_USD, usd } from '@/lib/precios';
 
 /*
  * Catálogo Villelabs: espejo de ewaffle.cl/catalogo para la oferta de agentes.
@@ -27,8 +27,8 @@ import { NOTA_IVA, PRECIOS_AGENTES, PRECIO_CTO_USD, uf, usd } from '@/lib/precio
 const WHATSAPP = 'https://wa.me/56936642308';
 
 const PRECIOS = {
-  implementacion: PRECIOS_AGENTES.implementacionUF,
-  mantenimiento: PRECIOS_AGENTES.mantenimientoUF,
+  implementacion: PRECIOS_AGENTES.implementacionUsd,
+  mantenimiento: PRECIOS_AGENTES.mantenimientoUsd,
   cto: PRECIO_CTO_USD,
   licenciaMin: PRECIOS_AGENTES.licenciaUsdMin,
   licenciaMax: PRECIOS_AGENTES.licenciaUsdMax,
@@ -417,7 +417,7 @@ const FORMATOS: Formato[] = [
   { n: '03', id: 'propuesta', icon: FileText, tag: 'Agente por tarea', titulo: 'Propuestas', bajada: 'Arma la propuesta con lo conversado y con tu lista de precios. Nunca sale sin que la revises.', precio: 'incluido en Agentes como servicio · se define en la implementación', Demo: DemoPropuesta },
   { n: '04', id: 'calendario', icon: Calendar, tag: 'Agente por tarea', titulo: 'Calendarios', bajada: 'Si tienes varias agendas, cada una bloquea los horarios ocupados de las otras. Nadie te agenda encima.', precio: 'incluido en Agentes como servicio · se define en la implementación', Demo: DemoCalendario },
   { n: '05', id: 'regla', icon: Shield, tag: 'Agente por tarea', titulo: 'Seguimientos con frenos', bajada: 'Persigue respuestas, confirma reuniones y avisa al equipo. Lo que compromete plata o fechas, te lo pregunta.', precio: 'incluido en Agentes como servicio · se define en la implementación', Demo: DemoRegla },
-  { n: '06', id: 'equipo', icon: Users, tag: 'Servicio mensual', titulo: 'Agentes como servicio', bajada: 'Cada persona del equipo trabaja con un agente que conoce el negocio, sus herramientas y sus límites. Lo implementamos, lo conectamos a tu información y lo mantenemos cada mes.', precio: `implementación desde ${uf(PRECIOS.implementacion)} + mantenimiento ${uf(PRECIOS.mantenimiento)}/mes`, Demo: DemoEquipo },
+  { n: '06', id: 'equipo', icon: Users, tag: 'Servicio mensual', titulo: 'Agentes como servicio', bajada: 'Cada persona del equipo trabaja con un agente que conoce el negocio, sus herramientas y sus límites. Lo implementamos, lo conectamos a tu información y lo mantenemos cada mes.', precio: `implementación desde ${usd(PRECIOS.implementacion)} + mantenimiento ${usd(PRECIOS.mantenimiento)}/mes`, Demo: DemoEquipo },
   { n: '07', id: null, icon: Search, tag: 'Dirección técnica', titulo: 'CTO fraccional', bajada: 'Para cuando no necesitas agentes operando, sino a alguien que dirija la parte técnica de un proyecto tuyo, unas horas a la semana.', precio: `desde ${usd(PRECIOS.cto)}/mes` },
 ];
 
@@ -436,8 +436,8 @@ function Cotizador() {
     const lineas: { label: string; valor: string; nota?: string }[] = [];
     if (mod === 'aaas') {
       lineas.push({ label: 'Reunión de descubrimiento (30 min)', valor: 'gratis' });
-      lineas.push({ label: 'Implementación (una vez)', valor: `desde ${uf(PRECIOS.implementacion)}`, nota: 'Incluye la puesta en marcha con cada persona.' });
-      lineas.push({ label: 'Mantenimiento y mejoras', valor: `${uf(PRECIOS.mantenimiento)}/mes` });
+      lineas.push({ label: 'Implementación (una vez)', valor: `desde ${usd(PRECIOS.implementacion)}`, nota: 'Incluye la puesta en marcha con cada persona.' });
+      lineas.push({ label: 'Mantenimiento y mejoras', valor: `${usd(PRECIOS.mantenimiento)}/mes` });
     }
     if (mod === 'cto') {
       lineas.push({ label: 'CTO fraccional', valor: `desde ${usd(PRECIOS.cto)}/mes` });
@@ -546,7 +546,7 @@ function Cotizador() {
             </li>
           ) : null}
         </ul>
-        <p className="mt-4 text-xs text-slate-400">Agentes como servicio en UF; CTO fraccional en dólares. {NOTA_IVA.es} El valor final se cierra por escrito antes de partir.</p>
+        <p className="mt-4 text-xs text-slate-400">Precios en dólares. {NOTA_IVA.es} El valor final se cierra por escrito antes de partir.</p>
         <div className="mt-5 flex flex-col gap-3 sm:flex-row">
           <Link href="/agentes" className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-rosa px-5 text-sm font-semibold text-white hover:bg-[#ff5c9f]">
             Ver la oferta en 3 pasos <ArrowRight className="h-4 w-4" />

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { SITE_URL } from '@/lib/productos/seo';
 import { fraunces } from '@/lib/productos/fuente';
 import CotizadorApp from '@/components/productos/cotizador/CotizadorApp';
-import { NOTA_IVA, PRECIOS_AGENTES, uf } from '@/lib/precios';
+import { NOTA_IVA, PRECIOS_AGENTES, usd } from '@/lib/precios';
 
 /*
  * /cotizador — «Cotiza tu agente» (12-nov-2026; en producción desde las 21:55, indexable desde las 22:10).
@@ -43,10 +43,10 @@ export default function CotizadorPage() {
           <h2 id="cot-precios" className="text-sm font-semibold text-slate-200">Precios de referencia de Agentes como servicio</h2>
           <ul className="mt-3 space-y-1 text-sm">
             <li>Reunión de 30 min: gratis.</li>
-            <li>Implementación (una vez): desde {uf(PRECIOS_AGENTES.implementacionUF)}.</li>
+            <li>Implementación (una vez): desde {usd(PRECIOS_AGENTES.implementacionUsd)}.</li>
             <li>
-              Mantenimiento mensual: {uf(PRECIOS_AGENTES.mantenimientoUF)}/mes con tu licencia de Claude, o{' '}
-              {uf(PRECIOS_AGENTES.mantenimientoConLicenciaUF)}/mes con una licencia de Claude incluida (la ponemos nosotros).
+              Mantenimiento mensual: {usd(PRECIOS_AGENTES.mantenimientoUsd)}/mes con tu licencia de Claude, o{' '}
+              {usd(PRECIOS_AGENTES.mantenimientoConLicenciaUsd)}/mes con una licencia de Claude incluida (la ponemos nosotros).
             </li>
           </ul>
           <p className="mt-3 text-sm">Son valores de referencia; el precio final lo cerramos en la reunión.</p>

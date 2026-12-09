@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import Link from 'next/link';
 import { ArrowRight, BarChart3, Calendar, Clock, Compass, FileText, Inbox, Megaphone, MessageCircle, Search, Shield, Users, ChevronDown, Quote } from 'lucide-react';
 import { useTranslation } from '@/lib/i18n';
-import { NOTA_IVA, PRECIOS_AGENTES, PRECIO_CTO_USD, TEXTO_PRECIO_AGENTES, uf, usd } from '@/lib/precios';
+import { NOTA_IVA, PRECIOS_AGENTES, PRECIO_CTO_USD, TEXTO_PRECIO_AGENTES, usd } from '@/lib/precios';
 import HeroFondo from '@/components/HeroFondo';
 import { CIFRAS, CIFRAS_NOTA } from '@/lib/cifras';
 import { FAQ_HOME } from '@/lib/faq';
@@ -84,8 +84,8 @@ const COPY = {
     pasosTitulo: 'From the first call to agents at work.',
     pasos: [
       { n: '01', titulo: 'Discovery call', texto: 'Free, 30 minutes. We look at which tasks repeat in your team and which agent to start with.' },
-      { n: '02', titulo: 'Setup', texto: `From ${uf(PRECIOS_AGENTES.implementacionUF)}. We connect it to your tools with per-person permissions. Everyone leaves using it on a real task.` },
-      { n: '03', titulo: 'Upkeep', texto: `From ${uf(PRECIOS_AGENTES.mantenimientoUF)} per month. We maintain it, add new tasks and improve it every month.` },
+      { n: '02', titulo: 'Setup', texto: `From ${usd(PRECIOS_AGENTES.implementacionUsd)}. We connect it to your tools with per-person permissions. Everyone leaves using it on a real task.` },
+      { n: '03', titulo: 'Upkeep', texto: `From ${usd(PRECIOS_AGENTES.mantenimientoUsd)} per month. We maintain it, add new tasks and improve it every month.` },
     ],
     pruebaKicker: 'Why trust us',
     pruebaTitulo: 'It’s the same system we use to run our own businesses.',
@@ -369,16 +369,13 @@ function Pregunta({ q, a }: { q: string; a: string }) {
 const ES = {
   kicker: 'Ordeno la atención de clientes, los seguimientos y la operación de tu negocio',
   titulo: '¿Cuántas horas a la semana se te van en tareas que repites una y otra vez?',
-  // 25-nov-2026 23:33 (Álvaro): «únete a la lista» pasa a «únete a la comunidad» y entra el descuento de lanzamiento Black
-  // Friday. Única cifra aprobada: preventa USD 19 por 48 h (jue 26 19:00 → sáb 28 19:00). Antes de la apertura «se viene».
+  // 9-dic-2026: la cinta del taller del 2-dic y el Black Friday ya vencieron. Pasa a ser la puerta a Arma tu Agente,
+  // el programa de Villelab para quien prefiere armarlo solo (armatuagente.cl). Datos del taller: armatuagente.cl, 9-dic.
   cinta: {
-    taller: 'Taller en vivo',
-    fecha: 'miércoles 2 de diciembre',
-    paso: 'Arma tu asistente paso a paso',
-    comunidad: 'Únete a la comunidad y entérate de las novedades',
-    seViene: 'Se viene el descuento de lanzamiento · Black Friday',
-    yaEsta: 'Ya está el descuento de lanzamiento · Black Friday',
-    precioPre: 'USD 19 hasta el domingo 29 a las 19:00',
+    marca: 'Arma tu Agente',
+    programa: 'un programa de Villelab',
+    taller: 'Taller en vivo y sin costo, miércoles 16 de diciembre, 17:00 de Chile',
+    cta: 'Reserva tu lugar',
   },
   quien: {
     titulo: 'Hola, soy Álvaro. Esto partió con un amigo agobiado.',
@@ -417,13 +414,13 @@ const ES = {
     ],
   },
   caminos: {
-    titulo: 'Tres maneras de partir. Elige la tuya.',
+    titulo: 'Dos maneras de partir. Elige la tuya.',
     paraQuien: 'Para oficinas y negocios chicos que responden lo mismo todos los días.',
     pasosTitulo: 'Si te lo armamos nosotros, partimos así',
     pasos: [
       { n: '01', titulo: 'Conversamos 30 minutos', texto: 'Sin costo. Vemos qué se repite en tu oficina y con qué asistente partir.' },
-      { n: '02', titulo: 'Lo armamos contigo', texto: `Desde ${uf(PRECIOS_AGENTES.implementacionUF)}. Trabaja con lo que ya usas y cada persona ve solo lo que le corresponde. Cada uno termina usándolo en una tarea de verdad.` },
-      { n: '03', titulo: 'Te acompañamos todos los meses', texto: `Desde ${uf(PRECIOS_AGENTES.mantenimientoUF)} al mes. Lo mantenemos, le sumamos tareas y lo mejoramos.` },
+      { n: '02', titulo: 'Lo armamos contigo', texto: `Desde ${usd(PRECIOS_AGENTES.implementacionUsd)}. Trabaja con lo que ya usas y cada persona ve solo lo que le corresponde. Cada uno termina usándolo en una tarea de verdad.` },
+      { n: '03', titulo: 'Te acompañamos todos los meses', texto: `Desde ${usd(PRECIOS_AGENTES.mantenimientoUsd)} al mes. Lo mantenemos, le sumamos tareas y lo mejoramos.` },
     ],
   },
   prueba: {
@@ -448,28 +445,25 @@ const ES = {
 };
 
 type Camino = { estado: string; titulo: string; texto: string; precio?: string; nota?: string; cta: string; href: string; externo?: boolean; destacado?: boolean };
+// 9-dic-2026 (Álvaro: Villelabs es netamente agentes como servicio): salen el taller vencido del 2-dic y Fidelidapp
+// (sigue como caso en «Por qué creernos»). Quedan dos caminos: armarlo tú con Arma tu Agente, o que te lo armemos.
+const URL_ARMA_TU_AGENTE = 'https://armatuagente.cl/?utm_source=villelab.com&utm_medium=home&utm_campaign=por-donde-partir';
+const URL_ARMA_TU_AGENTE_CINTA = 'https://armatuagente.cl/?utm_source=villelab.com&utm_medium=home&utm_campaign=cinta';
 const CAMINOS: Camino[] = [
   {
-    estado: 'En vivo el miércoles 2 de diciembre',
+    estado: 'Arma tu Agente · un programa de Villelab',
     titulo: 'Aprende a armarlo tú',
-    texto: 'Taller en vivo: armas tu asistente y lo pruebas en un WhatsApp de ensayo, que no es el tuyo. Son 90 minutos, a las 17:00 de Chile.',
-    cta: 'Anótate en la lista',
-    href: '/lista?src=portada',
-  },
-  {
-    estado: 'En 5 negocios, medido en 30 días al 17 de noviembre',
-    titulo: 'Úsalo ya armado',
-    texto: 'Fidelidapp: un asistente ya armado que responde por WhatsApp con lo que tú le enseñas. Te lo dejamos funcionando.',
-    cta: 'Conoce Fidelidapp',
-    href: 'https://fidelidapp.cl/?utm_source=villelab.com&utm_medium=home&utm_campaign=por-donde-partir',
+    texto: 'Taller en vivo y sin costo: en 45 minutos dejas tu agente en tu computador, conociendo tu negocio. Miércoles 16 de diciembre, 17:00 de Chile.',
+    cta: 'Reserva tu lugar',
+    href: URL_ARMA_TU_AGENTE,
     externo: true,
   },
   {
     estado: 'Lo uso a diario en mis dos negocios',
     titulo: 'Te lo armamos nosotros',
     texto: 'Un asistente a medida para tu oficina, que trabaja con lo que ya usas.',
-    precio: `Armado desde ${uf(PRECIOS_AGENTES.implementacionUF)} + acompañamiento desde ${uf(PRECIOS_AGENTES.mantenimientoUF)} al mes`,
-    nota: `${uf(PRECIOS_AGENTES.mantenimientoUF)} al mes si ya pagas tu programa de IA (Claude), o ${uf(PRECIOS_AGENTES.mantenimientoConLicenciaUF)} al mes con el programa incluido. La primera conversación, de 30 minutos, no tiene costo.`,
+    precio: `Armado desde ${usd(PRECIOS_AGENTES.implementacionUsd)} + acompañamiento desde ${usd(PRECIOS_AGENTES.mantenimientoUsd)} al mes`,
+    nota: `${usd(PRECIOS_AGENTES.mantenimientoUsd)} al mes si ya pagas tu programa de IA (Claude), o ${usd(PRECIOS_AGENTES.mantenimientoConLicenciaUsd)} al mes con el programa incluido. La primera conversación, de 30 minutos, no tiene costo.`,
     cta: 'Revisa si es para ti',
     href: '/diagnostic',
     destacado: true,
@@ -610,44 +604,27 @@ function PortadaEs({ jooycar }: { jooycar?: { quote: string; name: string; compa
         {/* Cinta a todo el ancho. 25-nov-2026 14:50 (Álvaro): baja del menú al borde inferior de la primera pantalla, para
             que se vea al abrir sin hacer scroll; mismo texto y link. Lenta, se detiene con el mouse o el foco, y con
             prefers-reduced-motion queda fija y centrada. */}
-        <Link href="/lista?src=portada-cinta" className="pt-cinta">
-          {/* Para lectores de pantalla, una sola frase según el modo (las otras quedan con display:none). */}
-          <span className="sr-only">
-            <span className="ct-v ct-antes">{`${C.taller}, ${C.fecha}. ${C.comunidad}. ${C.seViene}.`}</span>
-            <span className="ct-v ct-pre">{`${C.yaEsta}: ${C.precioPre}. ${C.taller}, ${C.fecha}. ${C.comunidad}.`}</span>
-            <span className="ct-v ct-despues">{`${C.taller}, ${C.fecha}. ${C.comunidad}.`}</span>
-          </span>
+        <a href={URL_ARMA_TU_AGENTE_CINTA} className="pt-cinta">
+          <span className="sr-only">{`${C.marca}, ${C.programa}. ${C.taller}. ${C.cta}.`}</span>
           <span className="pt-cinta-pista" aria-hidden>
             {[0, 1].map((g) => (
               <span key={g} className="pt-cinta-grupo">
                 {[0, 1, 2].map((r) => (
                   <span key={r} className="pt-cinta-item">
-                    <span className="ct-v ct-pre">
-                      <strong>{C.yaEsta}</strong>
-                      <i>·</i>
-                      {C.precioPre}
-                      <i>·</i>
-                    </span>
-                    <strong>{C.taller}</strong>
+                    <strong>{C.marca}</strong>
                     <i>·</i>
-                    {C.fecha}
+                    {C.programa}
                     <i>·</i>
-                    <span className="ct-v ct-paso">
-                      {C.paso}
-                      <i>·</i>
-                    </span>
-                    <u>{C.comunidad}</u> <ArrowRight className="inline h-4 w-4" />
-                    <i className="ct-cola-otro">·</i>
-                    <span className="ct-v ct-antes">
-                      <strong>{C.seViene}</strong>
-                      <i className="ct-cola-antes">·</i>
-                    </span>
+                    {C.taller}
+                    <i>·</i>
+                    <u>{C.cta}</u> <ArrowRight className="inline h-4 w-4" />
+                    <i>·</i>
                   </span>
                 ))}
               </span>
             ))}
           </span>
-        </Link>
+        </a>
       </section>
 
       {/* 2 · Lo que da confianza, en la segunda pantalla: la historia del amigo, una clienta y la regla del freno. */}
@@ -758,7 +735,7 @@ function PortadaEs({ jooycar }: { jooycar?: { quote: string; name: string; compa
       <section id="por-donde-partir" aria-labelledby="caminos-titulo" className="pt-pantalla mx-auto w-full max-w-6xl px-4 sm:px-6">
         <h2 id="caminos-titulo" className="font-serif text-3xl text-white sm:text-4xl">{ES.caminos.titulo}</h2>
         <p className="mt-2 text-lg text-slate-300">{ES.caminos.paraQuien}</p>
-        <div className="mt-5 grid gap-5 md:grid-cols-3">
+        <div className="mt-5 grid gap-5 md:grid-cols-2">
           {CAMINOS.map((x) => (
             <article key={x.titulo} className={`flex flex-col rounded-3xl border p-6 ${x.destacado ? 'border-[#5fb2dd]/60 bg-[#5fb2dd]/[0.08]' : 'border-white/10 bg-white/[0.02]'}`}>
               <p className="text-base font-semibold leading-snug text-[#5fb2dd]">{x.estado}</p>

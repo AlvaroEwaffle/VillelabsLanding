@@ -9,13 +9,17 @@
  *      o 6 UF al mes con la licencia incluida (Claude de USD 100, que ponemos nosotros a través de un equipo).
  *      Antes: 4 UF al mes.
  * Reemplaza el precio anterior (instalación USD 2.420 + USD 2.960/mes).
+ *
+ * 9-dic-2026 (Álvaro: «Sitio en UF pasar a USD»): se mantiene el nivel de precio y se publica en dólares.
+ * Conversión con UF 41.495,04 (8-dic) y dólar 1.035,9 (7-dic), mindicador.cl:
+ *   12 UF = USD 480,7 → USD 480 · 3 UF = USD 120,2 → USD 120 · 6 UF = USD 240,3 → USD 240.
  * Todos los valores van SIN IVA: Villelab emite factura exenta (decisión de Álvaro, 3-nov-2026).
  */
 
 export const PRECIOS_AGENTES = {
-  implementacionUF: 12,
-  mantenimientoUF: 3,
-  mantenimientoConLicenciaUF: 6,
+  implementacionUsd: 480,
+  mantenimientoUsd: 120,
+  mantenimientoConLicenciaUsd: 240,
   licenciaIncluidaUsd: 100,
   licenciaUsdMin: 25,
   licenciaUsdMax: 30,
@@ -23,7 +27,6 @@ export const PRECIOS_AGENTES = {
 
 export const PRECIO_CTO_USD = 3500;
 
-export const uf = (n: number) => `${n.toLocaleString('es-CL')} UF`;
 export const usd = (n: number) => `USD $${n.toLocaleString('es-CL')}`;
 
 export const NOTA_IVA = {
@@ -32,6 +35,6 @@ export const NOTA_IVA = {
 };
 
 export const TEXTO_PRECIO_AGENTES = {
-  es: `implementación desde ${uf(PRECIOS_AGENTES.implementacionUF)} + mantenimiento desde ${uf(PRECIOS_AGENTES.mantenimientoUF)}/mes`,
-  en: `setup from ${uf(PRECIOS_AGENTES.implementacionUF)} + upkeep from ${uf(PRECIOS_AGENTES.mantenimientoUF)}/month (UF = Chilean inflation-indexed unit)`,
+  es: `implementación desde ${usd(PRECIOS_AGENTES.implementacionUsd)} + mantenimiento desde ${usd(PRECIOS_AGENTES.mantenimientoUsd)}/mes`,
+  en: `setup from ${usd(PRECIOS_AGENTES.implementacionUsd)} + upkeep from ${usd(PRECIOS_AGENTES.mantenimientoUsd)}/month`,
 };
