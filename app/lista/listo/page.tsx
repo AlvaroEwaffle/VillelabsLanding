@@ -2,17 +2,19 @@ import type { Metadata } from 'next';
 import { Fraunces } from 'next/font/google';
 import { ArrowRight, Bot, CalendarDays, Instagram, Laptop, Radio } from 'lucide-react';
 import { SITE_URL } from '@/lib/productos/seo';
-import GrupoListo from './GrupoListo';
+import { linkTaller16 } from '@/lib/productos/taller';
 import MedirListo from './MedirListo';
 
 // /lista/listo?src=<origen> (23-nov-2026, sí de Álvaro en el chat): página de «ya estás en la lista» para quien dejó su correo
 // en el formulario de Instagram (anuncio de Meta). Sin formulario, sin chat ni menú (vive fuera de app/(main), como /lista).
 // Los hechos del taller salen de /lista (app/lista/page.tsx): Mié 2 dic · 17:00 Chile · 90 minutos · en vivo · armas tu asistente
 // con las respuestas de tu negocio. Sin precio, sin «gratis», sin fecha de apertura de inscripciones y sin promesas de WhatsApp.
+// 10-dic-2026 (OK del usuario en el chat): el taller del 2-dic ya pasó. «Qué viene» habla del Taller en vivo del mié 16-dic
+// (YouTube Live, sin costo, 45 min) y el bloque del grupo de WhatsApp se cambia por el botón a armatuagente.cl/?src=lista-listo.
 
 export const metadata: Metadata = {
   title: { absolute: 'Ya estás en la lista · Villelab' },
-  description: 'Te escribo por correo apenas abran las inscripciones del taller en vivo.',
+  description: 'El próximo taller en vivo es el miércoles 16 de diciembre a las 17:00 (Chile), sin costo. Reserva tu lugar en armatuagente.cl.',
   robots: { index: false, follow: false },
   alternates: { canonical: `${SITE_URL}/lista/listo` },
 };
@@ -22,12 +24,12 @@ const fraunces = Fraunces({ variable: '--font-fraunces', subsets: ['latin'], wei
 const BLOG = '/blog/cinco-niveles-ia-en-tu-negocio';
 const INSTAGRAM = 'https://www.instagram.com/alvarovillena.ia/';
 
+// 10-dic-2026: hechos del taller del 16-dic, tal cual la página de inscripción (app/inscripcion-taller).
 const QUE_VIENE = [
-  { icono: CalendarDays, texto: 'Miércoles 2 de diciembre, a las 17:00 de Chile.' },
-  { icono: Radio, texto: 'Es en vivo: 90 minutos.' },
-  { icono: Bot, texto: 'Ahí armas tu propio asistente de IA, paso a paso, con las respuestas de tu negocio.' },
-  // Revisor 23-nov: lo que se necesita, tal cual la FAQ de /lista, para que nadie se entere al inscribirse.
-  { icono: Laptop, texto: 'Vas a necesitar un computador con Chrome y una cuenta de pago de Claude o ChatGPT (cualquiera de las dos sirve, usada desde Chrome).' },
+  { icono: CalendarDays, texto: 'Miércoles 16 de diciembre, a las 17:00 (Chile).' },
+  { icono: Radio, texto: 'En vivo por YouTube Live: 45 minutos + 15 de preguntas, sin costo.' },
+  { icono: Bot, texto: 'Ahí armas tu agente: lo dejas en tu computador, conociendo tu negocio.' },
+  { icono: Laptop, texto: 'Vas a necesitar un computador Mac o Windows y la app de Claude o ChatGPT.' },
 ];
 
 export default function ListoPage() {
@@ -45,7 +47,7 @@ export default function ListoPage() {
         />
         <h1 className="mt-4 font-serif text-[2rem] leading-[1.12] text-white">Listo, ya estás en la lista.</h1>
         <p className="mt-3 text-[17px] leading-snug text-slate-300">
-          Te escribo por correo apenas abran las inscripciones del taller en vivo.
+          El próximo taller en vivo es el miércoles 16 de diciembre. Reserva tu lugar, es sin costo.
         </p>
       </section>
 
@@ -66,9 +68,16 @@ export default function ListoPage() {
         </div>
       </section>
 
-      {/* 23-nov-2026: el grupo de avisos, sin preguntas (no sabemos quién es: viene del formulario de Meta). */}
+      {/* 10-dic-2026: antes, el grupo de avisos del taller del 2-dic (GrupoListo); ahora, la inscripción al del 16-dic. */}
       <section className="mx-auto max-w-sm px-4 pt-10">
-        <GrupoListo />
+        <a
+          href={linkTaller16('lista-listo')}
+          className="inline-flex min-h-[56px] w-full items-center justify-center gap-2 rounded-full bg-[#FF3D8B] px-6 text-[18px] font-bold text-white transition-colors hover:bg-[#ff5c9f] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/70"
+        >
+          Reserva tu lugar sin costo
+          <ArrowRight className="h-5 w-5" aria-hidden />
+        </a>
+        <p className="mt-2 text-center text-[13px] text-slate-400">La inscripción está en armatuagente.cl</p>
       </section>
 
       <section className="mx-auto max-w-sm px-4 py-10">

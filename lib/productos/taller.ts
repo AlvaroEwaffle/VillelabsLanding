@@ -28,3 +28,17 @@ export function srcLista(valor: string | null | undefined): string {
     .slice(0, 60);
   return s || 'directo';
 }
+
+// 10-dic-2026 (OK del usuario en el chat, «sí a todo»): el taller del 2-dic ya pasó. /esqueleto, /lista y /workshop invitan al
+// Taller en vivo «Paso 0: arma tu agente» del miércoles 16-dic-2026, 17:00 de Chile, 45 min, por YouTube Live, sin costo.
+// La inscripción vive en armatuagente.cl (su regla de Cloudflare agrega src=armatuagente después del nuestro; manda el primero).
+export const TALLER16 = {
+  inscripcion: 'https://armatuagente.cl/',
+  fecha: 'miércoles 16 de diciembre',
+  hora: '17:00 (Chile)',
+} as const;
+
+/** Link a la inscripción del taller del 16-dic con el `src` de la página que lo manda (srcLista lo limpia). */
+export function linkTaller16(src: string): string {
+  return `${TALLER16.inscripcion}?src=${srcLista(src)}`;
+}

@@ -5,6 +5,7 @@ import { GUION_VIDEO_CURSO } from '@/lib/productos/guia/contenido-v2';
 import { generarCertificadoPNG, leerCertificado, registrarCertificado } from '@/lib/productos/guia/certificado';
 import { filaConDatos, useProgreso } from '@/lib/productos/guia/progreso-v2';
 import { LINKS } from '@/lib/productos/links';
+import { linkTaller16 } from '@/lib/productos/taller';
 import SiguientePaso from '@/components/productos/SiguientePaso';
 import { CAMILA } from '@/lib/productos/guia/caso';
 import { FOTOS } from '@/lib/productos/fotos';
@@ -170,11 +171,12 @@ function ModalCelebracion({ onCerrar }: { onCerrar: () => void }) {
                 cta: 'Ver la grabación',
               },
               {
-                // 18-nov-2026 (revisor): el próximo en vivo es el taller pagado del 2-dic; antes «Gratis, con preguntas en directo» → /workshop.
-                titulo: 'Taller en vivo el miércoles 2 de diciembre',
-                descripcion: 'Taller pagado. Entra al grupo de WhatsApp y te aviso cuando abran las inscripciones.',
-                href: '/lista?src=guia-cert',
-                cta: 'Unirme al grupo',
+                // 18-nov-2026 (revisor): el próximo en vivo era el taller pagado del 2-dic → /lista.
+                // 10-dic-2026 (OK del usuario en el chat): ahora el Taller en vivo del mié 16-dic, inscripción en armatuagente.cl.
+                titulo: 'Taller en vivo el miércoles 16 de diciembre',
+                descripcion: 'Paso 0: arma tu agente. A las 17:00 (Chile), por YouTube Live y sin costo.',
+                href: linkTaller16('guia-cert'),
+                cta: 'Reserva tu lugar',
               },
             ]}
           />

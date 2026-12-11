@@ -1,5 +1,6 @@
 import { LINKS } from '@/lib/productos/links';
 import { CURSO, MODULOS } from '@/lib/productos/curso/curso';
+import { linkTaller16 } from '@/lib/productos/taller';
 
 // Textos del Workshop 1, tomados del documento aprobado
 // VPM/Villelabs/productos-digitales/contenido-primeros-productos.html (Producto 2 y Entrada B).
@@ -208,12 +209,13 @@ export const GRATIS_GRABACION = {
   evento: 'siguiente_paso_grabacion',
 };
 
-// 18-nov-2026 (revisor): el próximo en vivo es el taller pagado del 2-dic → grupo de WhatsApp vía /lista. Antes «45 minutos, gratis» → /workshop.
+// 18-nov-2026 (revisor): el próximo en vivo era el taller pagado del 2-dic → grupo de WhatsApp vía /lista.
+// 10-dic-2026 (OK del usuario en el chat): el próximo es el Taller en vivo del mié 16-dic, inscripción en armatuagente.cl.
 export const GRATIS_PROXIMO_WORKSHOP = {
-  titulo: 'Taller en vivo el miércoles 2 de diciembre',
-  descripcion: 'Taller pagado, 17:00 de Chile. Entra al grupo de WhatsApp y te aviso cuando abran las inscripciones.',
-  href: '/lista?src=grabacion',
-  cta: 'Unirme al grupo',
+  titulo: 'Taller en vivo el miércoles 16 de diciembre',
+  descripcion: 'Paso 0: arma tu agente. A las 17:00 (Chile), por YouTube Live y sin costo.',
+  href: linkTaller16('grabacion'),
+  cta: 'Reserva tu lugar',
   evento: 'siguiente_paso_workshop',
 };
 

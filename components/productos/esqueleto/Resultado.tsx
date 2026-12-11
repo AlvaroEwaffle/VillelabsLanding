@@ -302,7 +302,7 @@ export default function Resultado({
         </Link>
       </section>
 
-      {/* 18-nov-2026: taller en vivo del 2-dic, al final del resultado (detrás de TALLER.franjaEsqueleto). */}
+      {/* Taller en vivo (desde el 10-dic-2026, el del 16-dic), al final del resultado (detrás de TALLER.franjaEsqueleto). */}
       <FranjaTaller lugar="fin" />
     </div>
   );

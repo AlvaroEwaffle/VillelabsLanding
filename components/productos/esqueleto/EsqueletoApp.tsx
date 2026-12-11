@@ -553,7 +553,7 @@ export default function EsqueletoApp() {
               </p>
             </div>
 
-            {/* 18-nov-2026 (común a A y B de EXP-19, detrás de TALLER.franjaEsqueleto): salida al grupo del taller en vivo para quien
+            {/* 18-nov-2026 (común a A y B de EXP-19, detrás de TALLER.franjaEsqueleto): salida al taller en vivo (desde el 10-dic, el del 16-dic en armatuagente.cl) para quien
                 llegó al final sin armarlo. Va debajo del último «Armar», así no compite con el botón principal. */}
             <FranjaTaller lugar="portada" className="mt-10" />
 
