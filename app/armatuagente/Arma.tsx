@@ -13,12 +13,13 @@ export default function Arma() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/armatuagente-robot.png" alt="" width={52} height={52} />
           <div>
-            <h1>Arma tu asistente en 3 pasos</h1>
-            <p>Conversas y te llevas un archivo de texto</p>
+            {/* 5-dic: bienvenida. conversacion.ts (rotula) cambia estos textos y muestra la barra de pasos al partir la conversación. */}
+            <h1>Arma tu agente</h1>
+            <p>Con Álvaro Villena</p>
           </div>
           <button type="button" className="re">Partir de nuevo</button>
         </header>
-        <div className="pasos" aria-label="Avance">
+        <div className="pasos" aria-label="Avance" hidden>
           <div>1 · La tarea</div>
           <div>2 · Los límites</div>
           <div>3 · Tu negocio (opcional)</div>
@@ -29,7 +30,7 @@ export default function Arma() {
           <button type="submit">Enviar</button>
         </form>
         <p className="nota">
-          Conversas con una IA y Álvaro puede leer la conversación. No escribas claves ni datos de tus clientes.{' '}
+          Si escribes, te responde una IA y Álvaro puede leer la conversación. No escribas claves ni datos de tus clientes.{' '}
           <a href="/privacidad">Privacidad</a>
           {' · Arma tu Agente es un programa de '}
           <a href="https://villelab.com/?utm_source=armatuagente&utm_medium=pie&utm_campaign=arma">Villelab</a>

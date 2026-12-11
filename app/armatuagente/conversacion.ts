@@ -3,7 +3,23 @@ import { registrarLead } from '@/lib/productos/leads';
 import { correoValido } from '@/lib/productos/esqueleto/parcial';
 import { origenVisita } from '@/lib/productos/origen';
 import { LIVE, liveVigente } from '@/lib/productos/live';
-import { CORREO_LISTO, CURSO, CURSO_APRENDER, LISTO_LM, PIDE_CORREO_LM, PREG, SALUDO, TEMAS, USO_LM, VUELTA, temaDeUrl } from './textos';
+import {
+  CORREO_LISTO,
+  CURSO,
+  CURSO_APRENDER,
+  LISTO_LM,
+  LISTO_TALLER,
+  PIDE_CORREO_LM,
+  PREG,
+  PUERTAS,
+  SALUDO,
+  TEMAS,
+  USO_LM,
+  USO_TALLER,
+  VUELTA,
+  temaDeUrl,
+  type Puerta,
+} from './textos';
 
 type Msg = { de: 'yo' | 'bot'; texto: string };
 type Archivo = { negocio: string; texto: string; tipo?: string };
@@ -26,6 +42,13 @@ type Estado = {
   reenvio?: boolean;
   correoListo?: boolean;
   cursoVisto?: boolean;
+  /** Bienvenida (5-dic): puertas tocadas, en orden; índice en msgs de la última respuesta de puerta y del «listo» del taller. */
+  puertas?: Puerta['k'][];
+  iPuerta?: number;
+  tallerListo?: boolean;
+  iListo?: number;
+  /** 5-dic: tocó «Crear mi primer agente»: sale de la bienvenida y parte el proceso de 3 pasos con el motor (sin pedir correo). */
+  crear?: boolean;
 };
 type Respuesta = {
   ts: string;
@@ -96,6 +119,9 @@ export function iniciar(raiz: HTMLElement): () => void {
   const b = f.querySelector('button')!;
   const pasos = [...raiz.querySelectorAll<HTMLElement>('.pasos div')];
   const re = raiz.querySelector<HTMLButtonElement>('.re')!;
+  const barra = raiz.querySelector<HTMLElement>('.pasos')!;
+  const h1 = raiz.querySelector<HTMLElement>('h1')!;
+  const sub = raiz.querySelector<HTMLElement>('header p')!;
   const calma = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
   let e = leer();
@@ -105,6 +131,7 @@ export function iniciar(raiz: HTMLElement): () => void {
   let copiado = false;
   let quieto = false;
   let raf = 0;
+  let pausa = false; // puerta recién tocada: su respuesta ya está en e.msgs, pero primero se muestran los puntos
 
   const guarda = () => {
     try {
@@ -170,13 +197,144 @@ export function iniciar(raiz: HTMLElement): () => void {
     t.dispatchEvent(new Event('input'));
   };
   const aprende = () => e.msgs.reduce((a, m) => (m.de !== 'bot' ? a : m.texto.endsWith(PREG) ? true : m.texto.startsWith(VUELTA) ? false : a), false);
+  // Bienvenida (5-dic): ruta sin ?tema=, con el saludo de bienvenida, mientras no se haya escrito nada al motor ni tocado «crear».
+  // Fuera de la bienvenida aparecen la barra de 3 pasos y el subtítulo del proceso, y ya no se ofrecen puertas ni el correo del taller.
+  const bienvenida = () => !temaUrl() && e.msgs[0].texto === SALUDO && !e.t && !e.porEnviar && !e.crear;
   const rotula = () => {
     const k = tema();
     const r = k ? TEMAS[k].pasos : aprende() ? PASOS_APRENDER : PASOS;
     pasos.forEach((d, i) => {
       if (d.textContent !== r[i]) d.textContent = r[i];
     });
+    // En la bienvenida no hay pasos todavía: la barra aparece cuando parte la conversación con el motor.
+    const bv = bienvenida();
+    barra.hidden = bv;
+    const ti = temaUrl() ? 'Arma tu asistente en 3 pasos' : 'Arma tu agente';
+    const su = bv ? 'Con Álvaro Villena' : 'Conversas y te llevas un archivo de texto';
+    if (h1.textContent !== ti) h1.textContent = ti;
+    if (sub.textContent !== su) sub.textContent = su;
   };
+
+  // Puerta de la bienvenida: respuesta fija (no pasa por /api/arma). Primero los puntos y después se escribe la respuesta.
+  function elegir(p: Puerta) {
+    if (ocupado || pausa || e.listo || !bienvenida()) return;
+    e.msgs.push({ de: 'yo', texto: p.boton }, { de: 'bot', texto: p.respuesta });
+    e.iPuerta = e.msgs.length - 1;
+    e.vistos = e.msgs.length - 1;
+    e.puertas = [...(e.puertas ?? []), p.k];
+    // «crear» (5-dic): abre el proceso original. Al motor solo le llega lo que la persona escriba desde aquí (manda: texto), y él
+    // parte con su propio saludo, que pregunta la tarea que más tiempo le quita: la bienvenida y el botón nunca se toman como la tarea.
+    if (p.k === 'crear') e.crear = true;
+    try {
+      const w = window as Window & { dataLayer?: unknown[] };
+      (w.dataLayer = w.dataLayer ?? []).push({ event: 'arma_puerta', arma_puerta: p.k });
+    } catch {
+      /* nunca rompe la página */
+    }
+    // En «crear» el cursor queda en el campo de escritura (dentro del toque, para que el celular abra el teclado).
+    if (p.k === 'crear') t.focus();
+    if (calma) return pinta();
+    const v = ver;
+    pausa = true;
+    pinta();
+    setTimeout(() => {
+      if (v !== ver) return;
+      pausa = false;
+      pinta();
+    }, 700);
+  }
+
+  function botones(lista: Puerta[]) {
+    const o = el('div', 'ops');
+    lista.forEach((p) => {
+      const k = el('button', '', p.boton);
+      k.type = 'button';
+      k.onclick = () => elegir(p);
+      o.append(k);
+    });
+    return o;
+  }
+
+  // Correo para el taller grabado, debajo de la última respuesta de puerta. Registro «lm-taller» (la secuencia «taller» manda el
+  // taller y después el curso por correo) con src «lm-armatuagente», origen «armatuagente» y la puerta, más canal/subcanal/fbclid
+  // y los UTM (registrarLead), igual que la puerta de correo de prospección. En modo prueba (?qa, navegador automatizado) no registra.
+  function formTaller() {
+    const fm = el('form', 'mail');
+    const i = el('input');
+    const bt = el('button', '', 'Mándamelo');
+    const er = el('div', 'err');
+    fm.noValidate = true;
+    i.type = 'email';
+    i.placeholder = 'Tu correo';
+    i.autocomplete = 'email';
+    i.inputMode = 'email';
+    i.setAttribute('aria-label', 'Tu correo');
+    er.setAttribute('role', 'alert');
+    fm.append(i, bt, er, el('p', 'uso', USO_TALLER));
+    let enviando = false;
+    fm.onsubmit = async (ev) => {
+      ev.preventDefault();
+      if (enviando) return;
+      if (!correoValido(i.value)) {
+        er.textContent = 'Revisa tu correo: parece que le falta algo.';
+        return;
+      }
+      er.textContent = '';
+      enviando = true;
+      bt.disabled = true;
+      const v = ver;
+      const { canal, subcanal, fbclid, prueba } = visita();
+      const puerta = e.puertas?.at(-1) ?? '';
+      let ok = true;
+      if (!prueba)
+        ok = await registrarLead({
+          nombre: 'Sin nombre',
+          correo: i.value.trim(),
+          producto: 'lm-taller',
+          detalles: { origen: 'armatuagente', src: 'lm-armatuagente', puerta, canal, subcanal, fbclid },
+          avisoDetallesPrimero: true,
+        });
+      if (v !== ver) return;
+      if (!ok && navigator.onLine === false) {
+        enviando = false;
+        bt.disabled = false;
+        er.textContent = 'No se pudo enviar: revisa tu internet y vuelve a intentarlo.';
+        return;
+      }
+      e.tallerListo = true;
+      e.msgs.push({ de: 'bot', texto: LISTO_TALLER + (prueba ? ' [prueba: no se registró nada]' : '') });
+      e.iListo = e.msgs.length - 1;
+      try {
+        const w = window as Window & { dataLayer?: unknown[] };
+        (w.dataLayer = w.dataLayer ?? []).push({ event: 'lm_armatuagente_registro', lm_src: 'lm-armatuagente', lm_puerta: puerta });
+      } catch {
+        /* nunca rompe la página */
+      }
+      pinta();
+    };
+    return fm;
+  }
+
+  // Lo que va debajo de la respuesta de puerta: el correo y las puertas que faltan. Tras «crear» no va nada (ya no es bienvenida):
+  // la persona escribe abajo y sigue el proceso con el motor.
+  function trasPuerta() {
+    if (e.tallerListo || !bienvenida()) return;
+    log.append(formTaller());
+    const vistas = e.puertas ?? [];
+    const resto = PUERTAS.filter((p) => p.k !== 'taller' && !vistas.includes(p.k));
+    if (resto.length) log.append(botones(resto));
+  }
+
+  function lineaLive() {
+    if (!liveVigente()) return;
+    const d = el('div', 'm bot', `${LIVE.linea} `);
+    const a = el('a', '', LIVE.urlCorta);
+    a.href = LIVE.url;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    d.append(a);
+    log.append(d);
+  }
 
   // Brazo A (3-dic): en prospección el archivo se entrega por correo; el texto y la descarga aparecen recién con el correo.
   const porCorreo = () => e.archivo?.tipo === 'leads';
@@ -301,7 +459,10 @@ export function iniciar(raiz: HTMLElement): () => void {
     a.href = u;
     const x = e.archivo?.tipo ?? '';
     const base = Object.prototype.hasOwnProperty.call(TEMAS, x) ? `mi-asistente-de-${x}` : x === 'aprender' ? 'mi-primer-paso-con-ia' : 'mi-asistente';
-    a.download = `${base}${n ? `-${n}` : ''}.txt`;
+    // 9-dic-2026 (Álvaro por WA: «no hagamos un CLAUDE.md, hagamos un ArmaTuAgente.md, más genérico»): el archivo se baja con
+    // el nombre que usa el deck del Taller, sirve igual en Claude o ChatGPT. `base` y `n` quedan para el registro.
+    void base; void n;
+    a.download = 'ArmaTuAgente.md';
     a.click();
     setTimeout(() => URL.revokeObjectURL(u), 4000);
   }
@@ -311,9 +472,10 @@ export function iniciar(raiz: HTMLElement): () => void {
     cancelAnimationFrame(raf);
     log.replaceChildren();
     const u = e.msgs.length - 1;
-    const va = e.msgs[u].de === 'bot' && e.vistos < e.msgs.length && !calma;
-    if (!va) e.vistos = e.msgs.length;
+    const va = !pausa && e.msgs[u].de === 'bot' && e.vistos < e.msgs.length && !calma;
+    if (!va && !pausa) e.vistos = e.msgs.length;
     e.msgs.forEach((m, i) => {
+      if (pausa && i === u) return;
       const anima = va && i === u;
       const d = el('div', `m ${m.de}`, anima ? '' : m.texto);
       log.append(d);
@@ -322,8 +484,11 @@ export function iniciar(raiz: HTMLElement): () => void {
           e.vistos = e.msgs.length;
           pinta();
         });
+      else if (i === e.iPuerta) trasPuerta();
+      else if (i === e.iListo) lineaLive();
     });
-    if (ocupado) log.append(puntos());
+    if (ocupado || pausa) log.append(puntos());
+    else if (bienvenida() && e.msgs.length === 1 && !va) log.append(botones(PUERTAS));
     else if (e.ops.length && !e.listo && !va) {
       const o = el('div', 'ops');
       e.ops.forEach((x) => {
@@ -371,7 +536,7 @@ export function iniciar(raiz: HTMLElement): () => void {
     pasos.forEach((d, i) => d.classList.toggle('on', i < e.paso));
     f.style.display = e.listo ? 'none' : '';
     t.disabled = e.listo;
-    b.disabled = ocupado || e.listo;
+    b.disabled = ocupado || pausa || e.listo;
     const fin = log.querySelector<HTMLElement>('.fin');
     if (e.archivo && !e.correoListo && fin) log.scrollTop = quieto ? pos : fin.offsetTop - log.offsetTop - 8;
     else log.scrollTop = log.scrollHeight;
@@ -467,7 +632,7 @@ export function iniciar(raiz: HTMLElement): () => void {
 
   function enviar(x: string) {
     x = x.trim();
-    if (!x || ocupado || e.listo) return;
+    if (!x || ocupado || pausa || e.listo) return;
     e.msgs.push({ de: 'yo', texto: x });
     e.ops = [];
     e.vistos = e.msgs.length;
@@ -509,7 +674,7 @@ export function iniciar(raiz: HTMLElement): () => void {
     cancelAnimationFrame(raf);
     e = nuevo();
     guarda();
-    copiado = quieto = ocupado = false;
+    copiado = quieto = ocupado = pausa = false;
     error = '';
     f.style.display = '';
     t.disabled = false;

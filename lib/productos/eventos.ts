@@ -7,6 +7,7 @@
 import { EXP21 } from './curso/exp21';
 import { EXP22 } from './esqueleto/exp22';
 import { EXP12 } from './guia/exp12';
+import { EXP_TALLER } from './exp-taller';
 
 // «paso»: avance dentro de una herramienta (12-nov-2026, /cotizador: eligió trabajo, llegó al resultado, tocó agendar).
 type Tipo = 'visita' | 'pagina' | 'clic' | 'video' | 'lead' | 'scroll' | 'tiempo' | 'chat' | 'paso';
@@ -23,9 +24,17 @@ export function experimento(): { exp?: string; variante?: string } {
   // 14-nov-2026: EXP-16 /curso «lección 1 antes del correo» reemplaza a EXP-15 (cerrada sin conclusión; queda B fija para
   // todos, sin script ni marca en los eventos, para que no compartan ?v= ni la etiqueta).
   // 18-nov-2026 17:00: EXP-21 /curso reemplaza a EXP-16 (ganó B) y EXP-22 /esqueleto reemplaza a EXP-19 (sobre vl_exp14; queda A).
-  const todos = [EXP21, EXP22, EXP12];
+  // 10-dic-2026: EXP-TALLER, A/B de la inscripción al Taller del 16-dic (/armatuagente e /inscripcion-taller = A,
+  // /inscripcion-taller-juego = B; lib/productos/exp-taller.ts) → «[EXP-TALLER A|B]».
+  const todos = [EXP21, EXP22, EXP12, EXP_TALLER];
   const p = location.pathname;
-  const actual = /^\/esqueleto(\/|$)/.test(p) ? EXP22 : /^\/guia(\/|$)/.test(p) ? EXP12 : EXP21;
+  const actual = /^\/(armatuagente|inscripcion-taller)/.test(p)
+    ? EXP_TALLER
+    : /^\/esqueleto(\/|$)/.test(p)
+      ? EXP22
+      : /^\/guia(\/|$)/.test(p)
+        ? EXP12
+        : EXP21;
   const propio = [actual, ...todos.filter((e) => e !== actual)];
   for (const e of propio) {
     const v = e.variante();

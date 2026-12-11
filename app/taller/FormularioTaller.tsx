@@ -15,6 +15,7 @@ import { LIVE, liveVigente } from '@/lib/productos/live';
 // (job de launchd cada 15 min; día 0 = el taller, después el curso por correo). Entra por la etiqueta o por el aviso de Slack
 // «Nuevo registro en lm-taller» (si el correo ya estaba en la cuenta, Fidelidapp responde 400 y la etiqueta no llega).
 // Con ?qa, ?src=qa…, utm_source=qa o navegador automatizado no registra: muestra el éxito simulado.
+// 5-dic-2026: el éxito parte agradeciendo («¡Gracias! Te lo mando a tu correo.»); el registro no cambia.
 // 3-dic-2026 (auditoría): el éxito suma la línea del live del 16-dic con el link a armatuagente.cl/live (hasta que termine el live).
 
 const claseInput =
@@ -64,7 +65,7 @@ export default function FormularioTaller() {
   if (estado === 'listo') {
     return (
       <div role="status" className="rounded-2xl border border-[#7dd3fc]/50 bg-[#7dd3fc]/10 p-5 text-left">
-        <p className="text-xl font-semibold text-white">Listo, te lo mando a tu correo.</p>
+        <p className="text-xl font-semibold text-white">¡Gracias! Te lo mando a tu correo.</p>
         <p className="mt-2 text-lg leading-relaxed text-slate-100">
           Te llega en menos de media hora (si es de noche, a primera hora de la mañana). Si no lo ves, revisa Promociones o Spam y muévelo a tu
           bandeja principal.

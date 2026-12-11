@@ -1,3 +1,5 @@
+/diagnostic    /arma-tu-agente/diagnostico   302
+/diagnostic/   /arma-tu-agente/diagnostico   302
 /cases/*     /work/:splat   301
 /portfolio   /work          301
 /consulting  /services      301
@@ -48,3 +50,6 @@
 /blog/disenar-plataformas-shape-up/   /blog  301
 # 22-nov-2026: link roto con la comilla final pegada («…negocio»), visto en la lectura del embudo. El navegador manda la comilla codificada (%C2%BB).
 /blog/cinco-niveles-ia-en-tu-negocio%C2%BB  /blog/cinco-niveles-ia-en-tu-negocio  301
+# 8-dic-2026: la nota de Ewaffle cambió de slug (título con el resultado).
+/blog/ewaffle-6-anos    /blog/ewaffle-6-anos-como-transforme-mi-empresa-con-ia  301
+/blog/ewaffle-6-anos/   /blog/ewaffle-6-anos-como-transforme-mi-empresa-con-ia  301

@@ -12,3 +12,7 @@ https://:project.pages.dev/*
 
 https://:version.:project.pages.dev/*
   X-Robots-Tag: noindex
+
+# 9-dic-2026: guía interactiva de prospección del programa «Arma tu agente», oculta (solo con el link; OK del usuario en el chat).
+/arma-tu-agente/guia/*
+  X-Robots-Tag: noindex, nofollow

@@ -1,5 +1,55 @@
-export const SALUDO =
-  'Hola, soy el asistente de Álvaro (una IA). En 3 pasos armamos la base de tu propio asistente y te la llevas en un archivo. Partamos: ¿cuál es la tarea que más tiempo te quita hoy?';
+// 5-dic-2026 (bienvenida, pedido de Álvaro por WhatsApp el 4-dic: «más un bienvenido, gracias por estar aquí, ¿por dónde te
+// gustaría comenzar?… y no presentarse como asistente IA»). La ruta sin ?tema= abre con este saludo y 4 botones (PUERTAS).
+// El motor (~/.claude/embudo-villelab/arma.mjs) NO recibe este saludo: tiene el suyo propio y trata el primer mensaje escrito
+// como «la tarea que más tiempo te quita»; por eso la puerta «crear» pregunta justo eso y abre el proceso (5-dic).
+// Antes (hasta el 4-dic): 'Hola, soy el asistente de Álvaro (una IA). En 3 pasos armamos la base de tu propio asistente…'.
+export const SALUDO = '¡Hola! Gracias por estar aquí 🙏 Soy Álvaro. ¿Por dónde te gustaría comenzar?';
+
+// Las 4 puertas de la bienvenida (salvo «crear», ver abajo): respuesta fija (sin pasar por la IA) que termina agradeciendo y pidiendo el correo para el taller
+// grabado. El correo se registra como producto «lm-taller» (la secuencia «taller» de ~/.claude/marca-alvaro/secuencias/correos.mjs
+// manda el taller) con src «lm-armatuagente» y origen «armatuagente» (ver conversacion.ts, formTaller). Reglas: «Arma tu agente»
+// aparece, sin «gratis», sin precios ni fechas, tuteo, sin cifras ni clientes inventados.
+export type Puerta = { k: 'alvaro' | 'agente' | 'crear' | 'taller'; boton: string; respuesta: string };
+export const PUERTAS: Puerta[] = [
+  {
+    k: 'alvaro',
+    boton: 'Saber más de Álvaro',
+    respuesta: `Soy Álvaro Villena, ingeniero. Llevo 15 años en tecnología y hoy armo agentes de IA para mis propios negocios: el agente prepara, yo reviso y decido. También les enseño a dueños de negocio y jefes a armar los suyos, sin programar.
+
+Gracias por querer conocerme 🙏 Si quieres ver cómo trabajo, te mando el taller grabado donde armo mi agente de prospección paso a paso. ¿A qué correo te lo mando?`,
+  },
+  {
+    k: 'agente',
+    boton: 'Qué es un agente',
+    respuesta: `Un agente es una IA a la que le das una tarea, sus reglas y sus límites por escrito. Con eso trabaja solo en lo repetitivo, como preparar mensajes o hacer seguimiento, y tú revisas antes de que algo salga.
+
+Gracias por preguntar 🙏 En el taller grabado lo ves funcionando: armo mi agente de prospección paso a paso, sin programar. ¿A qué correo te lo mando?`,
+  },
+  // 5-dic-2026 (Álvaro, WA 13:52: «Si elijo "Crear mi primer agente" debería tener un flujo más orientado a lo que tenían por
+  // proceso, tipo "¿qué te gustaría que hiciera?", y que termine con el documento»): esta puerta ya no pide el correo. Abre el
+  // proceso de 3 pasos con el motor (conversacion.ts, e.crear): esta pregunta, la barra de pasos y el campo de escritura. Lo que
+  // escriba la persona es lo primero que recibe el motor (arma.mjs), que lo toma como la tarea; ni el saludo ni el botón le llegan.
+  // Respuesta anterior (hasta el 5-dic): '¡Buenísimo! Arma tu agente así: eliges una tarea que repites, escribes sus reglas en una
+  // hoja y lo pruebas antes de soltarle nada. No necesitas programar.\n\nGracias por animarte 🙏 En el taller grabado lo hago paso a
+  // paso con mi agente de prospección, hasta conectarlo a WhatsApp con un número de prueba. ¿A qué correo te lo mando?'
+  {
+    k: 'crear',
+    boton: 'Crear mi primer agente',
+    respuesta: '¡Buenísimo! 🙌 ¿Qué te gustaría que hiciera tu agente? Cuéntame la tarea que más tiempo te quita hoy.',
+  },
+  {
+    k: 'taller',
+    boton: 'Acceder al taller',
+    respuesta: `¡Gracias por tu interés! 🙏 Es un taller grabado de unos 50 minutos, sin costo: armo mi agente de prospección paso a paso y sin programar, desde sus reglas en una hoja hasta dejarlo andando, siempre con tu permiso antes de enviar.
+
+¿A qué correo te lo mando?`,
+  },
+];
+// PARTIR_AHORA (hasta el 5-dic, debajo del correo en la puerta «crear»): '¿Prefieres partir ahora? Escríbeme abajo la tarea que más
+// tiempo te quita hoy y armamos aquí mismo la base de tu agente.' Ya no hace falta: la puerta «crear» parte directo con el proceso.
+export const LISTO_TALLER =
+  '¡Gracias! 🙏 Te mando el taller a tu correo: llega en menos de media hora (si es de noche, a primera hora de la mañana). Si no lo ves, revisa Promociones o Spam.';
+export const USO_TALLER = 'Uso tu correo para mandarte el taller y, después, un curso corto por correo. Cada correo trae cómo darte de baja.';
 
 export const CURSO = `¡Felicidades! 🎉
 

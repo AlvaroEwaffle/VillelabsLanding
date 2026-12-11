@@ -1,0 +1,170 @@
+/*
+ * /inscripcion-taller-juego · guía interactiva gamificada (10-dic-2026). Paleta exacta del Paso 0
+ * (~/.claude/marca-alvaro/GUIA-COLOR-MARCA.md): Noche #070B18, marinos #111A2E y #1E2C48, azules #5FB2DD #7EC1E8 #2175A1,
+ * rosa #FF3D8B (solo botón principal y una palabra por título), blanco #F1F5F9, amarillo #FFC850 (solo la estrella de XP).
+ * Regla de alto: la guía ocupa exactamente 100svh (respaldo 100vh); cada pantalla debe caber sin scroll desde 360×660.
+ */
+
+.gj-raiz {
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+/* Barra de progreso delgada arriba, como en las guías. */
+.gj-progreso {
+  height: 4px;
+  background: #111a2e;
+}
+.gj-progreso > span {
+  display: block;
+  height: 100%;
+  background: #5fb2dd;
+  transition: width 0.45s ease;
+}
+
+/* Fondo liso Noche: los GIF animados del avatar traen fondo Noche opaco y un halo dejaría ver su recuadro. */
+.gj-fondo {
+  background: #070b18;
+}
+
+/* Entrada de cada pantalla: sube un poco y aparece, a pasos (estilo sprite). */
+.gj-entra {
+  animation: gj-entra 0.38s steps(6, end) both;
+}
+@keyframes gj-entra {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Lo que aparece tras responder un reto. */
+.gj-revela {
+  animation: gj-revela 0.32s steps(5, end) both;
+}
+@keyframes gj-revela {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* «+20 XP» que salta junto al contador. */
+.gj-xp-pop {
+  animation: gj-xp-pop 1.1s steps(10, end) both;
+}
+@keyframes gj-xp-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+.gj-xp-salta {
+  animation: gj-xp-salta 0.4s steps(4, end);
+}
+@keyframes gj-xp-salta {
+  50% {
+    transform: scale(1.18);
+  }
+}
+
+/* Píxeles que caen al desbloquear el nivel (decorativo). */
+.gj-confeti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.gj-confeti i {
+  position: absolute;
+  top: -12px;
+  width: 8px;
+  height: 8px;
+  animation: gj-cae 1.8s steps(14, end) both;
+}
+@keyframes gj-cae {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(70svh);
+    opacity: 0;
+  }
+}
+
+/* El sprite grande de celebración solo cuando sobra alto (celular alto o escritorio); si no, va el robot chico. */
+.gj-celebra-grande {
+  display: none;
+}
+@media (min-height: 820px) {
+  .gj-celebra-grande {
+    display: block;
+  }
+  .gj-celebra-chica {
+    display: none;
+  }
+}
+
+/* Ilustración del inicio: escala con el alto para que el botón «Empezar» nunca se corte. */
+.gj-hero-img {
+  height: clamp(110px, 24svh, 234px);
+  width: auto;
+  image-rendering: pixelated;
+}
+.gj-foto {
+  height: clamp(110px, 26svh, 260px);
+}
+/* Celulares bajos (≤ 700 px de alto útil): foto más baja, comentario de 2 líneas y sin el robot chico del final. */
+@media (max-height: 700px) {
+  .gj-foto {
+    height: 19svh;
+    object-position: center 27%;
+  }
+  .gj-hero-img {
+    height: 19svh;
+  }
+  .gj-comentario {
+    height: 4.4rem;
+  }
+  .gj-solo-alto {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gj-entra,
+  .gj-revela,
+  .gj-xp-pop,
+  .gj-xp-salta,
+  .gj-confeti i {
+    animation: none !important;
+  }
+  .gj-confeti,
+  .gj-xp-pop {
+    display: none;
+  }
+  .gj-progreso > span {
+    transition: none;
+  }
+}

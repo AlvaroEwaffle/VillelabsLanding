@@ -45,3 +45,7 @@ next-env.d.ts
 /dist
 .wrangler/
 public/videos/*.mp4
+.respaldos/
+
+# 10-dic-2026: datos de perfiles para links personalizados (no van al repo; se despliegan desde el working tree)
+functions/_data/

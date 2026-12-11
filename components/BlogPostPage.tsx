@@ -13,6 +13,11 @@ import type { BlogPost } from '@/lib/blog-posts';
 import { blogPosts } from '@/lib/blog-posts';
 import { useTranslation, getWhatsAppUrl } from '@/lib/i18n';
 import NovedadesPorCorreo from '@/components/blog/NovedadesPorCorreo';
+import CtaDiagnostico from '@/components/blog/CtaDiagnostico';
+
+// 8-dic-2026: marcador para poner el llamado al diagnóstico a mitad de una nota (ver components/blog/CtaDiagnostico.tsx).
+// Cada trozo se inyecta por separado, así que el marcador va en el nivel de arriba del HTML (nunca dentro de un <div> abierto).
+const MARCA_CTA_DIAGNOSTICO = '<!--cta-diagnostico-->';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://villelab.com';
 
@@ -44,7 +49,8 @@ export default function BlogPostPage({ post }: BlogPostPageProps) {
   const relatedPosts = blogPosts.filter((p) => p.slug !== post.slug);
 
   // Split content roughly in half for mid-article CTA
-  const contentParts = splitContentAtMidpoint(post.content);
+  const contentParts = splitContentAtMidpoint(post.content.split(MARCA_CTA_DIAGNOSTICO).join(''));
+  const trozos = post.content.split(MARCA_CTA_DIAGNOSTICO);
 
   // Octubre: 26-oct-2026. Marzo: el blog solo dice «Marzo 2026», así que va año-mes (ISO 8601), sin inventar el día.
   // 20-nov-2026: las notas con `isoDate` traen su día exacto.
@@ -120,7 +126,7 @@ export default function BlogPostPage({ post }: BlogPostPageProps) {
           <motion.div variants={itemVariants} className="mb-8">
             <Link
               href="/blog"
-              className="inline-flex items-center gap-2 text-white/40 text-sm hover:text-accent transition-colors"
+              className="inline-flex items-center gap-2 text-[#96AAC8] text-sm hover:text-[#7EC1E8] transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
               {t.blogPost.backToBlog}
@@ -132,20 +138,20 @@ export default function BlogPostPage({ post }: BlogPostPageProps) {
             variants={itemVariants}
             className="flex flex-wrap items-center gap-4 mb-6"
           >
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent/15 border border-accent/25 text-accent text-xs uppercase tracking-wider font-medium">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent/15 border border-accent/25 text-[#7EC1E8] text-xs uppercase tracking-wider font-medium">
               <Tag className="w-3 h-3" />
               {post.category}
             </span>
-            <span className="inline-flex items-center gap-1.5 text-white/30 text-xs font-light">
+            <span className="inline-flex items-center gap-1.5 text-[#96AAC8] text-sm font-light">
               <Clock className="w-3 h-3" />
               {post.readTime}
             </span>
-            <span className="inline-flex items-center gap-1.5 text-white/30 text-xs font-light">
+            <span className="inline-flex items-center gap-1.5 text-[#96AAC8] text-sm font-light">
               <Calendar className="w-3 h-3" />
               {post.date}
             </span>
             {post.cta ? (
-              <span className="inline-flex items-center gap-1.5 text-white/30 text-xs font-light">Por Álvaro Villena</span>
+              <span className="inline-flex items-center gap-1.5 text-[#96AAC8] text-sm font-light">Por Álvaro Villena</span>
             ) : null}
           </motion.div>
 
@@ -172,19 +178,20 @@ export default function BlogPostPage({ post }: BlogPostPageProps) {
           />
         </motion.div>
 
-        {/* Content - first half */}
-        <motion.div
-          className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8"
-          initial={false}
-          animate="visible"
-          variants={containerVariants}
-        >
-          <motion.div
-            variants={itemVariants}
-            className="blog-content"
-            dangerouslySetInnerHTML={{ __html: cta ? post.content : contentParts[0] }}
-          />
-        </motion.div>
+        {/* Content - first half (las notas con `cta` van enteras; si traen el marcador, con el diagnóstico a mitad de nota) */}
+        {(cta ? trozos : [contentParts[0]]).map((html, i) => (
+          <div key={i}>
+            {i > 0 ? <CtaDiagnostico slug={post.slug} posicion="medio" /> : null}
+            <motion.div
+              className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8"
+              initial={false}
+              animate="visible"
+              variants={containerVariants}
+            >
+              <motion.div variants={itemVariants} className="blog-content" dangerouslySetInnerHTML={{ __html: html }} />
+            </motion.div>
+          </div>
+        ))}
 
         {/* Mid-article CTA (las notas con `cta` propio no lo llevan: un solo llamado) */}
         {!cta && (
@@ -234,6 +241,9 @@ export default function BlogPostPage({ post }: BlogPostPageProps) {
             />
           </motion.div>
         )}
+
+        {/* Llamado principal de TODAS las notas (8-dic-2026): el diagnóstico «Arma tu agente». El formulario de correo queda debajo. */}
+        <CtaDiagnostico slug={post.slug} />
 
         {/* Llamado propio de la nota: nombre + correo (21-nov-2026) */}
         {cta ? <NovedadesPorCorreo slug={post.slug} cta={cta} /> : null}

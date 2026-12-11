@@ -1,6 +1,7 @@
 import type { BlogPost } from './blog-posts';
 import { figurasNiveles } from './blog-figuras-niveles';
 import { notaToqueHumano } from './blog-nota-toque-humano';
+import { notaEwaffle6Anos } from './blog-nota-ewaffle-6-anos';
 
 /*
  * Blog de la marca «Álvaro Villena IA».
@@ -36,13 +37,16 @@ export const ctaNovedades = (
   titulo,
   texto,
   detalle:
-    'Además, estoy preparando un taller en vivo para el miércoles 2 de diciembre a las 17:00 de Chile. Si te interesa, te mando el detalle por correo cuando abran las inscripciones, el jueves 26.',
+    'Además, el miércoles 16 de diciembre a las 17:00 (Chile) hago el Taller en vivo «Paso 0: arma tu agente», sin costo. Déjame tu correo y te mando el link.',
   boton: 'Quiero recibir novedades',
 });
 
 const ACTUALIZADO = '2026-11-21';
 
 export const notasMarca: BlogPost[] = [
+  // 8-dic-2026: «Ewaffle 6 años» va primera en el índice (texto en lib/blog-nota-ewaffle-6-anos.ts; desde el 8-dic 21:03 con slug
+  // ewaffle-6-anos-como-transforme-mi-empresa-con-ia, el viejo redirige 301).
+  notaEwaffle6Anos,
   notaToqueHumano,
   {
     slug: 'antes-de-conectar-ia-a-whatsapp',

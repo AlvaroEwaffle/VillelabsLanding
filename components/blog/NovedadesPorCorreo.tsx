@@ -146,7 +146,7 @@ export default function NovedadesPorCorreo({ slug, cta }: { slug: string; cta: N
             <button
               type="submit"
               disabled={estado === 'enviando'}
-              className="inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-rosa px-6 text-base font-semibold text-white transition-colors hover:bg-[#ff5c9f] disabled:opacity-60 sm:w-auto"
+              className="inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-rosa px-6 text-[1.2rem] font-bold text-white transition-colors hover:bg-[#ff5c9f] disabled:opacity-60 sm:w-auto"
             >
               {estado === 'enviando' ? 'Enviando…' : cta.boton}
             </button>

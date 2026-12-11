@@ -22,8 +22,8 @@ Actualizado el 13 de noviembre de 2026. Los precios de abajo son los que muestra
 - [Cotizador de agentes](https://villelab.com/cotizador): gratis y sin pedir correo. Eliges qué trabajo le pasarías a un agente (licitaciones, prospección, marketing, atención por WhatsApp, correo y agenda, administración u operación) y ves qué haría cada día y cuánto cuesta.
 - [Agentes como servicio](https://villelab.com/agentes): un agente que conoce tu negocio, tus herramientas y sus límites; lo implementamos y lo mantenemos funcionando cada mes.
   - Reunión de descubrimiento: gratis, 30 minutos.
-  - Implementación: desde 12 UF, una vez.
-  - Mantenimiento: 3 UF al mes si ya tienes tu licencia de Claude, o 6 UF al mes con la licencia incluida.
+  - Implementación: desde USD $480, una vez.
+  - Mantenimiento: USD $120 al mes si ya tienes tu licencia de Claude, o USD $240 al mes con la licencia incluida.
   - Valores exentos de IVA (factura exenta). El valor final se acuerda en la reunión y se deja por escrito antes de partir.
 - [CTO fraccional](https://villelab.com/services): dirección técnica para un proyecto propio, desde USD $3.500 al mes.
 - [Catálogo con demos](https://villelab.com/catalogo): demos de agentes que se usan sin registrarse y una calculadora con los precios de lista.
@@ -33,6 +33,7 @@ Actualizado el 13 de noviembre de 2026. Los precios de abajo son los que muestra
 - [Sobre mí](https://villelab.com/sobre-mi): formación, trayectoria y equipo.
 - [Proyectos](https://villelab.com/work)
 - [Blog](https://villelab.com/blog)
+  - [Ewaffle 6 años: cómo transformé mi empresa con IA, área por área](https://villelab.com/blog/ewaffle-6-anos-como-transforme-mi-empresa-con-ia): cómo un solo agente de IA aprendió Tecnología, Marketing, Ventas, Operaciones y Finanzas en una agencia de e-learning, con el resultado de cada área (una cápsula pasó de 400–800 dólares a cerca del 1 % de ese costo).
   - [Prospección en frío con agentes de IA: los errores que me costaron oportunidades](https://villelab.com/blog/prospeccion-en-frio-agentes-ia): tres preguntas para revisar un mensaje en frío antes de enviarlo (se lee en diez segundos, muestra un resultado, pide un paso chico), con el antes, el después y el texto para enseñárselas a tu agente.
   - [¿Qué tiene que saber la IA antes de responder el WhatsApp de tu negocio?](https://villelab.com/blog/antes-de-conectar-ia-a-whatsapp): la hoja de un asistente de IA (lo que puede decir, lo que no y qué hace cuando no sabe), cómo la uso con mis agentes y cómo probarla en un chat antes de usarla con clientes.
   - [¿Por qué sientes que la IA te responde cada vez peor?](https://villelab.com/blog/ia-responde-peor-chat-largo): por qué un chat largo mezcla reglas viejas con las vigentes y cómo pasar a un chat nuevo con un resumen revisado.

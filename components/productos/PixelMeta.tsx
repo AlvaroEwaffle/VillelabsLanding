@@ -3,6 +3,8 @@
 // Píxel de Meta (8-nov-2026). Carga fbevents.js una vez y manda PageView en la primera página y en cada
 // navegación interna. Además marca InitiateCheckout cuando alguien toca un link de pago de Hotmart.
 // /reels es una vitrina interna: no se mide.
+// 10-dic-2026 (EXP-TALLER): sin PageView en la página A que se está yendo a B por el reparto (window.__vlReparto); el PageView lo
+// marca B, que recibe el fbclid en la URL. Ver lib/productos/exp-taller.ts.
 
 import { useEffect, useRef } from 'react';
 import Script from 'next/script';
@@ -17,7 +19,7 @@ n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.p
 n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','${PIXEL_ID}');
-if(!/^\\/reels(\\/|$)/.test(location.pathname))fbq('track','PageView');`;
+if(!window.__vlReparto&&!/^\\/reels(\\/|$)/.test(location.pathname))fbq('track','PageView');`;
 
 export default function PixelMeta() {
   const ruta = usePathname();

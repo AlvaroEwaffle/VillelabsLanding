@@ -135,7 +135,8 @@ export default function RootLayout({
           strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             // Solo en villelab.com: localhost y previews no deben ensuciar GA4 (8-nov-2026, las pruebas locales aparecían como visitas).
-            __html: `if(/(^|\\.)villelab\\.com$/.test(location.hostname))(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+            // 10-dic-2026 (EXP-TALLER): tampoco en la página A que se está yendo a B por el reparto (window.__vlReparto, lib/productos/exp-taller.ts).
+            __html: `if(!window.__vlReparto&&/(^|\\.)villelab\\.com$/.test(location.hostname))(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);

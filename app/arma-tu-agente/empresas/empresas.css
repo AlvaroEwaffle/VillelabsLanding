@@ -1,0 +1,95 @@
+/*
+ * /arma-tu-agente/empresas · Taller Enterprise (borrador 9-dic-2026).
+ * Una «escena» por sección, como las guías interactivas: cada sección ocupa el alto de la pantalla (100svh, respaldo 100vh) con
+ * una flechita abajo que avisa que hay más (regla de QA de Álvaro). Entre sección y sección, un banner de resultados reales.
+ * Entrada animada sutil: solo si el script en línea puso .emp-anim en <html> (sin ?qa ni movimiento reducido); sin JS todo se ve.
+ * Paleta exacta: ~/.claude/marca-alvaro/GUIA-COLOR-MARCA.md.
+ */
+
+html:has(.emp-pagina) {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.emp-pagina) {
+    scroll-behavior: auto;
+  }
+}
+
+.emp-esc {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-top: clamp(0.5rem, 1.5svh, 2rem);
+}
+.emp-cuerpo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Título pixel del hero: ocupa el ancho de la columna sin pasarse */
+.emp-titulo svg {
+  width: min(100%, 560px);
+  height: auto;
+}
+@media (min-width: 1024px) {
+  .emp-titulo svg {
+    width: min(100%, 600px);
+  }
+}
+
+/* Flechita: rebote suave */
+.emp-flecha svg {
+  animation: emp-rebote 1.6s ease-in-out infinite;
+}
+@keyframes emp-rebote {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+/* Entrada sutil: sube 12 px y aparece, escalonado con --d */
+.emp-anim .emp-ent {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.55s ease-out,
+    transform 0.55s ease-out;
+  transition-delay: var(--d, 0ms);
+}
+.emp-anim .emp-visto .emp-ent {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .emp-flecha svg {
+    animation: none;
+  }
+  .emp-anim .emp-ent {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Riel punteado de la agenda */
+.emp-riel {
+  background-image: linear-gradient(#2175a1 0 8px, transparent 8px 14px);
+  background-size: 4px 14px;
+}
+
+/* Íconos pixel a 2× en escritorio (escala entera) */
+@media (min-width: 1024px) {
+  .emp-pix2 {
+    width: var(--w2) !important;
+    height: auto !important;
+  }
+}

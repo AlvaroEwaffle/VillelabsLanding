@@ -44,7 +44,18 @@ export type ProductoLead =
   /** «lm-armatuagente»: dejó el correo en armatuagente.cl/prospeccion para que le mande su asistente (y el curso por correo). */
   | 'lm-armatuagente'
   /** «live-16dic»: se inscribió en /live (armatuagente.cl/live) al live del miércoles 16-dic-2026, 17:00 de Chile (3-dic-2026). */
-  | 'live-16dic';
+  | 'live-16dic'
+  /**
+   * «diagnostico-arma»: dejó nombre (opcional) y correo bajo el resultado del diagnóstico de «Arma tu agente»
+   * (/arma-tu-agente/diagnostico, borrador 8-dic-2026, sin desplegar). Etiquetas: src:diagnostico-arma, empieza:<área>,
+   * semaforo:<listo|casi|por-preparar>, preparacion:<n>-de-10, puntajes y respuestas.
+   */
+  | 'diagnostico-arma'
+  /**
+   * «enterprise-guia»: dejó nombre y correo en /arma-tu-agente/empresas (Taller Enterprise «Arma tu agente», borrador 9-dic-2026,
+   * sin desplegar) para recibir la guía interactiva del método. Etiquetas: rubro, empresa, ubicacion (hero|cierre), canal.
+   */
+  | 'enterprise-guia';
 
 export interface DatosLead {
   nombre: string;

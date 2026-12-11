@@ -209,7 +209,9 @@ export const onRequestPost = async ({ request, env }: Ctx): Promise<Response> =>
       // 3-dic-2026 (auditoría del Funnel v1.1): en los registros lm-* y live-* caben 12 datos en vez de 6. Con 6, los propios
       // (origen, src, canal, hilo, k) dejaban fuera utm_campaign y utm_content, y este aviso es la única huella de quien ya
       // estaba en la cuenta (Fidelidapp responde 400 y no guarda las etiquetas). El resto de los productos sigue con 6.
-      const tope = /^(lm|live)-/.test(limpio(d.detalle, 30)) ? 12 : 6;
+      // 10-dic-2026 (EXP-TALLER): 14 en vez de 12, porque el registro del taller suma `exp` (y el de la versión juego, `variante`,
+      // `xp` y `comentario`); con 12 se caía utm_content (el anuncio).
+      const tope = /^(lm|live)-/.test(limpio(d.detalle, 30)) ? 14 : 6;
       const partes = Object.entries(det)
         .slice(0, tope)
         .map(([k, v]) => `${limpio(k, 20)}: ${limpio(v, 60)}`)
@@ -222,7 +224,10 @@ export const onRequestPost = async ({ request, env }: Ctx): Promise<Response> =>
   // EXP-08/09 (10-nov-2026) → EXP-10/11/12 (12-nov-2026, diarios): la variante del hero, si viene, encabeza el mensaje → «[EXP-08 B] …», «[EXP-09 C] …».
   // Sin `exp` es EXP-08 (clientes de antes de EXP-09).
   const variante = limpio(d.variante, 2); // A · B · C · C2 (C2 = ronda 2 de la C, 11-nov-2026)
-  const exp = /^\d{2}$/.test(limpio(d.exp, 2)) ? limpio(d.exp, 2) : '08';
+  // 10-dic-2026: además de los números, «TALLER» (A/B de la inscripción al Taller del 16-dic, lib/productos/exp-taller.ts) →
+  // «[EXP-TALLER A]» / «[EXP-TALLER B]». Antes de esto un exp que no fuera de 2 dígitos caía a «08».
+  const expCrudo = limpio(d.exp, 6);
+  const exp = /^(\d{2}|TALLER)$/.test(expCrudo) ? expCrudo : '08';
   const etiqueta = /^(A|B|C2?)$/.test(variante) ? `[EXP-${exp} ${variante}] ` : '';
   texto = etiqueta + texto;
 

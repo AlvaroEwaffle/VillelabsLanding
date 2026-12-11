@@ -8,6 +8,7 @@ import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { eventosActivos, registrarEvento, registrarLectura } from '@/lib/productos/eventos';
 import { capturarUtm } from '@/lib/productos/utm';
+import { redirigiendoAB, referrerVisita } from '@/lib/productos/exp-taller';
 
 // 18-nov-2026: /lista es una puerta al grupo del taller, no una visita: mide su propio clic («🧭 lista · src=…», app/lista).
 const IGNORAR = /^\/(reels|lista)(\/|$)/;
@@ -34,7 +35,8 @@ export default function Rastreo() {
   }, [ruta]);
 
   useEffect(() => {
-    if (!eventosActivos() || IGNORAR.test(ruta ?? '')) return;
+    // 10-dic-2026 (EXP-TALLER): la página A que se está yendo a B por el reparto no cuenta como visita; la cuenta B.
+    if (!eventosActivos() || IGNORAR.test(ruta ?? '') || redirigiendoAB()) return;
     if (primera.current) {
       primera.current = false;
       const q = new URLSearchParams(location.search);
@@ -43,7 +45,8 @@ export default function Rastreo() {
       // correr los campos del mensaje que leen los scripts (dispositivo y lugar). real.mjs lo separa por anuncio.
       const anuncio = (q.get('utm_content') || '').replace(/[()·]/g, '').trim().slice(0, 40);
       const utm = base && anuncio ? `${base} (anuncio ${anuncio})` : base;
-      registrarEvento('visita', { ref: document.referrer, utm: utm || (q.get('gclid') ? 'Google Ads' : '') });
+      // 10-dic-2026 (EXP-TALLER): si llegó a B por el reparto, el referrer es el que traía A («desde Instagram», no «el mismo sitio»).
+      registrarEvento('visita', { ref: referrerVisita(), utm: utm || (q.get('gclid') ? 'Google Ads' : '') });
     } else {
       registrarEvento('pagina');
     }
@@ -52,7 +55,7 @@ export default function Rastreo() {
   useEffect(() => {
     if (!eventosActivos()) return;
     const alClic = (e: MouseEvent) => {
-      if (IGNORAR.test(location.pathname)) return;
+      if (IGNORAR.test(location.pathname) || redirigiendoAB()) return;
       const el = (e.target as HTMLElement | null)?.closest('a, button') as HTMLElement | null;
       if (!el || el.closest('[data-sin-rastreo]')) return; // el chat del chibi manda sus propios eventos
       const texto = (el.getAttribute('aria-label') || el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
@@ -68,7 +71,7 @@ export default function Rastreo() {
   // página dentro del sitio.
   useEffect(() => {
     const pagina = ruta ?? '/';
-    if (IGNORAR.test(pagina)) return;
+    if (IGNORAR.test(pagina) || redirigiendoAB()) return;
     const vistos = new Set<number>();
     let maximo = 0;
     let acumulado = 0;
